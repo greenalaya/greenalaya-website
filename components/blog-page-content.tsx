@@ -29,6 +29,12 @@ export function BlogPageContent({ posts }: BlogPageContentProps) {
           title={post.title}
           date={post.published_at}
           imageSrc={post.featured_image_url}
+          // Covers with their title written in start at the left, where the words begin.
+          imageClassName={
+            post.cover_has_text
+              ? "object-cover object-left transition duration-300 group-hover:scale-[1.02]"
+              : undefined
+          }
         />
       )}
     />

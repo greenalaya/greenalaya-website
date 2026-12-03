@@ -10,4 +10,6 @@ export type BlogPost = {
   author_url?: string;
   author_role?: string;
   source_url?: string;
+  /** The cover has its title written on it; the blog list crops it from the left to keep the words. */
+  cover_has_text?: boolean;
 };

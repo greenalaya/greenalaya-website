@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 410" role="img" aria-labelledby="t d">
+  <title id="t">How local data becomes a warning</title>
+  <desc id="d">Six steps in a loop: community observes rivers, rain and slopes; hazard log of checked local records; AI model plus satellite and DHM data; expert check where a person confirms; local warning, clear and in local languages; community acts and moves to safety. What happened is logged and fed back to the community observers.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10z" fill="#8fa38f"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="410" fill="#ffffff"/>
+  <g font-family="Inter, Segoe UI, Roboto, Arial, sans-serif" text-anchor="middle">
+    <g stroke="#8fa38f" stroke-width="2.5" fill="none" marker-end="url(#a)">
+      <path d="M342 98H448"/>
+      <path d="M752 98H858"/>
+      <path d="M1010 150V258"/>
+      <path d="M858 310H752"/>
+      <path d="M448 310H342"/>
+      <path d="M190 258V150"/>
+    </g>
+    <text x="212" y="210" text-anchor="start" font-size="19" fill="#5b6b5b">what happened is logged</text>
+    <g fill="#e8f5e9" stroke="#2e7d32" stroke-width="3">
+      <rect x="40" y="48" width="300" height="100" rx="16"/>
+      <rect x="40" y="260" width="300" height="100" rx="16"/>
+    </g>
+    <g fill="#ffffff" stroke="#c9d4c6" stroke-width="2">
+      <rect x="450" y="48" width="300" height="100" rx="16"/>
+      <rect x="860" y="48" width="300" height="100" rx="16"/>
+      <rect x="860" y="260" width="300" height="100" rx="16"/>
+      <rect x="450" y="260" width="300" height="100" rx="16"/>
+    </g>
+    <g font-size="24" font-weight="700" fill="#14261a">
+      <text x="190" y="92">Community observes</text>
+      <text x="600" y="92">Hazard log</text>
+      <text x="1010" y="92">AI model</text>
+      <text x="1010" y="304">Expert check</text>
+      <text x="600" y="304">Local warning</text>
+      <text x="190" y="304">Community acts</text>
+    </g>
+    <g font-size="19" fill="#526152">
+      <text x="190" y="124">rivers, rain, slopes</text>
+      <text x="600" y="124">checked local records</text>
+      <text x="1010" y="124">plus satellite and DHM data</text>
+      <text x="1010" y="336">a person confirms</text>
+      <text x="600" y="336">clear, in local languages</text>
+      <text x="190" y="336">moves to safety</text>
+    </g>
+  </g>
+</svg>

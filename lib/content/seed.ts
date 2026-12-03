@@ -363,35 +363,211 @@ export const seedNewsPosts: NewsPost[] = [
 /** Shown when Supabase has no rows yet. Mirrors supabase/phase10-blog.sql. */
 export const seedBlogPosts: BlogPost[] = [
   {
+    id: "seed-fireflies-look-closer",
+    title:
+      "The Post That Made Me Look Closer: How a Social Media Myth Sparked a Firefly Research Journey",
+    slug: "fireflies-look-closer",
+    excerpt:
+      "A viral post said we are the last generation to see fireflies. Following it up led to a firefly larva on the Tribhuvan University campus and a new effort to document Nepal’s fireflies.",
+    content: `Have you ever seen a social media post and felt your curiosity spark? Mine was a simple one. At the end of [2024](https://www.sciencedirect.com/science/article/pii/S0048969724024720) and into early [2025](https://www.discovermagazine.com/are-we-really-the-last-generation-to-enjoy-twinkling-fireflies-in-the-summer-47681), my feed was full of the same message: “fireflies are gone and we are the last generation to witness them”.
+
+Only a random social media post, shared again and again across Facebook, Instagram and TikTok. That’s what struck me. A single post can change the way thousands of people think and it can even raise new questions. And for me, it did.
+
+## Starting with what people think
+If fireflies were really disappearing, what do people actually know and what do they perceive? I couldn’t answer that, so I started approaching it however I could; doing what I could, where I could. I prepared a questionnaire using the Kobo Toolbox to study people’s perceptions.
+
+I couldn’t do it alone. I shared the idea with my friends and colleagues. A few of them came up with many suggestions and helped me redesign the form. Then we started collecting responses from people across the country. It was our first small step which was driven by curiosity. No grand plan and no financial or technical support.
+
+## A firefly, a dark night and the festive season
+It was October 2, 2025, during Dashain. I was in my village (Dhungkharka, Bethanchowk RM) and I noticed an insect trapped in the light. I wasn’t sure what it was. I just took some photographs to upload to [iNaturalist](https://www.inaturalist.org/) (a free, global platform where anyone can record, identify, share and learn about all living creatures along with the date, location and other details). At that instant, I noticed something glowing on its back. It was faint green with a yellowish-toned flash. Then I turned the light off to see what it actually was and there it was: an adult firefly (*Lamprigera*) with a mild green glow near its tail.
+
+I was so curious and I did something simple. With little to no logic at all. I turned on my mobile’s camera and switched to video mode. After that, I turned the light off; the adult firefly moved so fast that my screen area was not enough to follow its path. I turned on the grid mode in the camera and observed the time taken (in seconds) by the firefly to cross each grid when it was dark (light turned off) and bright (light turned on). Each time, the same thing happened: with the light off, the firefly moved faster, crossing those grids in shorter time and with the light on, it rested and moved slowly.
+
+That small experiment left me with three big questions:
+
+- **How many firefly species does Nepal actually harbour?**
+- **How can we identify them?**
+- **Could artificial light at night (ALAN) be disturbing firefly communities?**
+
+The first and third questions bothered me the most. We know Nepal harbours more than [902 species of birds](https://birdlifenepal.org/public/uploads/files/Birds_of_Nepal_An_Official_Checklist_2025_Jan_5.pdf) and [212 species of mammals](https://www.researchgate.net/publication/324016106_The_status_of_Nepal's_mammals). Why was there no proper research and data about fireflies? When I went looking, I found only a handful of scientific records and the most recent ones were nearly [two decades old](https://npponepal.gov.np/progressfiles/1997-021-3-1743412037.pdf). How could we possibly overlook creatures so tiny, yet so beautiful and vital to our ecosystems?
+
+## Finding the right people at the right time
+Out of ideas and deeply immersed in research, I went seeking answers while walking around the premises of Tribhuvan University. One evening, at the Central Department of Botany, I noticed a glowing worm (Photo 1). Intrigued, I photographed and recorded videos of it for reference and later used Google Lens to help identify it. To my surprise, I discovered that it was likely the larval form of a firefly, a finding that was later supported through identification on iNaturalist as well. I was both surprised and shocked. Later, I learnt and observed that the larvae prey on slugs, earthworms and other soft-bodied creatures (Photo 2). This observation was astonishing.
+
+![Photo 1: Female firefly observed in the premises of Central Department of Botany, Tribhuvan University](/images/blog/fireflies/female-firefly-tu-botany.jpg "893x247")
+
+As the months of May and June arrived, I began noticing flashing, glowing insects at night. Seeing so many individuals within the TU premises sparked even greater curiosity. These insects were most visible in [damp areas](https://www.niehs.nih.gov/health/kids/topics/natural-world/wildlife/insects/firefly) with little or no artificial light. One evening, however, there was a power outage at around 7 PM across the university area. As I walked along a black-topped road I frequently use, I noticed numerous adult fireflies glowing along the roadside near the bushes, trees and open areas.
+
+![Photo 2: Larvae of fireflies preying on soft-bodied earthworms and slugs](/images/blog/fireflies/larvae-preying-on-earthworms-and-slugs.jpg "863x231")
+
+That moment led to an important realization for me. The fireflies had likely been there all along, but the bright streetlights had limited my ability to detect their bioluminescent signals. It was not an absence of fireflies, but rather a matter of detection.
+
+That same week, I met Shreejana Bajracharya and shared my observations, photographs, videos and experiences with her. She is pursuing her master’s degree in Zoology with a specialization in Entomology (the study of insects) and was working on pollinators for her thesis work. At that point, her final case study had not yet been decided.
+
+When I shared the idea of studying fireflies with her, she was immediately excited and joined the effort without hesitation. From that moment, things began to take shape. She brought strong expertise in insect identification and species-level work, while I contributed experience in research design, field planning and turning ideas into actionable research work. It turned out to be an unexpectedly perfect partnership; one I couldn’t have planned better.
+
+We were equally fortunate to have the support of her supervisor, [Prof. Dr. Daya Ram Bhusal](https://www.cdztu.edu.np/team/dr-daya-ram-bhusal/), a respected expert on pollinators with years of research experience. He welcomed the idea and encouraged us to pursue it, providing valuable guidance that helped launch our journey.
+
+When we visited the [Office of the Principal of Tribhuvan University](https://uc.tu.edu.np/) to seek permission for conducting firefly research within the university premises as part of her case study, the principal, [Prof. Dr. Akkal Dev Mishra](https://uc.tu.edu.np/messageFromHead/165), was both pleased and pleasantly surprised. He appreciated seeing young researchers dedicating their efforts to such small and often overlooked creatures. During our meeting, he shared stories from his own academic journey and expressed support for our initiative. His encouragement and confidence in our work left a lasting impression and became a source of inspiration as we moved forward.
+
+## Searching for fireflies
+Since then, we have been visiting the TU premises regularly, from agricultural fields and forest patches to roadside vegetation and building surroundings, searching for firefly larvae and adults. Sometimes we work alone, sometimes in pairs and sometimes alongside other enthusiastic friends and colleagues (Photo 3). Every sighting is recorded, every observation is documented and every detail is noted.
+
+![Photo 3: Searching for the larvae of fireflies and recording the relative humidity and temperature of the sites](/images/blog/fireflies/searching-for-larvae-at-night.jpg "547x244")
+
+To make this initiative accessible to everyone, we created an iNaturalist project called [Fireflies of the Himalayas (Junkiri)](https://www.inaturalist.org/projects/fireflies-of-himalayas-junkiri). Through this platform, we are building a growing database of firefly records from Nepal and beyond. At the same time, we have begun connecting with international researchers and organizations working on firefly conservation and research.
+
+As part of this journey, Shreejana is enrolled in an internship with the [Fireflies Asian Association](https://firefliesasianassociation.com/) and we also participated in the [three-day Firefly Symposium](https://lp.constantcontactpages.com/cu/6GFrtHL) organized by the [Xerces Society](https://www.xerces.org/). These experiences broadened our perspective and, in many ways, challenged us to rethink our assumptions. We realized that the gaps in firefly knowledge are not limited to Nepal. Globally, many aspects of firefly biology remain poorly understood, from species identification and distribution patterns to behavioural responses to environmental change.
+
+One fact surprised me the most. Many firefly species are identified primarily based on adult males, while information on females, larvae and other life stages remains remarkably limited. The more we learned, the more we realized how much there is still to discover, understand and learn.
+
+## What I’ve learned
+What started as a social media post with no supporting data has evolved into one of Greenalaya Nepal’s flagship initiatives, a growing effort to document Nepal’s fireflies through evidence, observation and collaboration.
+
+For me, the journey has been about far more than fireflies. It has been about curiosity, learning and finding people who are willing to explore questions that others might overlook. Looking back, the project was not only about discovering glowing insects in the dark, but it was also about finding the right people at the right time.
+
+A chance observation, a shared passion for research, supportive mentors and a willingness to investigate the unknown came together to create an opportunity none of us could have anticipated. What began with a simple question and an unverified social media post has grown into a collaborative effort to better understand an overlooked part of Nepal’s biodiversity.
+
+Sometimes the most meaningful scientific journeys begin with nothing more than curiosity, an open mind and the courage to look a little closer.
+
+## Join the journey
+If you have ever seen fireflies glowing near your home, village, farm, or forest, we invite you to contribute to our [iNaturalist project](https://www.inaturalist.org/projects/fireflies-of-himalayas-junkiri) (scan the QR code below). Every observation helps us better understand the distribution, diversity and conservation status of Nepal’s fireflies.
+
+![Scan to join Fireflies of the Himalayas (Junkiri) on iNaturalist](/images/blog/fireflies/junkiri-inaturalist-qr.png "220x220")
+
+Your record could become part of a growing national database, contribute to scientific research and connect you with a broader community of citizen scientists working to document Nepal’s biodiversity.
+
+**Who knows? The next important discovery might begin with a sighting from you.**
+
+## Sources
+
+- [Illuminating patterns of firefly abundance using citizen science data and machine learning models – Science of the Total Environment](https://www.sciencedirect.com/science/article/pii/S0048969724024720)
+- [Are we really the last generation to enjoy twinkling fireflies in the summer? – Discover Magazine](https://www.discovermagazine.com/are-we-really-the-last-generation-to-enjoy-twinkling-fireflies-in-the-summer-47681)
+- [Birds of Nepal: An Official Checklist (2025) – BirdLife Nepal](https://birdlifenepal.org/public/uploads/files/Birds_of_Nepal_An_Official_Checklist_2025_Jan_5.pdf)
+- [The status of Nepal’s mammals – ResearchGate](https://www.researchgate.net/publication/324016106_The_status_of_Nepal's_mammals)
+- [Earlier scientific records of insects in Nepal (PDF) – National Plant Protection Organization, Nepal](https://npponepal.gov.np/progressfiles/1997-021-3-1743412037.pdf)
+- [Fireflies – National Institute of Environmental Health Sciences (NIEHS)](https://www.niehs.nih.gov/health/kids/topics/natural-world/wildlife/insects/firefly)`,
+    featured_image_url: "/images/blog/fireflies/cover.jpg",
+    cover_has_text: true,
+    published_at: "2026-12-03T00:00:00.000Z",
+    author: "Binit Timalsina",
+    author_url: "/team/binit-timalsina",
+  },
+  {
+    id: "seed-data-before-algorithms",
+    title: "Data Before Algorithms: Why Nepal’s Early Warning Starts in the Village",
+    slug: "data-before-algorithms",
+    excerpt:
+      "In Nepal, our biggest gap in early warning is not algorithms. It is local data, and most of it can be collected by teachers, students, ward staff and volunteers.",
+    content: `## When the sensors went silent
+On the morning of 26 August 2026, a flood surged down the Bhotekoshi and Trishuli rivers. The river sensors near the border were swept away on the first day. Official SMS alerts went out, but they were generic, only in Nepali, and in some places arrived late.
+
+At Tribhuvan Trishuli Secondary School, the warning that mattered came another way. Relatives and friends upstream phoned people they knew downstream and described what they could see. Head teacher Rajendra Dawadi took the calls seriously and evacuated about [900 students](https://english.onlinekhabar.com/nepal-flood-community-warning.html). The flood hit the school about ten minutes later.
+
+No algorithm saved those children. A person who saw the river, and a person who trusted them, did.
+
+## The myth: “AI will fix it”
+As an environmentalist working on AI for the environment, I am excited about what AI can do for disaster risk management in Nepal. New models can [forecast river floods up to seven days ahead](https://www.ictworks.org/google-ai-flood-forecasting/), even in rivers with few gauges. Others combine satellite images, rainfall and ground movement to [forecast landslides days or weeks in advance](https://www.scidev.net/global/news/ai-forecasting-deployed-to-predict-nepal-landslides/).
+
+But there is a dangerous myth growing alongside this excitement: that a smart enough model can make up for what we don’t know on the ground. It can’t. Every AI model learns from data. If that data is missing, patchy or wrong, the model will be confidently wrong too.
+
+In Nepal, our biggest gap is not algorithms. It is local data.
+
+## Five reasons local data comes first
+1. **Models learn from the past, and much of our past is unrecorded.** Many landslides and floods in remote valleys were never logged. Many high-risk valleys still have no rain or river gauge at all, so when a storm builds upstream, nothing raises the alarm. That is what happened in Melamchi in June 2021. Researchers found afterwards that the heavy rain in the upper catchment may not have been captured by local rainfall stations, and the river level sensor stopped recording once the flood hit. With no early warning system in the watershed, it was informal warnings from upstream communities that saved lives downstream. Researchers name [limited historical landslide data](https://www.scidev.net/global/news/ai-forecasting-deployed-to-predict-nepal-landslides/) as a key barrier in countries like ours. Even so, Nepal recorded 513 landslides from June 2023 to June 2024, which killed 48 people. Each one is a lesson a model can only learn if someone writes it down.
+2. **The model builders say it themselves.** Antoinette Tordesillas, who leads the AI landslide project being rolled out in Nepal, says “the quality of the input data” will be critical for accuracy. The best algorithm cannot invent what was never measured.
+3. **Himalayan weather is extremely local.** On small rivers, a storm shifting about [5 km](https://english.onlinekhabar.com/early-warning-system-nepal-india.html) can make a forecast wrong. Short, local cloudbursts are among the hardest events to predict. Only nearby gauges and observers can catch them in time.
+4. **Satellites see pixels; people see the warning signs.** Radar can detect a slope creeping about [10 mm a month](https://kathmandupost.com/columns/2026/10/02/nepal-must-turn-satellite-observations-into-early-warnings). But a farmer sees the new crack in the terrace, the spring turning muddy, or the trees beginning to tilt. That knowledge rarely reaches any database.
+5. **Instruments fail exactly when we need them.** In the 2026 Trishuli flood, the first hydrological station was [swept away on day one](https://kathmandupost.com/interviews/2026/08/31/ndrrma-chief-dharmaraj-upreti-on-early-warning-system-survivor-rescue-and-relief-management), and power and internet went down. People and phone calls kept working. A resilient system needs human observers as well as machines.
+
+There is one more reason, and it may matter most: **people act on warnings they trust.** A generic SMS from a distant office is easy to ignore. A call from a relative upstream, a ward member or a teacher who knows the river, describing what they can see right now, gets people moving. That is exactly what happened at Tribhuvan Trishuli Secondary School.
+
+## What local data looks like
+Local data does not need expensive equipment. Most of it can be collected by teachers, students, ward staff and volunteers:
+
+| What to record | How | Why it helps |
+| --- | --- | --- |
+| River levels | Painted level marks on a bridge, or a low-cost sensor | Sets local danger levels and checks forecasts |
+| Rainfall | A simple rain gauge at a school or ward office, such as S4W-Nepal’s soda-bottle gauge (under US$1) | Catches local cloudbursts that regional stations miss |
+| Slope warning signs | Dated, geotagged photos of cracks, muddy springs, tilting trees | Gives early clues of landslides and helps check satellite alerts |
+| Past events | When and where each flood or slide happened, and how high the water rose | Builds the history that models learn from |
+| Warnings received | When an alert arrived and whether people acted | Shows where the warning chain breaks |
+
+The proof that this works is already in Nepal. ICIMOD’s [community-based flood early warning system](https://english.onlinekhabar.com/early-warning-system-nepal-india.html) on the Ratu River uses a river sensor and trained volunteers, at about US$3,500 per system. It reaches about 64,000 people a year. Before it, two to four people died in Ratu floods each monsoon. After 2017, deaths fell to almost none.
+
+Rainfall can be measured just as cheaply. Over a year of testing, S4W-Nepal’s soda-bottle rain gauges, which cost under US$1, were within about 3% of the standard gauge used by the Department of Hydrology and Meteorology (DHM). Their volunteers now send daily rainfall readings for flood work in the Roshi River basin, where a community-based early warning system is being designed.
+
+## How data becomes a warning
+
+![How local data becomes a warning: six steps in a loop, starting and ending with the community](/images/blog/data-before-algorithms-warning-loop.svg)
+
+The community sits at both ends of the chain. What people observe feeds the model, a trained person checks every alert, and what happens after each warning is logged so the next one is better.
+
+## What Greenalaya Nepal wants to do
+At Greenalaya Nepal, we want to build an AI-supported hazard monitoring and early warning network on one principle: **data before algorithms.** Before training any model, we want communities to be part of the data, and to get the benefits back.
+
+Our plan is to:
+
+- **Start a community hazard log:** Work with volunteers, teachers and students to record rainfall, river levels, slope warning signs and past disasters, using simple mobile or paper forms.
+- **Begin small, in high-risk areas:** Pilot the log in a few flood- and landslide-prone wards first. We aim to work with S4W-Nepal to place low-cost soda-bottle rain gauges at schools, ward offices and police stations. Local observers will record readings daily and send them by phone, and we will check the data and feed it into a shared central database. We will also train observers to recognise when readings signal high risk and when to raise an alert. Then we will learn what works and expand.
+- **Combine local and national data:** Check and clean community records, and combine them with satellite data and national sources such as DHM and the BIPAD portal.
+- **Use AI to support people, not replace them:** Build and test models that flag risks early, with a trained person checking every alert before it goes out.
+- **Give the data back:** Share what we learn through ward meetings, school sessions and simple maps, so communities can use their own data to plan and prepare.
+- **Work with local and national systems:** Partner with municipalities, the National Disaster Risk Reduction and Management Authority (NDRRMA), researchers and other organisations, so our work strengthens Nepal’s early warning system rather than running beside it.
+
+## Join us
+Good early warning in Nepal will not come from a server in Kathmandu alone. It will come from thousands of people who watch their rivers and slopes, and a system that listens to them.
+
+- **Schools and teachers:** host a rain gauge and turn data collection into a science lesson.
+- **Ward offices and municipalities:** partner with us to pilot the hazard log in your area.
+- **Volunteers and young technologists:** help collect, clean and map the data.
+- **Researchers and funders:** help us connect local data with the best models, responsibly.
+
+## Sources
+
+- [Community warnings during the 2026 Trishuli flood – Onlinekhabar](https://english.onlinekhabar.com/nepal-flood-community-warning.html)
+- [Google AI flood forecasting – ICTworks](https://www.ictworks.org/google-ai-flood-forecasting/)
+- [AI forecasting deployed to predict Nepal landslides – SciDev.Net](https://www.scidev.net/global/news/ai-forecasting-deployed-to-predict-nepal-landslides/)
+- [Nepal–India community flood early warning – Onlinekhabar](https://english.onlinekhabar.com/early-warning-system-nepal-india.html)
+- [Nepal must turn satellite observations into early warnings – The Kathmandu Post](https://kathmandupost.com/columns/2026/10/02/nepal-must-turn-satellite-observations-into-early-warnings)
+- [NDRRMA chief on the early warning system – The Kathmandu Post](https://kathmandupost.com/interviews/2026/08/31/ndrrma-chief-dharmaraj-upreti-on-early-warning-system-survivor-rescue-and-relief-management)
+- [The Melamchi flood disaster: cascading hazard and the need for multihazard risk management – ICIMOD](https://www.icimod.org/article/the-melamchi-flood-disaster/)
+- [Field reconnaissance after the Melamchi debris flow of June 2021 – ResearchGate](https://www.researchgate.net/publication/353184908_Multi-perspective_field_reconnaissance_after_the_Melamchi_debris_flow_of_June_15_2021_in_Central_Nepal)
+- [Soda Bottle Science: citizen science monsoon rainfall monitoring in Nepal – Frontiers in Earth Science](https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2019.00046/full)
+- [Closing the flood data gap in the Roshi River Basin – SmartPhones4Water](https://smartphones4water.org/from-disaster-to-preparedness-closing-the-flood-data-gap-in-the-roshi-river-basin/)`,
+    featured_image_url: "/images/blog/data-before-algorithms-hero.jpg",
+    cover_has_text: true,
+    published_at: "2026-11-12T00:00:00.000Z",
+    author: "Nabin Sapkota",
+    author_url: "/team/nabin-sapkota",
+    author_role: "Founder & Tech Lead · Greenalaya Nepal",
+  },
+  {
     id: "seed-ai-environment-nepal",
     title: "From Glaciers to Algorithms: How AI Can Help Nepal Watch Over Its Environment",
     slug: "ai-environment-nepal",
     excerpt:
       "Nepal’s environmental data gap is not a sign that little is happening. It exists because so much happens, so fast, in places so hard to reach.",
-    content: `![Satellites and riverside sensors watching over a Himalayan valley](/images/blog/glaciers-to-algorithms-hero.png)
-
-Nepal’s environmental data gap is not a sign that little is happening. It exists because so much happens, so fast, in places so hard to reach. A glacial lake can burst on the far side of a border, a forest fire can jump a ridge overnight, and a monsoon cloudburst can turn a quiet khola (stream) into a torrent within an hour. By the time a human report reaches Kathmandu, the event is often over.
+    content: `Nepal’s environmental data gap is not a sign that little is happening. It exists because so much happens, so fast, in places so hard to reach. A glacial lake can burst on the far side of a border, a forest fire can jump a ridge overnight, and a monsoon cloudburst can turn a quiet khola (stream) into a torrent within an hour. By the time a human report reaches Kathmandu, the event is often over.
 
 This is the gap that artificial intelligence, paired with satellites and sensors, is starting to close. In this post, I look past the hype at what AI can realistically do for Nepal’s environment: where it already works, where it breaks down in a country like ours, and what it would take to get it right.
 
 ## The problem: our hazards move faster than our warnings
-On the morning of 26 August 2026, a large rock–ice collapse on the north-facing slope of Langtang Lirung in Rasuwa district triggered an ice–rock avalanche and a cascading debris flow and flood that travelled downstream through the Lhende, Bhote Koshi and Trishuli river systems ([ICIMOD Q&A](https://www.icimod.org/kyirong-rasuwa-flood-2026-nepal-china-border/)). As of mid-October, Nepal’s National Disaster Risk Reduction and Management Authority (NDRRMA) reports about 1,455 deaths, with more than 5,000 people still missing. Its rapid damage and needs assessment puts economic losses at about US$883 million and total recovery and reconstruction needs at nearly US$4.8 billion (NDRRMA via [Deccan Chronicle](https://deccanchronicle.com/world/neighbours/nepal-flash-flood-sweeps-away-over-35-houses-bridges-in-gorkha-1994851); [Clickmandu](https://english.clickmandu.com/2026/10/11864)). The official technical reports show how quickly the first half hour unfolded:
+On the morning of 26 August 2026, a large rock–ice collapse on the north-facing slope of Langtang Lirung in Rasuwa district triggered an [ice–rock avalanche and a cascading debris flow and flood](https://www.icimod.org/kyirong-rasuwa-flood-2026-nepal-china-border/) that travelled downstream through the Lhende, Bhote Koshi and Trishuli river systems. As of mid-October, Nepal’s National Disaster Risk Reduction and Management Authority (NDRRMA) reports [about 1,455 deaths](https://deccanchronicle.com/world/neighbours/nepal-flash-flood-sweeps-away-over-35-houses-bridges-in-gorkha-1994851), with more than 5,000 people still missing. Its rapid damage and needs assessment puts economic losses at about US$883 million and [total recovery and reconstruction needs at nearly US$4.8 billion](https://english.clickmandu.com/2026/10/11864). The [official technical reports](https://english.onlinekhabar.com/technical-report-rasuwa-flood.html) show how quickly [the first half hour unfolded](https://english.nepalnews.com/s/explainers/bhote-koshi-catastrophe-a-360-degree-look-at-what-happened-what-went-wrong-and-what-comes-next/):
 
 - **08:37:** A seismic event is recorded. It is later identified as the collapse itself, not an earthquake.
 - **~08:40:** The debris flood reaches the Bhote Koshi at the Nepal–China border. The Syafrubesi gauge reads 1.62 m, against a 6 m warning level.
 - **08:50:** The Syafrubesi station stops transmitting. Four gauging stations are eventually swept away.
 - **~08:56:** The Department of Hydrology and Meteorology learns of the flood, about 16 minutes after it reached the border.
-- **Shortly after:** More than 600,000 SMS warnings go out, too late for communities nearest the source.
+- **Shortly after:** More than 600,000 SMS warnings go out, [too late for communities nearest the source](https://www.preventionweb.net/news/emergency-warnings-werent-enough-save-nepals-flood-ravaged-villages-expert-explains).
 
-Sources: [OnlineKhabar technical report summary](https://english.onlinekhabar.com/technical-report-rasuwa-flood.html); [Nepal News](https://english.nepalnews.com/s/explainers/bhote-koshi-catastrophe-a-360-degree-look-at-what-happened-what-went-wrong-and-what-comes-next/); [PreventionWeb](https://www.preventionweb.net/news/emergency-warnings-werent-enough-save-nepals-flood-ravaged-villages-expert-explains).
-
-The warning system worked as designed. The problem is what it was designed for. Nepal’s flood forecasting relies mainly on rainfall and river-level readings, and its gauges are built to detect gradual rises, not a wall of debris ([Republica](https://myrepublica.nagariknetwork.com/news/bhotekoshi-flood-where-happiness-was-washed-away-10-52.html)). The source area sat in what reporters called a monitoring blind spot. This was the second disaster in that valley in just over a year: in July 2025, a supraglacial lake in Tibet grew to about 0.64 km² and burst into the same river ([Climate Home News](https://www.climatechangenews.com/2025/08/27/nepal-and-china-agree-to-cooperate-on-glacial-lake-flooding-as-warming-hikes-threat/)).
+The warning system worked as designed. The problem is what it was designed for. Nepal’s flood forecasting relies mainly on rainfall and river-level readings, and its [gauges are built to detect gradual rises, not a wall of debris](https://myrepublica.nagariknetwork.com/news/bhotekoshi-flood-where-happiness-was-washed-away-10-52.html). The source area sat in what reporters called a monitoring blind spot. This was the second disaster in that valley in just over a year: in July 2025, a [supraglacial lake in Tibet grew to about 0.64 km² and burst](https://www.climatechangenews.com/2025/08/27/nepal-and-china-agree-to-cooperate-on-glacial-lake-flooding-as-warming-hikes-threat/) into the same river.
 
 The Rasuwa disaster is an extreme example of a wider pattern in Nepal’s environment:
 
-- **The cryosphere is changing faster than we can survey it.** Hindu Kush Himalayan glaciers lost mass 65% faster in 2011–2020 than in the previous decade and could lose up to 80% of their volume by 2100 on current emissions ([ICIMOD HI-WISE](https://hkh.icimod.org/hi-wise/media/press-release/)).
-- **Forest fires are a public-health problem, not just a forestry one.** In early 2021, NASA’s VIIRS sensor detected roughly 41,000 fire hotspots in Nepal in just over three months ([NASA](https://science.nasa.gov/?p=1053928)). In fire season, smoke regularly pushes air pollution to unhealthy levels, and Kathmandu’s AQI crossed 200 again in April 2026 ([Kathmandu Post](https://kathmandupost.com/health/2026/04/15/after-brief-relief-kathmandu-air-slips-back-to-unhealthy); [Rising Nepal](https://risingnepaldaily.com/news/79243)).
-- **Biodiversity is rich but under-recorded.** Researchers still describe Nepal’s butterfly data, for example, as incomplete and out of date ([Kathmandu Post](https://kathmandupost.com/climate-environment/2026/09/16/nepal-begins-a-nationwide-butterfly-count)).
+- **The cryosphere is changing faster than we can survey it.** Hindu Kush Himalayan glaciers [lost mass 65% faster in 2011–2020](https://hkh.icimod.org/hi-wise/media/press-release/) than in the previous decade and could lose up to 80% of their volume by 2100 on current emissions.
+- **Forest fires are a public-health problem, not just a forestry one.** In early 2021, NASA’s VIIRS sensor detected [roughly 41,000 fire hotspots](https://science.nasa.gov/?p=1053928) in Nepal in just over three months. In fire season, smoke regularly pushes air pollution to [unhealthy levels](https://risingnepaldaily.com/news/79243), and Kathmandu’s AQI [crossed 200 again in April 2026](https://kathmandupost.com/health/2026/04/15/after-brief-relief-kathmandu-air-slips-back-to-unhealthy).
+- **Biodiversity is rich but under-recorded.** Researchers still describe Nepal’s butterfly data, for example, as [incomplete and out of date](https://kathmandupost.com/climate-environment/2026/09/16/nepal-begins-a-nationwide-butterfly-count).
 
 The common thread is not a lack of concern. It is a lack of continuous, local observation, and of systems that turn observations into action quickly.
 
@@ -401,9 +577,9 @@ The common thread is not a lack of concern. It is a lack of continuous, local ob
 
 AI earns its place where the data is too large, or the signal too fast, for people to watch. Look at the timeline again: the earliest evidence of the disaster was the 08:37 seismic signal, minutes before any river gauge reacted. That gap is where AI is most useful.
 
-**1. Treat seismometers as hazard sensors.** Large rock and ice collapses produce seismic signals that differ from earthquakes, with emergent onsets and strong long-period energy. The USGS later classified the August signal as a landslide ([USGS](https://earthquake.usgs.gov/earthquakes/eventpage/us7000tbwb)). Machine-learning classifiers trained on global catalogues of known landslides and avalanches could, in principle, make that call within minutes, although they would need testing on Himalayan events to keep false alarms low. Paired with the location of high-risk slopes and lakes, a classification of “mass movement upstream of a populated river” could trigger an automatic alert, rather than waiting for a gauge that may already be destroyed.
+**1. Treat seismometers as hazard sensors.** Large rock and ice collapses produce seismic signals that differ from earthquakes, with emergent onsets and strong long-period energy. The USGS later [classified the August signal as a landslide](https://earthquake.usgs.gov/earthquakes/eventpage/us7000tbwb). Machine-learning classifiers trained on global catalogues of known landslides and avalanches could, in principle, make that call within minutes, although they would need testing on Himalayan events to keep false alarms low. Paired with the location of high-risk slopes and lakes, a classification of “mass movement upstream of a populated river” could trigger an automatic alert, rather than waiting for a gauge that may already be destroyed.
 
-**2. Watch every glacial lake and unstable slope from orbit.** Sentinel-2 provides free optical images at 10 m resolution and revisits the same place about every five days, although monsoon cloud can hide the ground for weeks at a time. Sentinel-1 radar, now flown by the Sentinel-1C and 1D pair, sees through cloud and repeats the same view every six days. Images typically reach users within hours of capture ([Copernicus](https://dataspace.copernicus.eu/news/2026-4-2-sentinel-1d-user-data-opening-and-future-plans); [eoPortal](https://www.eoportal.org/satellite-missions/copernicus-sentinel-2)). In principle, deep-learning segmentation models can map glacial lakes on cloud-free images and flag unusual growth for an expert to check, but they still make enough errors that they should support human analysts, not replace them. The July 2025 lake went from not visible to over 0.6 km² in under a week ([Khabarhub](https://english.khabarhub.com/2025/10/484718/)), a change of the kind an automated screening system could help catch. The technical challenges are real: frozen or debris-covered lakes, mountain shadow and turbid water all confuse models, so radar and optical data work best combined. Radar interferometry can also detect slopes that are slowly creeping before they fail.
+**2. Watch every glacial lake and unstable slope from orbit.** Sentinel-2 provides [free optical images at 10 m resolution](https://www.eoportal.org/satellite-missions/copernicus-sentinel-2) and revisits the same place about every five days, although monsoon cloud can hide the ground for weeks at a time. Sentinel-1 radar, now flown by the [Sentinel-1C and 1D pair](https://dataspace.copernicus.eu/news/2026-4-2-sentinel-1d-user-data-opening-and-future-plans), sees through cloud and repeats the same view every six days. Images typically reach users within hours of capture. In principle, deep-learning segmentation models can map glacial lakes on cloud-free images and flag unusual growth for an expert to check, but they still make enough errors that they should support human analysts, not replace them. The July 2025 lake [went from not visible to over 0.6 km² in under a week](https://english.khabarhub.com/2025/10/484718/), a change of the kind an automated screening system could help catch. The technical challenges are real: frozen or debris-covered lakes, mountain shadow and turbid water all confuse models, so radar and optical data work best combined. Radar interferometry can also detect slopes that are slowly creeping before they fail.
 
 **3. Make sensor networks smarter and harder to break.** Low-cost river, rain and air-quality sensors drift and fail. Models trained against a few reference stations can correct drift, fill gaps and treat a sudden loss of signal as information. Four stations falling silent in sequence down one river is itself a warning.
 
@@ -418,9 +594,9 @@ Most of the hype skips the failure modes. In Nepal, four stand out.
 
 **Global models do not know local ground.** Most training data comes from flatter, better-mapped parts of the world. A lake-mapping model can confuse snow-covered debris with water; an image classifier can mislabel a Himalayan species it has rarely seen. In Nepal, the bottleneck is not algorithms. It is labelled local data: mapped past events, ground-truthed lake surveys and verified species records.
 
-**A warning is only as good as its last mile.** In Nuwakot, headteacher Rajendra Dawadi evacuated about 900 students minutes before the flood destroyed his school. He received four separate warnings, including one from Betrawati just upstream, and the head of the IFRC credited his Red Cross preparedness training ([IBTimes](https://www.ibtimes.co.uk/heroic-headteacher-saves-900-students-nepal-flood-1817065); [Jagan Chapagain](https://x.com/jagan_chapagain/status/2105685621473779763)). Elsewhere, some people went onto bridges to film the flood even after being warned ([Republica](https://myrepublica.nagariknetwork.com/news/bhotekoshi-flood-where-happiness-was-washed-away-10-52.html)). Faster detection buys nothing without trusted channels and practised responses. AI should feed ward offices, schools, FM radio and community groups, not bypass them.
+**A warning is only as good as its last mile.** In Nuwakot, headteacher Rajendra Dawadi [evacuated about 900 students](https://www.ibtimes.co.uk/heroic-headteacher-saves-900-students-nepal-flood-1817065) minutes before the flood destroyed his school. He received four separate warnings, including one from Betrawati just upstream, and the head of the IFRC [credited his Red Cross preparedness training](https://x.com/jagan_chapagain/status/2105685621473779763). Elsewhere, some people [went onto bridges to film the flood](https://myrepublica.nagariknetwork.com/news/bhotekoshi-flood-where-happiness-was-washed-away-10-52.html) even after being warned. Faster detection buys nothing without trusted channels and practised responses. AI should feed ward offices, schools, FM radio and community groups, not bypass them.
 
-**AI can also pollute the information space.** After the flood, the Press Council ordered 72 social-media users to remove content, and fact-checkers found AI-generated videos, recycled footage and fraudulent donation QR codes circulating as real ([Kathmandu Post](https://kathmandupost.com/national/2026/08/31/in-disaster-aftermath-nepal-battles-a-flood-of-misinformation); [Onmanorama/PTI](https://www.onmanorama.com/news/world/2026/09/01/after-flash-floods-nepal-now-battles-ai-generated-visuals-on-social-media.html)). Credible, verified information is now part of disaster response.
+**AI can also pollute the information space.** After the flood, the Press Council [ordered 72 social-media users to remove content](https://kathmandupost.com/national/2026/08/31/in-disaster-aftermath-nepal-battles-a-flood-of-misinformation), and fact-checkers found [AI-generated videos, recycled footage and fraudulent donation QR codes](https://www.onmanorama.com/news/world/2026/09/01/after-flash-floods-nepal-now-battles-ai-generated-visuals-on-social-media.html) circulating as real. Credible, verified information is now part of disaster response.
 
 There are hard practical limits too. False alarms erode trust quickly. Remote sensors need power, telemetry and maintenance, and must survive the very hazard they measure. And the riskiest sources often sit across a border, where data sharing depends on diplomacy rather than technology.
 
@@ -428,11 +604,11 @@ There are hard practical limits too. False alarms erode trust quickly. Remote se
 
 ![A camera trap on a tree flagging a red panda among its captured frames](/images/blog/glaciers-to-algorithms-camera-trap.png)
 
-At [Greenalaya Nepal](https://www.greenalayanepal.org.np/), my team and I are researching these problems and opportunities. Our aim is to ensure that the AI tools Nepal adopts are built on Nepali data, tested in Nepali conditions and trusted by the communities who depend on them. We are starting with biodiversity, where the data gap is clearest, but the approach we are building, with AI doing the first pass, experts validating and records shared openly, applies just as much to hazard monitoring.
+At Greenalaya Nepal, my team and I are researching these problems and opportunities. Our aim is to ensure that the AI tools Nepal adopts are built on Nepali data, tested in Nepali conditions and trusted by the communities who depend on them. We are starting with biodiversity, where the data gap is clearest, but the approach we are building, with AI doing the first pass, experts validating and records shared openly, applies just as much to hazard monitoring.
 
 Our next major project is **Chinari**, a knowledge ecosystem for Nepal’s biodiversity. It is designed to bring together camera-trap detection, species identification, expert validation, and long-term monitoring and analysis across Nepal’s regions. The core idea is that AI does the first pass, flagging animals in camera-trap frames and suggesting identifications, while Nepali experts validate the results. Every validated record then improves the models and adds to a shared national knowledge base.
 
-The groundwork is already in the field. Our fourth nationwide Big Butterfly Count, run with Butterfly Watchers Nepal in September 2026, involved more than 100 volunteers surveying 25 sites, with each observation photographed and uploaded to iNaturalist ([Kathmandu Post](https://kathmandupost.com/climate-environment/2026/09/16/nepal-begins-a-nationwide-butterfly-count)). Records like these are scientific evidence and, once verified, training data for models that need to learn Nepal’s species.
+The groundwork is already in the field. Our [fourth nationwide Big Butterfly Count](https://kathmandupost.com/climate-environment/2026/09/16/nepal-begins-a-nationwide-butterfly-count), run with Butterfly Watchers Nepal in September 2026, involved more than 100 volunteers surveying 25 sites, with each observation photographed and uploaded to iNaturalist. Records like these are scientific evidence and, once verified, training data for models that need to learn Nepal’s species.
 
 ## What would make the difference
 AI will not stop a glacier from collapsing. Used well, it can buy minutes in a flood, days in a fire season and years of insight into ecosystems we barely document. Drawing on the lessons of August, these are the priorities I would argue for:
@@ -449,34 +625,33 @@ The question for Nepal is not whether to use AI. It is whose data, whose priorit
 
 ## Sources
 
-- Clickmandu. “[One month since the devastating Bhotekoshi flood: How can Nepal move forward with the recovery drive?](https://english.clickmandu.com/2026/10/11864)” 1 October 2026.
-- Climate Home News. “[Nepal and China agree to cooperate on glacial lake flooding, as warming hikes threat.](https://www.climatechangenews.com/2025/08/27/nepal-and-china-agree-to-cooperate-on-glacial-lake-flooding-as-warming-hikes-threat/)” 27 August 2025.
-- Copernicus Data Space Ecosystem. “[Sentinel-1D user data opening and future plans.](https://dataspace.copernicus.eu/news/2026-4-2-sentinel-1d-user-data-opening-and-future-plans)” 2 April 2026.
-- Deccan Chronicle. “[Nepal hit by fresh flash floods; houses and bridges washed away.](https://deccanchronicle.com/world/neighbours/nepal-flash-flood-sweeps-away-over-35-houses-bridges-in-gorkha-1994851)” October 2026.
-- eoPortal (ESA). “[Copernicus: Sentinel-2.](https://www.eoportal.org/satellite-missions/copernicus-sentinel-2)” Mission page, accessed October 2026.
-- IBTimes UK. “[Nepal principal’s 900 rescued students are a rare bright spot amid nearly 1,000 flood deaths.](https://www.ibtimes.co.uk/heroic-headteacher-saves-900-students-nepal-flood-1817065)” September 2026.
-- ICIMOD. “[Water, Ice, Society, and Ecosystems in the Hindu Kush Himalaya (HI-WISE)](https://hkh.icimod.org/hi-wise/media/press-release/)”, press release. 20 June 2023.
-- ICIMOD. “[Kyirong–Rasuwa Flood 2026: Q&A.](https://www.icimod.org/kyirong-rasuwa-flood-2026-nepal-china-border/)” 2026.
-- Jagan Chapagain (IFRC Secretary General). [Post on X.](https://x.com/jagan_chapagain/status/2105685621473779763)
-- The Kathmandu Post. “[After brief relief, Kathmandu air slips back to unhealthy.](https://kathmandupost.com/health/2026/04/15/after-brief-relief-kathmandu-air-slips-back-to-unhealthy)” 15 April 2026.
-- The Kathmandu Post. “[In disaster aftermath, Nepal battles a flood of misinformation.](https://kathmandupost.com/national/2026/08/31/in-disaster-aftermath-nepal-battles-a-flood-of-misinformation)” 31 August 2026.
-- The Kathmandu Post. “[Nepal begins a nationwide butterfly count.](https://kathmandupost.com/climate-environment/2026/09/16/nepal-begins-a-nationwide-butterfly-count)” 16 September 2026.
-- Khabarhub. “[Satellite analysis shows GLOF as trigger behind devastating Rasuwa flood.](https://english.khabarhub.com/2025/10/484718/)” 10 July 2025.
-- NASA Earth Observatory. “[A Fierce Fire Season in Nepal.](https://science.nasa.gov/?p=1053928)” 15 April 2021.
-- Nepal News. “[Bhote Koshi catastrophe: A 360-degree look at what happened, what went wrong and what comes next.](https://english.nepalnews.com/s/explainers/bhote-koshi-catastrophe-a-360-degree-look-at-what-happened-what-went-wrong-and-what-comes-next/)” August 2026.
-- OnlineKhabar. “[Technical report details Bhotekoshi flood’s journey from Tibet to Devghat.](https://english.onlinekhabar.com/technical-report-rasuwa-flood.html)” August 2026.
-- Onmanorama / PTI. “[After flash floods, Nepal now battles AI-generated visuals on social media.](https://www.onmanorama.com/news/world/2026/09/01/after-flash-floods-nepal-now-battles-ai-generated-visuals-on-social-media.html)” 1 September 2026.
-- PreventionWeb. “[Emergency warnings weren’t enough to save Nepal’s flood-ravaged villages. An expert explains.](https://www.preventionweb.net/news/emergency-warnings-werent-enough-save-nepals-flood-ravaged-villages-expert-explains)” September 2026.
-- Republica. “[Bhotekoshi flood exposes Nepal’s warning system, raises questions over state accountability.](https://myrepublica.nagariknetwork.com/news/bhotekoshi-flood-where-happiness-was-washed-away-10-52.html)” September 2026.
-- The Rising Nepal. “[Kathmandu among most polluted cities.](https://risingnepaldaily.com/news/79243)” 25 April 2026.
-- U.S. Geological Survey. “[M 5.2 Landslide — 55 km NW of Kodari, Nepal.](https://earthquake.usgs.gov/earthquakes/eventpage/us7000tbwb)” 26 August 2026.`,
-    featured_image_url: "/images/blog/glaciers-to-algorithms-hero.png",
+- [Kyirong–Rasuwa Flood 2026: Q&A – ICIMOD](https://www.icimod.org/kyirong-rasuwa-flood-2026-nepal-china-border/)
+- [Nepal hit by fresh flash floods; houses and bridges washed away – Deccan Chronicle](https://deccanchronicle.com/world/neighbours/nepal-flash-flood-sweeps-away-over-35-houses-bridges-in-gorkha-1994851)
+- [One month since the devastating Bhotekoshi flood – Clickmandu](https://english.clickmandu.com/2026/10/11864)
+- [Technical report on the Bhotekoshi flood’s journey from Tibet to Devghat – Onlinekhabar](https://english.onlinekhabar.com/technical-report-rasuwa-flood.html)
+- [Bhote Koshi catastrophe: what happened, what went wrong and what comes next – Nepal News](https://english.nepalnews.com/s/explainers/bhote-koshi-catastrophe-a-360-degree-look-at-what-happened-what-went-wrong-and-what-comes-next/)
+- [Emergency warnings weren’t enough to save Nepal’s flood-ravaged villages – PreventionWeb](https://www.preventionweb.net/news/emergency-warnings-werent-enough-save-nepals-flood-ravaged-villages-expert-explains)
+- [Bhotekoshi flood exposes Nepal’s warning system – Republica](https://myrepublica.nagariknetwork.com/news/bhotekoshi-flood-where-happiness-was-washed-away-10-52.html)
+- [Nepal and China agree to cooperate on glacial lake flooding – Climate Home News](https://www.climatechangenews.com/2025/08/27/nepal-and-china-agree-to-cooperate-on-glacial-lake-flooding-as-warming-hikes-threat/)
+- [Water, Ice, Society, and Ecosystems in the Hindu Kush Himalaya (HI-WISE) – ICIMOD](https://hkh.icimod.org/hi-wise/media/press-release/)
+- [A fierce fire season in Nepal – NASA Earth Observatory](https://science.nasa.gov/?p=1053928)
+- [Kathmandu among most polluted cities – The Rising Nepal](https://risingnepaldaily.com/news/79243)
+- [After brief relief, Kathmandu air slips back to unhealthy – The Kathmandu Post](https://kathmandupost.com/health/2026/04/15/after-brief-relief-kathmandu-air-slips-back-to-unhealthy)
+- [Nepal begins a nationwide butterfly count – The Kathmandu Post](https://kathmandupost.com/climate-environment/2026/09/16/nepal-begins-a-nationwide-butterfly-count)
+- [M 5.2 landslide, 55 km NW of Kodari, Nepal – U.S. Geological Survey](https://earthquake.usgs.gov/earthquakes/eventpage/us7000tbwb)
+- [Copernicus: Sentinel-2 – eoPortal (ESA)](https://www.eoportal.org/satellite-missions/copernicus-sentinel-2)
+- [Sentinel-1D user data opening and future plans – Copernicus Data Space Ecosystem](https://dataspace.copernicus.eu/news/2026-4-2-sentinel-1d-user-data-opening-and-future-plans)
+- [Satellite analysis shows GLOF as trigger behind devastating Rasuwa flood – Khabarhub](https://english.khabarhub.com/2025/10/484718/)
+- [Nepal principal’s 900 rescued students are a rare bright spot – IBTimes UK](https://www.ibtimes.co.uk/heroic-headteacher-saves-900-students-nepal-flood-1817065)
+- [Post on X – Jagan Chapagain, IFRC Secretary General](https://x.com/jagan_chapagain/status/2105685621473779763)
+- [In disaster aftermath, Nepal battles a flood of misinformation – The Kathmandu Post](https://kathmandupost.com/national/2026/08/31/in-disaster-aftermath-nepal-battles-a-flood-of-misinformation)
+- [After flash floods, Nepal now battles AI-generated visuals on social media – Onmanorama / PTI](https://www.onmanorama.com/news/world/2026/09/01/after-flash-floods-nepal-now-battles-ai-generated-visuals-on-social-media.html)`,
+    featured_image_url: "/images/blog/glaciers-to-algorithms-cover.jpg",
+    cover_has_text: true,
     published_at: "2026-10-02T00:00:00.000Z",
     author: "Pritam Thapa",
     author_url: "/team/pritam-thapa",
     author_role: "AI Research Engineer · Greenalaya Nepal",
-    source_url:
-      "https://medium.com/@pritamth.ai/from-glaciers-to-algorithms-how-ai-can-help-nepal-watch-over-its-environment-94c826c4a16e",
   },
 ];
 

@@ -20,7 +20,12 @@ type PageProps = {
   params: Promise<{ slug: string }>;
 };
 
-const imagePattern = /^!\[([^\]]*)\]\(((?:https?:\/\/|\/)[^)]+)\)$/;
+/**
+ * A picture on its own line: ![caption](/path.jpg). Pictures are cropped to 3:2 unless their
+ * size is given, ![caption](/path.jpg "893x247"); then they keep their own shape (photo strips,
+ * QR codes), shown no wider than they really are.
+ */
+const imagePattern = /^!\[([^\]]*)\]\(((?:https?:\/\/|\/)[^)\s]+)(?:\s+"(\d+)x(\d+)")?\)$/;
 
 /** Pre-build the known posts; any post only in Supabase still renders on first request. */
 export function generateStaticParams() {
@@ -161,7 +166,112 @@ function renderArticleContent(content: string): ReactNode[] {
       continue;
     }
 
+    if (trimmed.startsWith("|")) {
+      const rows: string[][] = [];
+      while (index < lines.length && lines[index].trim().startsWith("|")) {
+        const row = lines[index].trim();
+        // Skip the |---|---| separator row under the header.
+        if (!/^\|[\s:|-]+\|$/.test(row)) {
+          rows.push(
+            row
+              .replace(/^\||\|$/g, "")
+              .split("|")
+              .map((cell) => cell.trim()),
+          );
+        }
+        index += 1;
+      }
+
+      const [head, ...bodyRows] = rows;
+      const tableStart = index - rows.length;
+      blocks.push(
+        <div
+          key={tableStart}
+          className="!my-10 overflow-x-auto rounded-2xl border border-border bg-card"
+        >
+          <table className="w-full min-w-[36rem] border-collapse text-left text-base leading-7">
+            <thead className="bg-secondary text-foreground">
+              <tr>
+                {head.map((cell, cellIndex) => (
+                  <th key={cellIndex} scope="col" className="px-5 py-3.5 font-semibold">
+                    {renderInlineMarkdown(cell, `table-${tableStart}-head-${cellIndex}`)}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {bodyRows.map((row, rowIndex) => (
+                <tr key={rowIndex} className="border-t border-border align-top">
+                  {row.map((cell, cellIndex) =>
+                    cellIndex === 0 ? (
+                      <th
+                        key={cellIndex}
+                        scope="row"
+                        className="px-5 py-4 font-semibold text-foreground"
+                      >
+                        {renderInlineMarkdown(cell, `table-${tableStart}-${rowIndex}-${cellIndex}`)}
+                      </th>
+                    ) : (
+                      <td key={cellIndex} className="px-5 py-4">
+                        {renderInlineMarkdown(cell, `table-${tableStart}-${rowIndex}-${cellIndex}`)}
+                      </td>
+                    ),
+                  )}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>,
+      );
+      isLead = false;
+      continue;
+    }
+
     const image = trimmed.match(imagePattern);
+    if (image && image[2].endsWith(".svg")) {
+      // Diagrams keep their own proportions instead of being cropped to 3:2.
+      const [, alt, src] = image;
+      blocks.push(
+        <figure key={index} className="!my-12">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={src}
+            alt={alt}
+            className="h-auto w-full rounded-2xl border border-border bg-white"
+            loading="lazy"
+          />
+          {alt ? (
+            <figcaption className="mt-3 text-sm leading-6 text-muted-foreground">{alt}</figcaption>
+          ) : null}
+        </figure>,
+      );
+      isLead = false;
+      index += 1;
+      continue;
+    }
+
+    if (image && image[3] && image[4]) {
+      const [, alt, src, width, height] = image;
+      blocks.push(
+        <figure key={index} className="!my-12">
+          <Image
+            src={src}
+            alt={alt}
+            width={Number(width)}
+            height={Number(height)}
+            sizes={`(min-width: 1024px) min(760px, ${width}px), 100vw`}
+            className="h-auto max-w-full rounded-2xl bg-muted"
+          />
+          {alt ? (
+            <figcaption className="mt-3 text-sm leading-6 text-muted-foreground">{alt}</figcaption>
+          ) : null}
+        </figure>,
+      );
+      isLead = false;
+      index += 1;
+      continue;
+    }
+
     if (image) {
       const [, alt, src] = image;
       blocks.push(
@@ -236,6 +346,7 @@ function renderArticleContent(content: string): ReactNode[] {
       const line = lines[index].trim();
       if (
         !line ||
+        line.startsWith("|") ||
         /^##\s+/.test(line) ||
         imagePattern.test(line) ||
         line.startsWith("- ") ||
@@ -300,6 +411,8 @@ export default async function BlogDetailPage({ params }: PageProps) {
                   loading="eager"
                   fetchPriority="high"
                   sizes="100vw"
+                  // Faded under a dark overlay, so a lighter file looks the same.
+                  quality={50}
                   className="object-cover object-center opacity-45"
                 />
                 <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(4,18,8,0.96)_0%,rgba(4,18,8,0.76)_48%,rgba(4,18,8,0.2)_100%)]" />

@@ -16,8 +16,21 @@ type PageMetaInput = {
   noIndex?: boolean;
   /** Use site name only — for homepage SERP title matching branded site name. */
   siteNameTitle?: boolean;
+  /** A wide photo shown as-is when the link is shared (blog and news covers). */
   image?: string | null;
+  /** A picture placed beside the title on the branded share card (project art, covers, portraits). */
+  cardImage?: string | null;
+  /** "contain" for logos and book covers that must not be cropped. */
+  cardFit?: "cover" | "contain";
 };
+
+/** URL of the branded share card for a page with no wide photo of its own. */
+export function shareCardUrl(title: string, image?: string | null, fit?: "cover" | "contain") {
+  const params = new URLSearchParams({ title });
+  if (image) params.set("image", image);
+  if (fit === "contain") params.set("fit", "contain");
+  return `/og?${params.toString()}`;
+}
 
 export function pageMetadata({
   title,
@@ -26,9 +39,12 @@ export function pageMetadata({
   noIndex = false,
   siteNameTitle = false,
   image,
+  cardImage,
+  cardFit,
 }: PageMetaInput): Metadata {
   const url = path === undefined ? undefined : `${siteConfig.url}${path}`;
-  const imagePath = image ?? siteConfig.ogImage;
+  const imagePath =
+    image ?? shareCardUrl(siteNameTitle ? siteConfig.tagline : title, cardImage, cardFit);
   const ogImage = imagePath.startsWith("http") ? imagePath : `${siteConfig.url}${imagePath}`;
   const fullTitle = siteNameTitle ? siteConfig.name : documentTitle(title);
 
@@ -47,7 +63,7 @@ export function pageMetadata({
       siteName: siteConfig.name,
       title: fullTitle,
       description,
-      images: [{ url: ogImage, width: 1200, height: 630, alt: siteConfig.name }],
+      images: [{ url: ogImage, width: 1200, height: 630, alt: fullTitle }],
     },
     twitter: {
       card: "summary_large_image",

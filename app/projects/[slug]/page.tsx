@@ -31,6 +31,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title: butterflyProject.title,
       description: butterflyProject.summary,
       path: `/projects/${butterflyProject.slug}`,
+      cardImage: butterflyProject.heroImage,
+      cardFit: "contain",
     });
   }
 
@@ -39,6 +41,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title: chinariProject.title,
       description: chinariProject.summary,
       path: `/projects/${chinariProject.slug}`,
+      cardImage: "/images/projects/chinari-logo.png",
+      cardFit: "contain",
     });
   }
 
@@ -47,6 +51,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title: mothsBagmatiProject.title,
       description: mothsBagmatiProject.summary,
       path: `/projects/${mothsBagmatiProject.slug}`,
+      cardImage: mothsBagmatiProject.heroImage,
     });
   }
 
@@ -64,6 +69,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title: project.title,
     description: project.description ?? "Greenalaya Nepal project",
     path: `/projects/${project.slug}`,
+    cardImage: project.image_url,
   });
 }
 

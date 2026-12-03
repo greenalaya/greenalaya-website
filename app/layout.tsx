@@ -5,7 +5,7 @@ import { SiteHeader } from "@/components/site-header";
 import { SmoothWheelScroll } from "@/components/smooth-wheel-scroll";
 import { ThemeProvider } from "@/components/theme-provider";
 import { rootJsonLd } from "@/lib/json-ld";
-import { titleSeparator } from "@/lib/seo";
+import { shareCardUrl, titleSeparator } from "@/lib/seo";
 import { siteConfig, siteIcons } from "@/lib/site";
 import "./globals.css";
 
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     description: siteConfig.description,
     images: [
       {
-        url: siteConfig.ogImage,
+        url: shareCardUrl(siteConfig.tagline),
         width: 1200,
         height: 630,
         alt: siteConfig.name,
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: siteConfig.name,
     description: siteConfig.description,
-    images: [siteConfig.ogImage],
+    images: [shareCardUrl(siteConfig.tagline)],
   },
 };
 

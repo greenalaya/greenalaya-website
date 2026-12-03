@@ -3,6 +3,7 @@
 import { Flower2, Lightbulb, LightbulbOff, Pause, Play } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { homeHeroPanelClass, homeMeadowSkyClass } from "@/components/home/home-styles";
+import { afterFirstPaint } from "@/lib/after-first-paint";
 import { cn } from "@/lib/utils";
 
 type Scene = "night" | "day";
@@ -324,6 +325,17 @@ export function HomeMothLight({ fill = false }: { fill?: boolean }) {
     // width of the hero's left half when it spans the whole hero on a laptop).
     let lightLeft = 0;
     let lightWidth = 0;
+    // The grass never moves, so it is drawn once (again on a resize or a change of scene) and
+    // copied onto each frame, rather than redrawn blade by blade 60 times a second.
+    const grassLayer = document.createElement("canvas");
+    const paintGrass = () => {
+      grassLayer.width = width * dpr;
+      grassLayer.height = height * dpr;
+      const grass = grassLayer.getContext("2d");
+      if (!grass) return;
+      grass.setTransform(dpr, 0, 0, dpr, 0, 0);
+      drawGrass(grass, width, height, scene);
+    };
     const resize = () => {
       width = canvas.offsetWidth;
       height = canvas.offsetHeight;
@@ -336,6 +348,7 @@ export function HomeMothLight({ fill = false }: { fill?: boolean }) {
       glowCanvas.height = height * dpr;
       // Drawn in the scene's own coordinates: x = 0 is still the scene's left edge.
       light.setTransform(dpr, 0, 0, dpr, lightLeft * dpr, 0);
+      paintGrass();
     };
     resize();
 
@@ -410,7 +423,10 @@ export function HomeMothLight({ fill = false }: { fill?: boolean }) {
       const on = isOnRef.current;
       context.clearRect(0, 0, width, height);
       light.clearRect(-lightLeft, 0, lightWidth, height);
-      drawGrass(context, width, height, scene);
+      // A canvas with no size can't be copied (the scene is hidden on some screens).
+      if (grassLayer.width && grassLayer.height) {
+        context.drawImage(grassLayer, 0, 0, width, height);
+      }
       if (scene === "day") {
         if (on) {
           drawHalo(light, target.x, target.y);
@@ -437,6 +453,7 @@ export function HomeMothLight({ fill = false }: { fill?: boolean }) {
     };
 
     let lastTime = 0;
+    let cancelStart = () => {};
     const loop = (time: number) => {
       // Measured in real time, so the insects fly at the same speed on 60 Hz and 120 Hz
       // screens; capped so a stalled tab doesn't send them flying on its return.
@@ -454,7 +471,12 @@ export function HomeMothLight({ fill = false }: { fill?: boolean }) {
       redrawRef.current = draw;
       frame = requestAnimationFrame(() => redrawRef.current?.());
     } else {
-      frame = requestAnimationFrame(loop);
+      // The scene shows at once, still; the insects start flying once the page has appeared,
+      // so the animation doesn't hold up the hero's first paint.
+      draw();
+      cancelStart = afterFirstPaint(() => {
+        frame = requestAnimationFrame(loop);
+      });
     }
 
     // Switching the site theme swaps night for day (and moths for butterflies) in place.
@@ -463,6 +485,7 @@ export function HomeMothLight({ fill = false }: { fill?: boolean }) {
       if (next === scene) return;
       scene = next;
       fliers = makeFliers(scene, width, height);
+      paintGrass();
       if (reduceMotion) {
         gather();
         redrawRef.current?.();
@@ -530,6 +553,7 @@ export function HomeMothLight({ fill = false }: { fill?: boolean }) {
     onScreen.observe(canvas);
 
     return () => {
+      cancelStart();
       cancelAnimationFrame(frame);
       redrawRef.current = null;
       theme.disconnect();

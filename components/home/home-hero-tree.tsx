@@ -11,7 +11,9 @@ import { cn } from "@/lib/utils";
  *
  * The picture (public/images/home/hero-tree.webp, 800 × 1400) is made from a Vecteezy Pro vector,
  * "Deciduous green tree with exposed roots" (vecteezy.com, 10847909): trimmed to the tree, with
- * the plain stretch of trunk below the branches lengthened so the crown stands high up.
+ * the plain stretch of trunk below the branches lengthened so the crown stands high up, and
+ * the trunk widened towards its foot (up to about 45% just above the roots) so it tapers
+ * naturally.
  */
 export function HomeHeroTree({ className }: { className?: string }) {
   return (

@@ -26,7 +26,6 @@ export const siteConfig = {
   tagline: "Technology & Research for Nature",
   description:
     "Technology and research for nature conservation in Nepal - data-driven tools and evidence-based solutions for resilient ecosystems.",
-  ogImage: "/og-image.png",
   social: {
     facebook: "https://www.facebook.com/greenalayanepal/",
     instagram: "https://www.instagram.com/greenalayanepal/",

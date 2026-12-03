@@ -176,6 +176,8 @@ export default async function NewsDetailPage({ params }: PageProps) {
                   loading="eager"
                   fetchPriority="high"
                   sizes="100vw"
+                  // Faded under a dark overlay, so a lighter file looks the same.
+                  quality={50}
                   className="object-cover object-center opacity-45"
                 />
                 <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(4,18,8,0.96)_0%,rgba(4,18,8,0.76)_48%,rgba(4,18,8,0.2)_100%)]" />
@@ -426,6 +428,8 @@ export default async function NewsDetailPage({ params }: PageProps) {
                   loading="eager"
                   fetchPriority="high"
                   sizes="100vw"
+                  // Faded under a dark overlay, so a lighter file looks the same.
+                  quality={50}
                   className="object-cover object-center opacity-45"
                 />
                 <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(4,18,8,0.96)_0%,rgba(4,18,8,0.76)_48%,rgba(4,18,8,0.2)_100%)]" />
@@ -721,6 +725,8 @@ export default async function NewsDetailPage({ params }: PageProps) {
                   loading="eager"
                   fetchPriority="high"
                   sizes="100vw"
+                  // Faded under a dark overlay, so a lighter file looks the same.
+                  quality={50}
                   className="object-cover object-center opacity-45"
                 />
                 <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(4,18,8,0.96)_0%,rgba(4,18,8,0.76)_48%,rgba(4,18,8,0.2)_100%)]" />

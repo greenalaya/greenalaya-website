@@ -39,6 +39,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title: member.name,
     description: member.position ?? "Greenalaya Nepal team member",
     path: `/team/${member.slug}`,
+    cardImage: member.photo_url,
     // Profiles without a bio are thin placeholder pages; keep them out of search.
     noIndex: !member.bio,
   });

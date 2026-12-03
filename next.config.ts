@@ -19,7 +19,8 @@ const nextConfig: NextConfig = {
   images: {
     // AVIF first (photos come out far smaller, so pages finish loading sooner), WebP as fallback.
     formats: ["image/avif", "image/webp"],
-    qualities: [75, 92],
+    // 50 is for photos shown faded behind a page title, where the lower quality cannot be seen.
+    qualities: [50, 75, 92],
     localPatterns: [
       {
         pathname: "/images/**",

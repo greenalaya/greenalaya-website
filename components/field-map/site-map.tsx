@@ -90,7 +90,26 @@ export function SiteMap({
   const tilesRef = useRef<TileLayer[]>([]);
   const leafletRef = useRef<typeof import("leaflet") | null>(null);
   const [ready, setReady] = useState(false);
+  // Leaflet (about 150 KB of script) is fetched only when the map is about a screen away, so
+  // it doesn't hold up the top of the page.
+  const [near, setNear] = useState(false);
   const { resolvedTheme } = useTheme();
+
+  useEffect(() => {
+    const el = container.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setNear(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "100% 0px" },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   // The background in the site's light or dark theme (the lines and labels over it follow by
   // CSS).
@@ -109,6 +128,7 @@ export function SiteMap({
   }, [ready, resolvedTheme]);
 
   useEffect(() => {
+    if (!near) return;
     let map: LeafletMap | null = null;
     let cancelled = false;
 
@@ -263,9 +283,9 @@ export function SiteMap({
       tilesRef.current = [];
       setReady(false);
     };
-    // The sites are fixed for a page; the map is built once.
+    // The sites are fixed for a page; the map is built once, when it first comes near.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [near]);
 
   return (
     <div className="overflow-hidden rounded-[20px] border border-home-line bg-home-surface shadow-[0_2px_4px_rgb(24_61_50/0.08),0_18px_40px_rgb(24_61_50/0.16)]">

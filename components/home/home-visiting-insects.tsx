@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { butterflyColours, drawButterfly } from "@/components/home/home-moth-light";
+import { afterFirstPaint } from "@/lib/after-first-paint";
 
 type Scene = "night" | "day";
 
@@ -230,7 +231,11 @@ export function HomeVisitingInsects() {
       }
       frame = requestAnimationFrame(loop);
     };
-    frame = requestAnimationFrame(loop);
+    // They only fly below the hero, so there is no hurry: the loop starts once the page has
+    // appeared, leaving the first paint to the hero.
+    const cancelStart = afterFirstPaint(() => {
+      frame = requestAnimationFrame(loop);
+    });
 
     // A change of theme swaps the visitors: fireflies at night, butterflies by day. The new
     // kind starts afresh, one every 3 seconds.
@@ -245,6 +250,7 @@ export function HomeVisitingInsects() {
     window.addEventListener("resize", resize);
 
     return () => {
+      cancelStart();
       cancelAnimationFrame(frame);
       heroWatch.disconnect();
       theme.disconnect();

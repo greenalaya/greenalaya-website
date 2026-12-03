@@ -36,6 +36,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title: publication.title,
     description: publication.abstract ?? "Publication from Greenalaya Nepal",
     path: `/publications/${publication.slug}`,
+    cardImage: publication.coverImage,
+    cardFit: "contain",
   });
 }
 

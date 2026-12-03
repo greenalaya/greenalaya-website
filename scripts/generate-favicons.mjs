@@ -10,11 +10,10 @@ const brandDir = path.join(root, "brand");
 
 const logoSource = path.resolve(process.argv[2] ?? path.join(brandDir, "logo-source.png"));
 
-/** Site theme surfaces — keep in sync with header/footer/OG styling. */
+/** Site theme surfaces — keep in sync with header and footer styling. */
 const theme = {
   header: { r: 255, g: 255, b: 255, alpha: 1 },
   footer: { r: 236, g: 253, b: 245, alpha: 1 }, // emerald-50
-  og: { r: 236, g: 253, b: 245, alpha: 1 },
   transparent: { r: 0, g: 0, b: 0, alpha: 0 },
 };
 
@@ -126,19 +125,7 @@ await writeFaviconPng(512, "favicon.png", theme.header);
 const icon512 = await renderLogo(512, null);
 writeFileSync(path.join(publicDir, "logo.png"), icon512);
 
-// Social preview: emerald-50 canvas matching the footer band.
-const ogLogo = await renderLogo(520, null);
-await sharp({
-  create: {
-    width: 1200,
-    height: 630,
-    channels: 4,
-    background: theme.og,
-  },
-})
-  .composite([{ input: ogLogo, gravity: "center" }])
-  .png({ compressionLevel: 9 })
-  .toFile(path.join(publicDir, "og-image.png"));
+// Social previews are drawn per page by app/og/route.tsx.
 
 console.log("Logo source:", logoSource);
 console.log("favicon.ico", ico.length, "bytes, magic", ico.slice(0, 4).toString("hex"));

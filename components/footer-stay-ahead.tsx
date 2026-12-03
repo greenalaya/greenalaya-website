@@ -78,7 +78,6 @@ function FooterImageCarousel() {
             className="object-cover"
             sizes="120px"
             quality={75}
-            loading="eager"
           />
         </div>
         <div
@@ -92,7 +91,6 @@ function FooterImageCarousel() {
             className="object-cover"
             sizes="120px"
             quality={75}
-            loading="eager"
           />
         </div>
         <div className="relative z-10 mx-auto h-full w-[72%] overflow-hidden rounded-2xl shadow-lg shadow-black/15 dark:shadow-2xl dark:shadow-black/40 dark:ring-1 dark:ring-white/10">

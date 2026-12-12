@@ -117,7 +117,8 @@ Pick from these. If none fits, say so and ask; do not install new skills or pack
 
 ## Journal (update as things land)
 
-- **2026-12-05:** Junkiri firefly project added (MBZ Species Conservation Fund grant, 2026): page `/projects/junkiri-fireflies-of-pokhara-valley` written from the grant application, news post `/news/mbz-grant-fireflies-pokhara-valley`, Labs pillar linked, "Stay ahead" band added to all project pages, project announcement news layout shared. Build passes. **Not yet committed.**
+- **2026-12-05:** Junkiri firefly project added (MBZ Species Conservation Fund grant, 2026): page `/projects/junkiri-fireflies-of-pokhara-valley` written from the grant application, news post `/news/mbz-grant-fireflies-pokhara-valley`, Labs pillar linked, "Stay ahead" band added to all project pages, project announcement news layout shared.
+- **2026-12-12:** Blog post `/blog/butterfly-moth-tourism-nepal` (Siddartha Sapkota) added; founders' names unlinked, roles shown under blog author names; Junkiri page tidied (figures and team moved to the end and centred, goal numbers removed). Whole-site check found no unused code or files. Committed and pushed as `6736131`; commits now made as "Greenalaya Nepal" with the `greenalaya` GitHub account. Vercel deployment succeeded.
 
 ## Open items
 

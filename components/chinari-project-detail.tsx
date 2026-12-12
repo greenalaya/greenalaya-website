@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { FooterStayAhead } from "@/components/footer-stay-ahead";
 import { ProjectStatusTag } from "@/components/project-status-tag";
 import Link from "next/link";
 import {
@@ -129,6 +130,8 @@ export function ChinariProjectDetail() {
           </ol>
         </div>
       </section>
+      {/* The same closing band as the other pages. */}
+      <FooterStayAhead />
     </main>
   );
 }

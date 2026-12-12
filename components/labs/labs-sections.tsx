@@ -283,6 +283,18 @@ export function LabsPillars() {
               <p className="text-[15px] leading-snug text-home-ink sm:text-base sm:leading-relaxed">
                 {item.summary}
               </p>
+              {"funding" in item && item.funding ? (
+                <p className="text-sm font-medium text-home-ink/75">{item.funding}</p>
+              ) : null}
+              {"link" in item && item.link ? (
+                <Link
+                  href={item.link.href}
+                  className="mt-auto inline-flex items-center gap-1.5 pt-1 text-sm font-semibold text-home-ink underline underline-offset-4 transition-opacity hover:opacity-75"
+                >
+                  {item.link.label}
+                  <ArrowRight aria-hidden="true" className="size-4" />
+                </Link>
+              ) : null}
             </li>
           ))}
         </ul>

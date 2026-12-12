@@ -3,10 +3,12 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ButterflyProjectDetail } from "@/components/butterfly-project-detail";
 import { ChinariProjectDetail } from "@/components/chinari-project-detail";
+import { FirefliesPokharaProjectDetail } from "@/components/fireflies-pokhara-project-detail";
 import { MothsBagmatiProjectDetail } from "@/components/moths-bagmati-project-detail";
 import { PageShell } from "@/components/page-shell";
 import { butterflyProject } from "@/lib/content/butterfly-project";
 import { chinariProject } from "@/lib/content/chinari-project";
+import { firefliesPokharaProject } from "@/lib/content/fireflies-pokhara-project";
 import { mothsBagmatiProject } from "@/lib/content/moths-bagmati-project";
 import { getProjectBySlug } from "@/lib/content/projects";
 import { seedProjects } from "@/lib/content/seed";
@@ -43,6 +45,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       path: `/projects/${chinariProject.slug}`,
       cardImage: "/images/projects/chinari-logo.png",
       cardFit: "contain",
+    });
+  }
+
+  if (slug === firefliesPokharaProject.slug) {
+    return pageMetadata({
+      title: firefliesPokharaProject.title,
+      description: firefliesPokharaProject.summary,
+      path: `/projects/${firefliesPokharaProject.slug}`,
+      cardImage: firefliesPokharaProject.cardImage,
     });
   }
 
@@ -91,6 +102,10 @@ export default async function ProjectDetailPage({ params }: PageProps) {
 
   if (slug === mothsBagmatiProject.slug) {
     return <MothsBagmatiProjectDetail />;
+  }
+
+  if (slug === firefliesPokharaProject.slug) {
+    return <FirefliesPokharaProjectDetail />;
   }
 
   return (

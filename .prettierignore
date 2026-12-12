@@ -16,3 +16,4 @@ skills-lock.json
 # Generated map outlines (see the header comment in each file)
 lib/content/nepal-map.ts
 lib/content/nepal-districts.ts
+public/maps/nepal-provinces.geojson

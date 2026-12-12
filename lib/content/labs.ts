@@ -81,6 +81,8 @@ export const labsContent = {
         status: { label: "Pilot, ongoing", tone: "ongoing" },
         summary:
           "Junkiri is finding out which species of firefly live in Nepal, starting in Pokhara Valley. It is our pilot for local-level data collection: testing how local contributors can record standardised observations that are good enough to train AI.",
+        funding: "Funded by The Mohamed bin Zayed Species Conservation Fund, 2026",
+        link: { href: "/projects/junkiri-fireflies-of-pokhara-valley", label: "See the project" },
       },
       {
         id: "glof",
@@ -96,6 +98,13 @@ export const labsContent = {
         summary:
           "We plan to build machine-learning models that track pollution trends, using low-cost sensors and remote sensing.",
       },
-    ] satisfies { id: string; name: string; status: LabsStatus; summary: string }[],
+    ] satisfies {
+      id: string;
+      name: string;
+      status: LabsStatus;
+      summary: string;
+      funding?: string;
+      link?: { href: string; label: string };
+    }[],
   },
 } as const;

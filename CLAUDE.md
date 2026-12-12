@@ -1,1 +1,129 @@
 @AGENTS.md
+
+# Greenalaya Nepal website
+
+The public website of Greenalaya Nepal, a Nepal conservation NGO (research, technology and green enterprise): https://greenalayanepal.org.np. This folder is the whole site: pages, content, images and database scripts.
+
+The user runs Greenalaya Nepal and is not a developer. Talk in plain language, give short updates, and use clickable file links.
+
+This file applies to every session opened in `C:\Users\Acer\Desktop\Greenalaya Nepal\9. Website` or any folder inside it.
+
+## Do this first on every task
+
+1. Name the outcome in one line (e.g. "New project page for the firefly grant, with a news post").
+2. Find which pages and files it touches using the "Where things live" and "Recipes" sections below.
+3. Before writing Next.js code, read the matching guide in `node_modules/next/dist/docs/` (see AGENTS.md: this Next.js version differs from what you know).
+4. Name the skills you will use in one line ("Using: web-design-guidelines, run"). Pick from the Skill catalog.
+5. After the change, run the checks in "Verify before saying it works", then show the user the result (link to http://localhost:3000/... and what changed).
+
+## Machine (pinned)
+
+Windows 11 Home · 8 GB RAM · PowerShell (primary) and Git Bash · Node v25.9.0 · npm 11.12.1 · Python 3.14 as `python` (`python3` opens the Microsoft Store).
+
+- Dev server: `npm run dev` → http://localhost:3000 (Turbopack). Run it in the background.
+- When stopping the dev server, also check port 3000: a leftover `node … next\dist\server\lib\start-server.js` can keep running. Check with `netstat -ano | grep :3000`, confirm the command line, then stop that process.
+- Stop the dev server before `npm run build` and start it again afterwards.
+
+## Stack
+
+Next.js 16.2.7 (App Router, Turbopack) · React 19.2 · TypeScript · Tailwind CSS v4 · Supabase (Postgres + Storage) · next-themes (light/dark) · lucide-react icons · framer-motion · Leaflet maps · Resend email (contact and membership forms) · Playwright (end-to-end tests and screenshots) · Prettier + ESLint.
+
+Hosting: Vercel (project `greenalaya`). Code: GitHub `greenalaya/greenalaya-website`, branch `master`. Pushing publishes work, so push only when the user asks.
+
+## Where things live
+
+| What                                                        | Where                                                                                             |
+| ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| Pages (routes)                                              | `app/` (`app/projects/[slug]`, `app/news/[slug]`, `app/blog/[slug]`, `app/labs`, `app/about`, …)  |
+| Site-wide header and footer                                 | `app/layout.tsx` → `components/site-header.tsx`, `components/site-footer.tsx`                     |
+| Page content and text                                       | `lib/content/*.ts` (one file per project/section)                                                 |
+| Built-in content (projects, news, blog, team, partners)     | `lib/content/seed.ts`. Used when Supabase has no rows; a Supabase row overrides by slug           |
+| Site settings, menu, project status tags, homepage settings | `lib/site.ts` (`homeContent.work.statuses` decides each project's tag and Ongoing/Completed page) |
+| Heading styles                                              | `lib/typography.ts` (`pageTitleClass`, `sectionTitleClass`)                                       |
+| Shared closing band ("Stay ahead with Greenalaya Nepal")    | `components/footer-stay-ahead.tsx`. Every main page and every project page ends with it           |
+| Images                                                      | `public/images/<area>/` (`projects/`, `news/<post>/`, `blog/<post>/`, `team/`, `collaborators/`)  |
+| Database SQL                                                | `supabase/*.sql`, run by hand in the Supabase SQL Editor (order in README.md)                     |
+| Tests                                                       | `tests/e2e/` (Playwright; `npm run test:e2e` builds and starts the site itself)                   |
+
+## Recipes
+
+**New project page** (as Moonlight Dancer, Chinari, Butterfly, Junkiri):
+
+1. Content: `lib/content/<name>-project.ts`, holding all text, image paths and the team.
+2. Layout: `components/<name>-project-detail.tsx`. Copy the nearest existing one; end it with `<FooterStayAhead />`.
+3. Register it in `app/projects/[slug]/page.tsx`: metadata (share card) and the render branch.
+4. Add it to `seedProjects` in `lib/content/seed.ts`. The newest `created_at` becomes the lead project on the homepage.
+5. Add its status in `lib/site.ts` → `homeContent.work.statuses`, and its card image alt text in `homeContent.work.images`.
+
+**News post:** add to `seedNewsPosts` in `lib/content/seed.ts`. `content` is plain text, with paragraphs split by a blank line; write it as a template literal (backticks). A post announcing a project gets the shared photo-header layout by adding its slug to `projectAnnouncements` in `app/news/[slug]/page.tsx`. Other posts use their own layouts or the plain fallback.
+
+**Blog post:** add to `seedBlogPosts` in `lib/content/seed.ts` (Markdown, inline source links, images in `public/images/blog/<post>/`).
+
+**Hero that fills the screen:** `min-h-svh` with `pt-18` (the fixed header is 4.5rem). Content screens below it use `min-h-[calc(100svh-4.5rem)]`.
+
+**Sections that fit the screen:** the user expects each section to fit one screen on their laptop. Scale spacing (and big type where needed) with the visible height using `clamp(min, Nsvh, max)` (e.g. `py-[clamp(3rem,9svh,7rem)]`) instead of fixed `py-20 sm:py-28`. Lay out long photo columns side by side rather than stacked. See `components/fireflies-pokhara-project-detail.tsx`.
+
+**Section colours:** alternate white (`bg-background`) and light green (`bg-secondary`), and never put two of the same colour next to each other. The Home, About and Labs pages use the `home-*` colour tokens instead.
+
+## Skill catalog
+
+Pick from these. If none fits, say so and ask; do not install new skills or packages without the user's yes.
+
+| Skill                                                                           | Use for                                                                                             |
+| ------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `run`                                                                           | Start the site and see a change working                                                             |
+| `web-design-guidelines`                                                         | Check a page or component against the Web Interface Guidelines (focus, images, copy, accessibility) |
+| `design:accessibility-review`                                                   | WCAG 2.1 AA check (contrast, keyboard, screen readers)                                              |
+| `design:design-critique`                                                        | A second opinion on layout, hierarchy and consistency                                               |
+| `design:ux-copy`                                                                | Button labels, headings, empty states, error messages                                               |
+| `vercel-react-best-practices`                                                   | React/Next.js performance (server components, images, bundle size)                                  |
+| `vercel-composition-patterns`                                                   | Refactoring components that grow too many props                                                     |
+| `tailwind-design-system`                                                        | Tailwind v4 tokens and shared component styles                                                      |
+| `framer-motion`                                                                 | Animations                                                                                          |
+| `d3-viz`, `dataviz`                                                             | Charts and data visuals on a page                                                                   |
+| `claude-for-nonprofits:content-review`, `claude-for-nonprofits:org-voice-guide` | Checking public wording and keeping Greenalaya's voice                                              |
+| `code-review`, `simplify`, `security-review`                                    | Review a change before committing                                                                   |
+| `brag`, `brag-slim`                                                             | A launch video made from this website's code                                                        |
+
+`.agents/skills/` (design-taste-frontend, impeccable) holds reference material only: those folders have no SKILL.md and do not load as skills.
+
+## Verify before saying it works
+
+1. `npx tsc --noEmit -p .`, then `npx eslint <changed files>`, then `npx prettier --check <changed files>`.
+2. Load the page (`curl` the URL for a 200) and take screenshots with Playwright, in both light and dark themes. Look at the screenshots; do not assume. Test the real browser viewport, not the screen size: browser toolbars and the taskbar take about 140px.
+   - **The user's own laptop:** 1920×1080 at 125% Windows scaling → page viewport about **1536×690** (test 1536×650 too). Always check this one.
+   - Also: 1366×625 (1366×768 laptop), 1920×937, and phone 390×844.
+3. Before a commit, run `npm run build` (with the dev server stopped).
+4. Report failures plainly. The build's Supabase warning about `team_members.website_url` already existed before this file was written (see Open items).
+
+## Rules (do not relitigate)
+
+- **Use the Edit/Write tools for source files, not sed or python.** Shell edits are sometimes missed by the dev server and the Turbopack build cache. If a shell edit is unavoidable, check the served page afterwards. If a build looks stale, delete `.next/turbopack`, `.next/server`, `.next/static` and `.next/build`, then rebuild.
+- **Never remove the hidden draft pages:** `/home-preview`, `/about-copy`, `/field-night`, `/nature-detective` and the components only they use (`components/home-preview`, `components/about-copy`, `components/field-night`, `components/quiz`).
+- **Keep** `components/ui/liquid-glass-button.tsx`: it is unused on purpose; reuse it when the user asks for liquid glass.
+- **Public pages show no** grant amounts or budgets, private emails or phone numbers, or grant referees. Name the funder and link to their page instead (decided for the MBZ grant, 2026-12-05).
+- **Headings use sentence case**, the site's convention ("Why fireflies, and why Pokhara?"), even where a guideline says Title Case.
+- **Team members' names and roles:** use exactly what the user gives; do not add degrees or titles.
+- **Spell it "Siddartha Sapkota"** on every page, even when the user's message or a document says "Siddhartha" (decided 2026-12-12). His Team page address and photo file keep `siddhartha-sapkota` so existing links still work.
+- **Founders' names are not links** (Nabin, Binit, Siddartha): no `author_url` on their blog posts, no `href` on their project team cards. Their Team pages have nothing more to show (decided 2026-12-12). Blog posts show their role under the name, e.g. "Co-Founder & Researcher · Greenalaya Nepal".
+- **Commit only when asked**, on `master`, in the existing style (`feat: …`). Never commit `.env.local` or `.env.vercel`, and never print their values.
+- **Ask before** anything hard to undo: pushing, changing Supabase data, deleting files the user made.
+
+## Safety and privacy
+
+- Photos of people (especially children and community members) only with consent; no personal details beyond what the user provides for publishing.
+- Credit every photo that isn't Greenalaya's own (ask the user who took it).
+- Keys live only in `.env.local` and Vercel. `SUPABASE_SERVICE_ROLE_KEY` is for scripts and must never reach the browser.
+
+## Journal (update as things land)
+
+- **2026-12-05:** Junkiri firefly project added (MBZ Species Conservation Fund grant, 2026): page `/projects/junkiri-fireflies-of-pokhara-valley` written from the grant application, news post `/news/mbz-grant-fireflies-pokhara-valley`, Labs pillar linked, "Stay ahead" band added to all project pages, project announcement news layout shared. Build passes. **Not yet committed.**
+
+## Open items
+
+- Junkiri hero photo: credit the photographer (ask the user who took it).
+- The MBZ grant news post says the project "is led by Shreejana…", which conflicts with the roles the user gave. Ask before changing.
+- Butterfly and moth tourism blog post (`/blog/butterfly-moth-tourism-nepal`, added 2026-12-12): ask who took Figures 2–5 (credit them), whether the six people in Figure 4 agreed to appear, and whether the publish date (12 Dec 2026) is right.
+- The news post date (4 Dec 2026) is a placeholder; confirm the real announcement date.
+- Supabase is missing the `team_members.website_url` column. `supabase/phase12-content-schema.sql` fixes the team and blog schema warnings, but it is not yet listed in the README order and has to be run by the user in the SQL Editor.
+- Homepage "From the Blog" section is planned once there are more posts: its own screen after Publications, before News.

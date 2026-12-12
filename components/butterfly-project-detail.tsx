@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { FooterStayAhead } from "@/components/footer-stay-ahead";
 import { ProjectStatusTag } from "@/components/project-status-tag";
 import Link from "next/link";
 import { ArrowLeft, BookOpen, Camera, CheckCircle2, FileText, MapPin } from "lucide-react";
@@ -261,6 +262,8 @@ export function ButterflyProjectDetail() {
           </div>
         </div>
       </section>
+      {/* The same closing band as the other pages. */}
+      <FooterStayAhead />
     </main>
   );
 }

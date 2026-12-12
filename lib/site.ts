@@ -485,6 +485,10 @@ export const homeContent = {
      * Status label and colour per project slug: completed = green, ongoing = amber, development = blue.
      */
     statuses: {
+      "junkiri-fireflies-of-pokhara-valley": {
+        label: "Ongoing · MBZ-funded",
+        tone: "ongoing",
+      },
       "moths-of-bagmati-province": { label: "Ongoing · collecting photographs", tone: "ongoing" },
       "chinari-ai-wildlife-classification": { label: "In development", tone: "development" },
       "kathmandu-valley-butterfly-documentation": {
@@ -497,6 +501,11 @@ export const homeContent = {
         alt: "A large orange silk moth resting on a whitewashed wall",
         // The moth sits in the lower half, under a wooden beam; keep it in frame when cropped.
         position: "50% 85%",
+      },
+      "/images/projects/junkiri-firefly.jpg": {
+        alt: "A firefly glowing yellow-green on a mossy rock at night",
+        // The glowing lantern sits right of centre; keep it in frame when cropped.
+        position: "60% 50%",
       },
       "/images/projects/godawari-butterfly-watch.webp": {
         alt: "A brown butterfly resting with its wings open on a rock",

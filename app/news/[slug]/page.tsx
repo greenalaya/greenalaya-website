@@ -70,9 +70,45 @@ const butterflyGallery = [
   },
 ] as const;
 
-const mothsStorySlug = "announcing-moths-of-bagmati-province";
-const mothsStoryImage =
-  "/images/news/announcing-moths-of-bagmati-province/moth-on-forest-floor.jpg";
+/**
+ * Posts announcing a project share one layout: a photo header, the story, a link to the
+ * project page and the share box. Add a post here to give it that layout.
+ */
+const projectAnnouncements: Record<
+  string,
+  {
+    image: string;
+    imageAlt: string;
+    /** Where the subject sits in the photo, so the header crop keeps it in frame. */
+    imagePosition: string;
+    eyebrow: string;
+    place: string;
+    readTime: string;
+    projectHref: string;
+    projectLinkLabel: string;
+  }
+> = {
+  "announcing-moths-of-bagmati-province": {
+    image: "/images/news/announcing-moths-of-bagmati-province/moth-on-forest-floor.jpg",
+    imageAlt: "A moth camouflaged against wet ground in Bagmati Province",
+    imagePosition: "50% 50%",
+    eyebrow: "Citizen science & biodiversity documentation",
+    place: "Bagmati Province, Nepal",
+    readTime: "3 min read",
+    projectHref: "/projects/moths-of-bagmati-province",
+    projectLinkLabel: "Read more about the project, and how to contribute your moth photographs",
+  },
+  "mbz-grant-fireflies-pokhara-valley": {
+    image: "/images/projects/junkiri-firefly.jpg",
+    imageAlt: "A firefly glowing yellow-green on a mossy rock at night",
+    imagePosition: "62% 50%",
+    eyebrow: "Grant award & firefly conservation",
+    place: "Pokhara Valley, Kaski, Nepal",
+    readTime: "2 min read",
+    projectHref: "/projects/junkiri-fireflies-of-pokhara-valley",
+    projectLinkLabel: "Read more about Junkiri: its goals, actions and team",
+  },
+};
 
 const bigCountStorySlug = "big-butterfly-count-2026-godawari-walk";
 const bigCountImages = {
@@ -699,7 +735,8 @@ export default async function NewsDetailPage({ params }: PageProps) {
     );
   }
 
-  if (post.slug === mothsStorySlug) {
+  const announcement = projectAnnouncements[post.slug];
+  if (announcement) {
     const articleUrl = `${siteConfig.url}/news/${post.slug}`;
     const shareText = encodeURIComponent(post.title);
     const paragraphs = post.content ? post.content.split("\n\n") : [];
@@ -719,15 +756,16 @@ export default async function NewsDetailPage({ params }: PageProps) {
             <header className="relative bg-[#07150b] text-white">
               <div className="absolute inset-0">
                 <Image
-                  src={mothsStoryImage}
-                  alt="A moth camouflaged against wet ground in Bagmati Province"
+                  src={announcement.image}
+                  alt={announcement.imageAlt}
                   fill
                   loading="eager"
                   fetchPriority="high"
                   sizes="100vw"
                   // Faded under a dark overlay, so a lighter file looks the same.
                   quality={50}
-                  className="object-cover object-center opacity-45"
+                  className="object-cover opacity-45"
+                  style={{ objectPosition: announcement.imagePosition }}
                 />
                 <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(4,18,8,0.96)_0%,rgba(4,18,8,0.76)_48%,rgba(4,18,8,0.2)_100%)]" />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#07150b]/90 via-transparent to-transparent" />
@@ -743,7 +781,7 @@ export default async function NewsDetailPage({ params }: PageProps) {
 
                 <div className="max-w-4xl pb-5">
                   <p className="text-xs font-bold uppercase tracking-[0.28em] text-[#8bd88f]">
-                    Citizen science &amp; biodiversity documentation
+                    {announcement.eyebrow}
                   </p>
                   <h1 className={`${pageTitleClass} mt-5 text-white`}>{post.title}</h1>
                   {post.excerpt ? (
@@ -760,10 +798,11 @@ export default async function NewsDetailPage({ params }: PageProps) {
                     ) : null}
                     <span className="inline-flex items-center gap-2">
                       <MapPin className="size-4 text-[#8bd88f]" />
-                      Bagmati Province, Nepal
+                      {announcement.place}
                     </span>
                     <span className="inline-flex items-center gap-2">
-                      <span className="size-1.5 rounded-full bg-[#8bd88f]" />3 min read
+                      <span className="size-1.5 rounded-full bg-[#8bd88f]" />
+                      {announcement.readTime}
                     </span>
                   </div>
                 </div>
@@ -777,10 +816,10 @@ export default async function NewsDetailPage({ params }: PageProps) {
                 ))}
                 <p>
                   <Link
-                    href="/projects/moths-of-bagmati-province"
+                    href={announcement.projectHref}
                     className="font-semibold text-primary underline underline-offset-4 hover:opacity-80 transition-opacity"
                   >
-                    Read more about the project, and how to contribute your moth photographs
+                    {announcement.projectLinkLabel}
                   </Link>
                 </p>
               </div>

@@ -1,3 +1,4 @@
+import { firefliesPokharaProject } from "@/lib/content/fireflies-pokhara-project";
 import type { BlogPost } from "@/lib/types/blog";
 import type { Collaborator } from "@/lib/types/collaborator";
 import type { NewsPost } from "@/lib/types/news";
@@ -295,6 +296,14 @@ export const seedProjects: Project[] = [
     image_url: "/images/projects/moths-of-bagmati-province.jpg",
     created_at: "2026-09-17T00:00:00.000Z",
   },
+  {
+    id: "seed-junkiri-fireflies-pokhara",
+    title: firefliesPokharaProject.title,
+    slug: firefliesPokharaProject.slug,
+    description: firefliesPokharaProject.summary,
+    image_url: firefliesPokharaProject.cardImage,
+    created_at: "2026-12-04T00:00:00.000Z",
+  },
 ];
 
 export function getSeedProject(slug: string): Project | null {
@@ -302,6 +311,23 @@ export function getSeedProject(slug: string): Project | null {
 }
 
 export const seedNewsPosts: NewsPost[] = [
+  {
+    id: "seed-mbz-grant-fireflies-pokhara",
+    title:
+      "Greenalaya Nepal Receives a Mohamed bin Zayed Species Conservation Fund Grant for Pokhara’s Fireflies",
+    slug: "mbz-grant-fireflies-pokhara-valley",
+    excerpt:
+      "The Mohamed bin Zayed Species Conservation Fund is supporting Junkiri, our project to find, protect and monitor the last firefly refugia of Pokhara Valley.",
+    content: `Greenalaya Nepal has been awarded a 2026 grant by The Mohamed bin Zayed Species Conservation Fund for Junkiri, a project titled Conserving Data-Deficient Firefly (Coleoptera, Lampyridae, Luciolinae) Refugia in Pokhara Valley through Citizen Science Approach and Habitat Conservation. The project runs from October 2026 to September 2027 and is led by Shreejana Bajracharya, with Binit Timalsina and Siddartha Sapkota.
+
+Fireflies of the subfamily Luciolinae are among Nepal’s least-known insects. Only three firefly species are formally listed for the country, while neighbouring India has more than 90, and no one has ever studied fireflies in Pokhara Valley. Yet the valley’s rivers, lake margins and field edges, around Phewa, Rupa and Begnas lakes, are some of the best firefly habitat in the mid-hills, and they are under growing pressure from new street lighting, pesticide spraying during the June–July mating season and fast urban growth.
+
+Over the next year, the team will carry out 60 night surveys across 20 riparian sites to map firefly populations and identify five High-Priority Refugia. They will work with local communities to reduce light pollution at 10 tourism hotspots and riparian corridors, creating pilot Dark Sky Corridors, and will train 20 citizen scientists, from teahouse staff to students, to form the Pokhara Valley Firefly Monitoring Network. School and youth programmes and native riparian planting will run alongside.
+
+The project builds on more than 120 community perception surveys Greenalaya Nepal has already completed on fireflies. We are grateful to The Mohamed bin Zayed Species Conservation Fund for supporting this work, and we look forward to sharing what we find with everyone who cares about Nepal’s fireflies.`,
+    featured_image_url: "/images/projects/junkiri-firefly.jpg",
+    published_at: "2026-12-04T00:00:00.000Z",
+  },
   {
     id: "seed-moths-bagmati-province-launch",
     title: "Announcing Our Next Project: Moths of Bagmati Province",
@@ -362,6 +388,80 @@ export const seedNewsPosts: NewsPost[] = [
 
 /** Shown when Supabase has no rows yet. Mirrors supabase/phase10-blog.sql. */
 export const seedBlogPosts: BlogPost[] = [
+  {
+    id: "seed-butterfly-moth-tourism-nepal",
+    title: "Butterfly and Moth Tourism in Nepal: An Untapped Opportunity for Sustainable Tourism",
+    slug: "butterfly-moth-tourism-nepal",
+    excerpt:
+      "Butterflies and moths could bring visitors to Nepal, and benefits to the people who live beside them. Here is what our walks have shown, and where butterfly and moth tourism could begin.",
+    content: `## First steps into butterfly and moth documentation
+In 2021, I began paying attention to butterflies and moths. I had no expensive camera and no funding, only an Android phone, so I photographed whatever I found around me in Pokhara Valley, and it became a hobby. One photograph became many. I had photographed more than 100 butterfly species with that phone (Figure 1), and I think I might be one of the young Nepalis to have done that from Pokhara Valley.
+
+![Figure 1: Hundreds of butterflies I photographed with an Android phone in 2024 in Pokhara Valley](/images/blog/butterfly-moth-tourism/phone-butterflies-pokhara.jpg "1080x1081")
+
+The real learning began after I came to Kathmandu. Sanej Prasad Suwal sir and Nishan Limbu dai were the first to guide me: through them I learned to recognise butterflies and how to document them properly. Not everyone around me understood. At home and among the neighbours I was scolded for photographing butterflies and moths: “What is this you are shooting? Why are you so lost in it?” I smile at those questions now, because they led me to a bigger one. Can butterflies and moths bring visitors to Nepal, and benefits to the people who live beside them?
+
+## Butterfly and moth walks that showed us what is possible in tourism
+Greenalaya Nepal and Butterfly Watchers Nepal have organized many butterfly walks in the forests around Kathmandu to build a butterfly-watching culture. As I kept going out, I began walking with Mahendra Singh Limbu sir too. On one of those walks he showed us the Prickly Ash Elfin (*Ahlbergia haradai*) at around 2,100 m near Phulchoki. A Japanese expedition had collected its larvae above Godavari in 1963, and the species was not seen again until Mahendra sir himself rediscovered it in 2016 (Van der Poel & Limbu, 2019). Standing in front of a butterfly that had gone unseen for more than fifty years, we felt how much Nepal has to show us.
+
+Other Godavari walks brought rare species such as the Pale Hockeystick Sailer (*Neptis manasa*), the Great Hockeystick Sailer (*Phaedyma aspasia*) and the Scarce Siren (*Hestina nicevillei*). To build a moth-watching culture too, Anish Maharjan and I walked through the Godavari forest at 11 or 12 at night, photographing and recording moths (Figure 2). Walks like these made me wonder: if a few of us are happy to spend a morning or a night in the forest just to look closely at small creatures, tourists can enjoy doing the same.
+
+![Figure 2: A moth photographed during a night moth walk in Godavari, 2026](/images/blog/butterfly-moth-tourism/night-moth-godavari.jpg)
+
+Mahendra sir has spent five decades on Nepal’s butterflies, and the national list now stands at 695 species (Van der Poel, 2024). Yet for many invertebrate groups, including butterflies and moths, we lack baseline data from across the country, because few people record and count them regularly. So every butterfly and moth walk, and every photograph, helps to fill this gap.
+
+## Why small invertebrates matter
+Pollinators of many kinds, including bees, flies, beetles, butterflies and moths, support both our crops and our wild plants. Bees are the best studied, but non-bee insects, including butterflies and moths, make 25–50% of flower visits to crops ([Rader et al., 2016](https://doi.org/10.1073/pnas.1517092112)). Butterflies also respond quickly to changes in temperature and habitat, so scientists use them as indicators of environmental change ([Devictor et al., 2012](https://doi.org/10.1038/nclimate1347)). That matters in Nepal, a climate-vulnerable Himalayan country with 695 butterfly species.
+
+Yet many of us grew up learning to ignore insects, or even to dislike them. When we want to curse someone, even a member of our own family, we say “may worms fall on you.” Butterflies are admired for their colour, but rarely for what they do. Showing what they do, and how much there is to enjoy, is where tourism can help.
+
+## From butterfly walks to butterfly tourism
+Nepal’s nature and wildlife tourism is enriched by tigers, elephants and rhinos, so butterfly watching, butterfly hikes and butterfly tourism seem unimaginable or awkward at first. Yet our own walks show how little it needs: a safe trail, a field guide, a camera and a local guide who knows when and where to look. Many species gather on damp soil along forest trails and streams to take up minerals, a behaviour known as mud-puddling, which makes them easy and rewarding to watch (Figure 3). Short guided walks of an hour or two, seasonal checklists and photography tours can sit alongside the trekking and wildlife visits Nepal already offers.
+
+![Figure 3: Pale Jezebel (Delias sanaca) butterflies mud-puddling on damp soil along a forest trail in Godavari, Lalitpur, 2026](/images/blog/butterfly-moth-tourism/pale-jezebel-mud-puddling.jpg)
+
+Butterflies already draw visitors elsewhere. In Mexico’s Monarch Butterfly Reserve, ecotourism has replaced much of the earlier use of forest resources in a local community and has raised awareness of natural resources (Monterrubio et al., 2013). It is worth studying whether countries such as the United States use roadside butterfly trails and signboards to protect monarchs and inform visitors, and what Nepal can adapt. We should also ask the visitors themselves: do tourists come to Nepal for butterflies, for birds, or simply to see the country? The concerned bodies should record this, so that butterfly tourism grows on evidence rather than guesswork.
+
+## Where should butterfly and moth tourism begin?
+Mahendra sir once told us about his research travels from Kathmandu all the way to Darchula on foot, and we butterfly enthusiasts listened in amazement. Butterfly research in Nepal has a long history. What we have not yet done is connect it to tourism. From his guidance, some promising places to study first are Taplejung and the Arun Valley in the east; Rani Sain, Dadeldhura and the Api region in the west; Chitwan in the Terai and Janakpurdham in Madhesh; Mustang and Manang for high-altitude species such as the Apollo (*Parnassius*) and the Nepal Wall (*Crebeta lehmanni*); and Darchula and Upper Humla for the Lofty Bath White (*Pontia callidice*) ([Suwal et al., 2021](https://doi.org/10.3126/njz.v5i2.42037)).
+
+Other places have their own flagships. Around Pokhara, the Kaiser-i-Hind (*Teinopalpus imperialis*) can be promoted as a butterfly of Pokhara, and just as birdwatchers travel far to see rare birds, butterfly watchers might travel here to see it. In Lamjung, the Gurung communities could welcome moth-watchers looking for the Indian luna moth (*Actias selene*) and the Atlas moth (*Attacus atlas*). These are starting points, not a finished plan: each needs study first, and then a conversation with the communities.
+
+## Bringing communities along
+Tourism only works if local people share it. In 2024 we ran workshops in five schools within the Annapurna Conservation Area of Kaski district, planted host plants and kept going back to follow up, with help from Binay Krishna Dhakal and Nirjal Sapkota, who travelled from Kathmandu. Culture can help as well. In western Nepal, when a butterfly enters a home, it is considered a good omen: people believe their ancestors have come, or that it is an avatar of a departed loved one. Stories like this can become part of the experience visitors take home. Practical steps can include training local youth as butterfly and moth guides, giving homestays a simple species list for their area, planting nectar and host plants in village gardens, and developing butterfly breeding, butterfly hotels and nurseries so that local people benefit directly.
+
+## Data behind the tourism: citizen science and youth
+Foreign researchers have contributed to Nepal’s butterfly knowledge for many decades. Now it is our turn to add records of our own. Through citizen science and youth engagement, we can collect and maintain data on the creatures of our own communities and forests (Figure 4). Photographs uploaded to [iNaturalist](https://www.inaturalist.org/), simple checklists kept by campuses, nature clubs and other organizations, and regular walks along fixed routes are practical ways to begin. My own phone photographs show that you do not need expensive equipment to start, and this is already growing: in September 2026, Butterfly Watchers Nepal and Greenalaya Nepal began the fourth nationwide butterfly count, with more than 100 volunteers surveying 25 locations ([Kathmandu Post, 2026](https://kathmandupost.com/climate-environment/2026/09/16/nepal-begins-a-nationwide-butterfly-count)).
+
+![Figure 4: Butterfly watchers during a butterfly walk in Godavari, Lalitpur, 2026](/images/blog/butterfly-moth-tourism/butterfly-walk-godavari.jpg)
+
+Data also tells us what butterflies and moths depend on. Protecting host plants protects their caterpillars, and in turn the birds and other animals that rely on them, and parks, gardens and roadside plants can shelter butterflies even inside our cities. As interest grows we also need to keep an eye on threats such as trading and habitat degradation, and promote eco-friendly tourism with butterflies and moths.
+
+## Moths as an essential part
+The night walks I described earlier can become part of tourism too, because moths are often feared and misunderstood. Only one species, *Gazalina chrysolopha*, has been linked to a seasonal eye problem ([Ecology and Evolution, 2025](https://doi.org/10.1002/ece3.72325)), and that should not colour how we see the rest. Nepal’s other moths are a delight to watch, most moths and caterpillars pose no danger, and visitors can freely enjoy moth-watching on a night walk (Figure 5). The one simple rule is to look and photograph, and not to handle moths and caterpillars with bare hands.
+
+![Figure 5: A handmaiden moth resting on grass in Dhanusadham Community Forest, Dhanusha, 2025](/images/blog/butterfly-moth-tourism/handmaiden-moth-dhanusha.jpg)
+
+## Reshaping Nepal’s traditional tourism
+I started with a phone and a lot of curiosity, and the walks, the people and the data have all pointed in one direction. Let us move beyond the culture of traditional tourism and diversify Nepal’s nature tourism beyond mountains and large charismatic species. We can begin by documenting butterflies, moths and other insects, and then, with social science studies and proper scientific research, connect that work to smart, nature-friendly tourism.
+
+Butterflies and moths are not only beautiful to watch. There is room on the trail for anyone who wants to join. Five years ago, I started by photographing butterflies with a mobile phone simply because I found those butterflies and moths interesting. Today, those photographs have introduced me as a researcher, conservationist and citizen scientist to both the scientific and local communities across Nepal. If something as simple as a butterfly photograph can begin that journey, perhaps butterflies and moths deserve a larger place in how we experience and promote Nepal’s natural heritage.
+
+## References
+
+- Devictor, V., van Swaay, C., Brereton, T., et al. (2012). Differences in the climatic debts of birds and butterflies at a continental scale. *Nature Climate Change, 2*, 121–124. [https://doi.org/10.1038/nclimate1347](https://doi.org/10.1038/nclimate1347)
+- Kathmandu Post. (2026, September 16). Nepal begins a nationwide butterfly count. [https://kathmandupost.com/climate-environment/2026/09/16/nepal-begins-a-nationwide-butterfly-count](https://kathmandupost.com/climate-environment/2026/09/16/nepal-begins-a-nationwide-butterfly-count)
+- Landscape heterogeneity and changing bioclimatic parameters link to potential expansion of *Gazalina chrysolopha* (Lepidoptera; Notodontidae) in Nepal: A possible bioagent for seasonal hyperacute panuveitis (SHAPU) in South Asia. (2025). *Ecology and Evolution*. [https://doi.org/10.1002/ece3.72325](https://doi.org/10.1002/ece3.72325)
+- Monterrubio, J. C., Rodríguez, G., & Mendoza-Ontiveros, M. M. (2013). Social benefits of ecotourism: The Monarch Butterfly Reserve in Mexico. *Enlightening Tourism: A Pathmaking Journal, 3*(2), 105–124.
+- Rader, R., Bartomeus, I., Garibaldi, L. A., et al. (2016). Non-bee insects are important contributors to global crop pollination. *Proceedings of the National Academy of Sciences, 113*(1), 146–151. [https://doi.org/10.1073/pnas.1517092112](https://doi.org/10.1073/pnas.1517092112)
+- Suwal, S. P., Hengaju, K. D., & Kusi, N. (2021). New locality record of the Lofty bath white butterfly *Pontia callidice* (Hübner, 1800) in Nepal. *Nepalese Journal of Zoology, 5*(2), 90–93. [https://doi.org/10.3126/njz.v5i2.42037](https://doi.org/10.3126/njz.v5i2.42037)
+- Van der Poel, P. (2024). First record of *Coladenia pinsbukana* (Lepidoptera: Hesperiidae) Large-spot Pied Flat from Nepal, extending its distribution area westward. *Bionotes, 26*(2), 68–70.
+- Van der Poel, P., & Limbu, M. S. (2019). Re-discovery of the Prickly Ash Elfin *Ahlbergia haradai* (Igarashi, 1973) (Insecta: Lepidoptera: Lycaenidae) in Nepal. *Bionotes, 21*(3).`,
+    featured_image_url: "/images/blog/butterfly-moth-tourism/pale-jezebel-mud-puddling.jpg",
+    published_at: "2026-12-12T00:00:00.000Z",
+    author: "Siddartha Sapkota",
+    author_role: "Co-Founder & Researcher · Greenalaya Nepal",
+  },
   {
     id: "seed-fireflies-look-closer",
     title:
@@ -451,7 +551,7 @@ Your record could become part of a growing national database, contribute to scie
     cover_has_text: true,
     published_at: "2026-12-03T00:00:00.000Z",
     author: "Binit Timalsina",
-    author_url: "/team/binit-timalsina",
+    author_role: "Co-Founder & Researcher · Greenalaya Nepal",
   },
   {
     id: "seed-data-before-algorithms",
@@ -539,7 +639,6 @@ Good early warning in Nepal will not come from a server in Kathmandu alone. It w
     cover_has_text: true,
     published_at: "2026-11-12T00:00:00.000Z",
     author: "Nabin Sapkota",
-    author_url: "/team/nabin-sapkota",
     author_role: "Founder & Tech Lead · Greenalaya Nepal",
   },
   {

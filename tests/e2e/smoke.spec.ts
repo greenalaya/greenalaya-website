@@ -174,7 +174,11 @@ test("projects page lists the known projects only", async ({ page }) => {
   await expect(
     page.getByRole("link", { name: /Moonlight Dancer|Moths of Bagmati/i }),
   ).toHaveAttribute("href", "/projects/moths-of-bagmati-province");
-  await expect(page.getByRole("main").locator("li")).toHaveCount(3);
+  await expect(page.getByRole("link", { name: /^Junkiri/ })).toHaveAttribute(
+    "href",
+    "/projects/junkiri-fireflies-of-pokhara-valley",
+  );
+  await expect(page.getByRole("main").locator("li")).toHaveCount(4);
 });
 
 test("chinari project page renders the condensed summary", async ({ page }) => {

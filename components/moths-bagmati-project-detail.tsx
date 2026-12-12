@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { FooterStayAhead } from "@/components/footer-stay-ahead";
 import { ProjectStatusTag } from "@/components/project-status-tag";
 import Link from "next/link";
 import { ArrowLeft, Camera, CheckCircle2, FlaskConical, Leaf, MapPin, Users } from "lucide-react";
@@ -202,6 +203,8 @@ export function MothsBagmatiProjectDetail() {
           </a>
         </div>
       </section>
+      {/* The same closing band as the other pages. */}
+      <FooterStayAhead />
     </main>
   );
 }

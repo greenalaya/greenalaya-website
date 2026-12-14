@@ -34,7 +34,7 @@ const flagshipSpecies: FlagshipSpecies[] = [
     },
   },
   // No firefly photograph yet: the tile shows fireflies glowing in the dark instead.
-  { name: "Fireflies" },
+  { name: "Fireflies", href: "/projects/junkiri-fireflies-of-pokhara-valley" },
 ];
 
 /** Where each firefly glows in the night tile (percent of the tile), its size and its rhythm. */

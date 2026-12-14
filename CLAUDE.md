@@ -119,6 +119,7 @@ Pick from these. If none fits, say so and ask; do not install new skills or pack
 
 - **2026-12-05:** Junkiri firefly project added (MBZ Species Conservation Fund grant, 2026): page `/projects/junkiri-fireflies-of-pokhara-valley` written from the grant application, news post `/news/mbz-grant-fireflies-pokhara-valley`, Labs pillar linked, "Stay ahead" band added to all project pages, project announcement news layout shared.
 - **2026-12-12:** Blog post `/blog/butterfly-moth-tourism-nepal` (Siddartha Sapkota) added; founders' names unlinked, roles shown under blog author names; Junkiri page tidied (figures and team moved to the end and centred, goal numbers removed). Whole-site check found no unused code or files. Committed and pushed as `6736131`; commits now made as "Greenalaya Nepal" with the `greenalaya` GitHub account. Vercel deployment succeeded.
+- **2026-12-14:** Junkiri page changes asked for by Binit: team is now Shreejana, Binit, Siddartha, all shown as "Researcher". The "Three goals" and "Conservation actions" sections are removed. Nepal's listed firefly species count is now 9, not 3, on the project page and the MBZ news post. The homepage "Our Flagship Species" Fireflies tile now links to the Junkiri page. Committed and pushed. The dev server hit a Turbopack error ("Next.js package not found") under Node v26.12.1, but the production build works.
 
 ## Open items
 

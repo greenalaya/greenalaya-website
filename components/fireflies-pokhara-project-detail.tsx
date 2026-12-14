@@ -1,24 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
-import {
-  ArrowLeft,
-  ArrowRight,
-  CalendarDays,
-  ExternalLink,
-  GraduationCap,
-  Lightbulb,
-  MapPin,
-  Search,
-  Sparkles,
-  Sprout,
-  Users,
-} from "lucide-react";
+import { ArrowLeft, ArrowRight, CalendarDays, ExternalLink, MapPin, Sparkles } from "lucide-react";
 import { FooterStayAhead } from "@/components/footer-stay-ahead";
 import { ProjectStatusTag } from "@/components/project-status-tag";
 import { firefliesPokharaProject as project } from "@/lib/content/fireflies-pokhara-project";
 import { pageTitleClass, sectionTitleClass } from "@/lib/typography";
-
-const activityIcons = [Search, Lightbulb, GraduationCap, Users, Sprout] as const;
 
 export function FirefliesPokharaProjectDetail() {
   return (
@@ -155,61 +141,6 @@ export function FirefliesPokharaProjectDetail() {
             {project.whyFireflies.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
-          </div>
-        </div>
-      </section>
-
-      <section
-        aria-labelledby="objectives-heading"
-        className="bg-secondary px-5 py-[clamp(3rem,9svh,7rem)] sm:px-8 lg:px-12"
-      >
-        <div className="mx-auto max-w-7xl">
-          <p className="text-sm font-bold uppercase tracking-[0.2em] text-primary">
-            Project objectives
-          </p>
-          <h2
-            id="objectives-heading"
-            className={`${sectionTitleClass} mt-4 max-w-3xl text-foreground`}
-          >
-            Three goals for the next twelve months
-          </h2>
-          <ol className="mt-[clamp(1.5rem,5svh,3rem)] grid gap-6 lg:grid-cols-3">
-            {project.objectives.map((objective) => (
-              <li
-                key={objective.label}
-                className="rounded-2xl border border-border bg-background p-6 lg:p-7"
-              >
-                <h3 className="text-xl font-semibold text-foreground">{objective.label}</h3>
-                <p className="mt-2 text-sm font-semibold text-foreground">{objective.target}</p>
-                <p className="mt-4 leading-7 text-muted-foreground">{objective.description}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      <section
-        aria-labelledby="activities-heading"
-        className="px-5 py-[clamp(3rem,9svh,7rem)] sm:px-8 lg:px-12"
-      >
-        <div className="mx-auto max-w-7xl">
-          <h2 id="activities-heading" className={`${sectionTitleClass} max-w-3xl text-foreground`}>
-            Conservation actions
-          </h2>
-          <div className="mt-[clamp(1.5rem,5svh,3rem)] grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
-            {project.activities.map((activity, index) => {
-              const Icon = activityIcons[index];
-              return (
-                <div
-                  key={activity.title}
-                  className="rounded-2xl border border-border bg-secondary p-6"
-                >
-                  <Icon aria-hidden="true" className="size-6 text-primary" />
-                  <h3 className="mt-4 text-lg font-semibold text-foreground">{activity.title}</h3>
-                  <p className="mt-3 leading-7 text-muted-foreground">{activity.description}</p>
-                </div>
-              );
-            })}
           </div>
         </div>
       </section>

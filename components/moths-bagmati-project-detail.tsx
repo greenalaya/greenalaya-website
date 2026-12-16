@@ -78,7 +78,7 @@ export function MothsBagmatiProjectDetail() {
       >
         <div className="mx-auto max-w-7xl">
           <h2 id="why-moths-heading" className={`${sectionTitleClass} max-w-3xl text-foreground`}>
-            Why Moths?
+            Why moths?
           </h2>
           <div className="mt-10 space-y-6 text-base leading-8 text-muted-foreground sm:text-lg">
             {mothsBagmatiProject.whyMoths.map((paragraph) => (
@@ -93,7 +93,7 @@ export function MothsBagmatiProjectDetail() {
       <section className="px-5 py-20 sm:px-8 sm:py-28 lg:px-12">
         <div className="mx-auto max-w-7xl">
           <h2 className={`${sectionTitleClass} max-w-3xl text-foreground`}>
-            How This Aligns With Greenalaya Nepal&apos;s Work
+            How this aligns with Greenalaya Nepal&apos;s work
           </h2>
           <p className="mt-6 max-w-3xl text-lg leading-8 text-muted-foreground">
             This project sits squarely within our core mission and strategic pillars.
@@ -134,7 +134,7 @@ export function MothsBagmatiProjectDetail() {
             id="contributes-to-heading"
             className={`${sectionTitleClass} max-w-3xl text-foreground`}
           >
-            What This Contributes To
+            What this contributes to
           </h2>
           <ul className="mt-10 grid gap-5 sm:grid-cols-2">
             {mothsBagmatiProject.contributesTo.map((point) => (

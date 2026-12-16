@@ -161,7 +161,7 @@ export function AboutPeople({
       ) : null}
       <div className={homeContainerClass}>
         <h2 id="people-title" className="sr-only">
-          Our People
+          Our people
         </h2>
 
         {advisors.length > 0 ? (

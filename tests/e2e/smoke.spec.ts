@@ -26,7 +26,7 @@ for (const path of publicRoutes) {
 
 test("team page renders modern showcase", async ({ page }) => {
   await page.goto("/team");
-  await expect(page.getByRole("heading", { level: 1, name: "Our Team" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Our team" })).toBeVisible();
   await expect(page.getByText("Nabin Sapkota")).toBeVisible();
   await expect(page.getByText("Siddartha Sapkota")).toBeVisible();
 });
@@ -98,8 +98,8 @@ for (const path of ["/", "/home-preview"]) {
 
 test("membership page renders application form", async ({ page }) => {
   await page.goto("/membership");
-  await expect(page.getByRole("heading", { level: 1, name: "Become a Member" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Membership Options" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Become a member" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Membership options" })).toBeVisible();
   await expect(page.getByLabel("Full Name")).toBeVisible();
   await expect(page.getByLabel("Membership Type")).toBeVisible();
   await expect(page.getByRole("button", { name: "Submit Membership Application" })).toBeVisible();
@@ -160,7 +160,7 @@ test("butterfly project renders the full case study", async ({ page }) => {
 test("projects page lists the known projects only", async ({ page }) => {
   await page.goto("/projects");
 
-  await expect(page.getByRole("heading", { level: 1, name: "Our Projects" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Our projects" })).toBeVisible();
   await expect(page.getByPlaceholder("Search projects by title or date")).toHaveCount(0);
   await page.getByRole("button", { name: "Search projects" }).click();
   await expect(page.getByPlaceholder("Search projects by title or date")).toBeVisible();
@@ -191,8 +191,8 @@ test("chinari project page renders the condensed summary", async ({ page }) => {
       level: 2,
     }),
   ).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Why This Matters", level: 2 })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "How It Works", level: 2 })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Why this matters", level: 2 })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "How it works", level: 2 })).toBeVisible();
 });
 
 test("blog page lists posts and navigates to detail", async ({ page }) => {
@@ -566,7 +566,7 @@ test("homepage sections render in order", async ({ page }) => {
   );
   // After the map: the three flagship groups, two of them opening their project.
   const flagship = page.locator("#flagship-species");
-  await expect(flagship.getByRole("heading", { name: "Our Flagship Species" })).toBeVisible();
+  await expect(flagship.getByRole("heading", { name: "Our flagship species" })).toBeVisible();
   await expect(flagship.getByRole("listitem")).toHaveCount(3);
   await expect(flagship.getByRole("link", { name: /Butterflies/ })).toHaveAttribute(
     "href",
@@ -582,7 +582,7 @@ test("homepage sections render in order", async ({ page }) => {
 
 test("media coverage page opens each article in a new tab", async ({ page }) => {
   await page.goto("/news/media-coverage");
-  await expect(page.getByRole("heading", { level: 1, name: "Media Coverage" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Media coverage" })).toBeVisible();
   const articles = page.getByRole("main").getByRole("link");
   expect(await articles.count()).toBeGreaterThan(0);
   for (const article of await articles.all()) {
@@ -731,12 +731,12 @@ test("about page shows mission, vision, pillars and thematic areas", async ({ pa
     page.getByRole("heading", { level: 1, name: "About Greenalaya Nepal" }),
   ).toBeVisible();
   for (const name of [
-    "Our Mission",
-    "Our Vision",
-    "Strategic Pillars",
-    "Thematic Areas",
-    "Our People",
-    "Our Partners",
+    "Our mission",
+    "Our vision",
+    "Strategic pillars",
+    "Thematic areas",
+    "Our people",
+    "Our partners",
   ]) {
     await expect(page.getByRole("heading", { level: 2, name, exact: true })).toBeVisible();
   }
@@ -804,12 +804,12 @@ test("projects carry a status tag; Ongoing and Completed list only theirs", asyn
   ).toBeVisible();
 
   await page.goto("/projects/ongoing");
-  await expect(page.getByRole("heading", { level: 1, name: "Ongoing Projects" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Ongoing projects" })).toBeVisible();
   await expect(page.locator(moths)).toBeVisible();
   await expect(page.locator(butterflies)).toHaveCount(0);
 
   await page.goto("/projects/completed");
-  await expect(page.getByRole("heading", { level: 1, name: "Completed Projects" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Completed projects" })).toBeVisible();
   await expect(page.locator(butterflies)).toBeVisible();
   await expect(page.locator(moths)).toHaveCount(0);
 

@@ -17,7 +17,7 @@ export function ContactSection({ description, formEnabled, defaultSubject }: Con
     <div className="grid gap-12 md:grid-cols-2">
       <div className="space-y-8">
         <div>
-          <h1 className={`${pageTitleClass} text-foreground`}>Get in Touch</h1>
+          <h1 className={`${pageTitleClass} text-foreground`}>Get in touch</h1>
           <p className="mt-4 text-lg text-foreground">{description}</p>
         </div>
 

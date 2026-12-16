@@ -93,7 +93,7 @@ export function HomeFlagshipSpecies() {
           // Phones and tablets: centred.
           className={`${homeSectionHeadingClass} text-home-ink max-lg:text-center`}
         >
-          Our Flagship Species
+          Our flagship species
         </h2>
         <ul className="mt-8 grid gap-4 md:mt-10 md:grid-cols-3 lg:mt-8 lg:min-h-0 lg:flex-1 lg:gap-6 lg:short:mt-6 max-md:grid-cols-3 max-md:gap-2">
           {flagshipSpecies.map((species) => {

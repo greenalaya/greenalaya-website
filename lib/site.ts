@@ -65,10 +65,10 @@ export const aboutPageContent = {
   ],
   vision:
     "A Nepal where technology and research are the driving force behind nature conservation - equipping communities, scientists, and institutions with the tools to protect ecosystems and build a resilient future.",
-  pillarsHeading: "Strategic Pillars",
+  pillarsHeading: "Strategic pillars",
   pillarsDescription:
     "Five strategic pillars shape how we design research, technology, and conservation across Nepal.",
-  thematicHeading: "Thematic Areas",
+  thematicHeading: "Thematic areas",
   thematicDescription:
     "Seven key thematic areas drive our work across Nepal, from emerging research questions to policy and community stewardship.",
 } as const;
@@ -151,18 +151,18 @@ export function contactHref(intent: ContactIntentKey) {
 }
 
 export const membershipPageContent = {
-  title: "Become a Member",
+  title: "Become a member",
   intro:
     "Greenalaya Nepal builds the technology and conducts the research that nature conservation needs - from biodiversity databases and early-warning systems to climate-tech innovation and community-led conservation. Become a member and join us in advancing environmental research, green technology, and sustainable enterprise across Nepal.",
   focusAreas: ["Technology", "Research", "Nature", "People", "Collaboration"] as const,
-  whyJoinHeading: "Why Join Us?",
+  whyJoinHeading: "Why join us?",
   whyJoin: [
     "Take part in our technology, research, and field conservation work.",
     "Work alongside researchers, technologists, and communities across Nepal.",
     "Contribute your knowledge, ideas, and skills to a greener Nepal.",
   ],
-  optionsHeading: "Membership Options",
-  applicationHeading: "Membership Application",
+  optionsHeading: "Membership options",
+  applicationHeading: "Membership application",
   closing:
     "Thank you for your interest in Greenalaya Nepal. Together, we can build the technology and research a resilient Nepal needs.",
 } as const;
@@ -565,6 +565,6 @@ export function projectStatusTone(slug: string): ProjectStatusTone {
 }
 
 export const projectStages = [
-  { id: "ongoing", label: "Ongoing Projects", href: "/projects/ongoing" },
-  { id: "completed", label: "Completed Projects", href: "/projects/completed" },
+  { id: "ongoing", label: "Ongoing projects", href: "/projects/ongoing" },
+  { id: "completed", label: "Completed projects", href: "/projects/completed" },
 ] as const satisfies ReadonlyArray<{ id: ProjectStage; label: string; href: string }>;

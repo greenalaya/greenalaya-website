@@ -70,7 +70,7 @@ export function HomeImpact({
         <ol
           className={cn(
             homeSectionBodyClass,
-            "relative space-y-8 border-l-2 border-dashed border-home-ink/30 pl-7 lg:mt-6 lg:h-[max(24rem,calc(100svh-17rem))] lg:[--trail:clamp(8rem,22svh,15rem)] lg:space-y-0 lg:border-0 lg:pl-0",
+            "relative space-y-8 border-l-2 border-dashed border-home-ink/30 pl-7 lg:mt-20 lg:h-[max(20.5rem,calc(100svh-20.5rem))] lg:[--trail:clamp(8rem,22svh,15rem)] lg:space-y-0 lg:border-0 lg:pl-0",
           )}
         >
           <li

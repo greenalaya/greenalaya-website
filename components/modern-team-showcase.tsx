@@ -255,7 +255,7 @@ export function ModernTeamShowcase({
             initial={{ y: -20 }}
             transition={{ delay: 0.2, duration: 0.8, ease: "easeInOut" }}
           >
-            Our Team
+            Our team
           </motion.h1>
           <motion.p
             animate={{ opacity: 1, y: 0 }}

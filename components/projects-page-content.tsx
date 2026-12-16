@@ -9,14 +9,14 @@ import type { Project } from "@/lib/types/project";
 
 type ProjectsPageContentProps = {
   projects: Project[];
-  /** The page's title (default "Our Projects"; the Ongoing and Completed pages set their own). */
+  /** The page's title (default "Our projects"; the Ongoing and Completed pages set their own). */
   heading?: string;
   emptyMessage?: string;
 };
 
 export function ProjectsPageContent({
   projects,
-  heading = "Our Projects",
+  heading = "Our projects",
   emptyMessage = "No projects are available yet.",
 }: ProjectsPageContentProps) {
   return (

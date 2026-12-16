@@ -22,25 +22,25 @@ export const butterflyProject = {
   process: [
     {
       number: "01",
-      title: "Field Documentation",
+      title: "Field documentation",
       description:
         "Grassroots naturalists and photographers conducted non-invasive, in-situ observations capturing dorsal and ventral wing profiles across seasons.",
     },
     {
       number: "02",
-      title: "Taxonomic Validation",
+      title: "Taxonomic validation",
       description:
         "Every photograph was cross-referenced with regional entomological keys and verified by seasoned Nepali butterfly taxonomists.",
     },
     {
       number: "03",
-      title: "Geo-Spatial Mapping",
+      title: "Geo-spatial mapping",
       description:
         "Records were catalogued with precise GPS coordinates, dates, altitudes, and habitat classifications across 34 valley locations.",
     },
     {
       number: "04",
-      title: "Open-Access Publishing",
+      title: "Open-access publishing",
       description:
         "Compiled into a free 134-page pictorial field guide formatted for smartphones, tablets, and print reference in schools and research labs.",
     },

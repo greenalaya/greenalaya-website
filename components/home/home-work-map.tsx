@@ -43,7 +43,7 @@ export function HomeWorkMap({ inScreen = false }: { inScreen?: boolean }) {
           // Phones and tablets: centred.
           className={`${homeSectionHeadingClass} text-home-ink max-lg:text-center`}
         >
-          Where We Work
+          Where we work
         </h2>
 
         <div className={cn(homeSectionBodyClass, inScreen && "lg:mt-8 lg:short:mt-6")}>

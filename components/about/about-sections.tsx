@@ -70,8 +70,8 @@ export function AboutIntro() {
  */
 export function AboutMissionVision() {
   const blocks = [
-    { id: "mission-title", title: "Our Mission", text: aboutPageContent.leadMission },
-    { id: "vision", title: "Our Vision", text: aboutPageContent.vision },
+    { id: "mission-title", title: "Our mission", text: aboutPageContent.leadMission },
+    { id: "vision", title: "Our vision", text: aboutPageContent.vision },
   ];
 
   return (
@@ -188,7 +188,7 @@ export function AboutPartners({
       <ScrollToPrevious href={previousHref.href} label={previousHref.label} />
       <div className={homeContainerClass}>
         <h2 id="partners-title" className={`${homeSectionHeadingClass} text-center text-home-ink`}>
-          Our Partners
+          Our partners
         </h2>
         <div className="mt-10 space-y-12 md:mt-12 lg:mt-8 lg:space-y-8">
           {groups.map((group) => (

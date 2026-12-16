@@ -88,7 +88,7 @@ export function ChinariProjectDetail() {
             id="why-it-matters-heading"
             className={`${sectionTitleClass} max-w-3xl text-foreground`}
           >
-            Why This Matters
+            Why this matters
           </h2>
           <div className="mt-12 grid gap-6 sm:grid-cols-2">
             {chinariProject.whyItMatters.map((point, index) => {
@@ -110,7 +110,7 @@ export function ChinariProjectDetail() {
 
       <section className="px-5 py-20 sm:px-8 sm:py-28 lg:px-12">
         <div className="mx-auto max-w-7xl">
-          <h2 className={`${sectionTitleClass} max-w-3xl text-foreground`}>How It Works</h2>
+          <h2 className={`${sectionTitleClass} max-w-3xl text-foreground`}>How it works</h2>
           <p className="mt-6 max-w-3xl text-lg leading-8 text-muted-foreground">
             From field capture to a trusted biodiversity record, in five stages.
           </p>

@@ -13,7 +13,7 @@ export function NewsPageContent({ posts }: NewsPageContentProps) {
   return (
     <SearchableListPage
       items={posts}
-      heading="News & Updates"
+      heading="News & updates"
       searchLabel="news"
       emptyMessage="No news posts are available yet."
       noMatchMessage="No posts match your search."

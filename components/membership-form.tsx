@@ -344,7 +344,7 @@ export function MembershipForm() {
       </fieldset>
 
       <div className="space-y-6 border-t border-border pt-6">
-        <h3 className="text-lg font-semibold text-foreground">Communication Preferences</h3>
+        <h3 className="text-lg font-semibold text-foreground">Communication preferences</h3>
         <YesNoField
           name="whatsappOptIn"
           question="Would you like to join our members’ WhatsApp group?"
@@ -360,7 +360,7 @@ export function MembershipForm() {
         <p className="text-sm text-muted-foreground">
           Pay the applicable membership fee
           {qrMissing ? "" : " using the QR code below"}, then upload your payment receipt in the
-          Required Documents section.
+          Required documents section.
         </p>
         <div className="flex flex-col items-center gap-3 rounded-lg border border-dashed border-border bg-secondary/50 p-6 text-center sm:items-start sm:text-left">
           {qrMissing ? (
@@ -395,7 +395,7 @@ export function MembershipForm() {
       </div>
 
       <div className="space-y-6 border-t border-border pt-6">
-        <h3 className="text-lg font-semibold text-foreground">Required Documents</h3>
+        <h3 className="text-lg font-semibold text-foreground">Required documents</h3>
         <p className="text-sm text-muted-foreground">
           JPG, PNG, WebP, or PDF. Photos are resized automatically; the two files must be under{" "}
           {MAX_MEMBERSHIP_UPLOAD_LABEL} combined.

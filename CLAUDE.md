@@ -121,7 +121,11 @@ Pick from these. If none fits, say so and ask; do not install new skills or pack
 - **2026-12-12:** Blog post `/blog/butterfly-moth-tourism-nepal` (Siddartha Sapkota) added; founders' names unlinked, roles shown under blog author names; Junkiri page tidied (figures and team moved to the end and centred, goal numbers removed). Whole-site check found no unused code or files. Committed and pushed as `6736131`; commits now made as "Greenalaya Nepal" with the `greenalaya` GitHub account. Vercel deployment succeeded.
 - **2026-12-14:** Junkiri page changes asked for by Binit: team is now Shreejana, Binit, Siddartha, all shown as "Researcher". The "Three goals" and "Conservation actions" sections are removed. Nepal's listed firefly species count is now 9, not 3, on the project page and the MBZ news post. The homepage "Our Flagship Species" Fireflies tile now links to the Junkiri page. Committed and pushed. The dev server hit a Turbopack error ("Next.js package not found") under Node v26.12.1, but the production build works.
 
+- **2026-12-16:** Whole-site check: no broken pages, links or images. Homepage "Our impact so far" labels no longer run into the heading on short laptop screens. Page and section headings changed to sentence case (post, news, publication and project titles kept as written). Blog post `/blog/silent-disappearance-nepal-springs` (Sarita Pokhrel) added from her document, with the cover image the user gave (`public/images/blog/springs/spring-spout-village.jpg`). Second full code check: type check, lint, formatting, build and all 130 end-to-end tests pass; no unused source files, exports, packages, images or styles beyond the ones kept on purpose. `npm run dev` still fails under Node v26 (Turbopack "Next.js package not found"), so preview with `npm run build` then `npm start`. Sarita shown as "Researcher · Greenalaya Nepal". Committed and pushed.
+
 ## Open items
+
+- Springs blog post: ask who made the cover image, to credit it if it isn't Greenalaya's own. (Sarita Pokhrel's role is "Researcher", as the user gave on 2026-12-16.)
 
 - Junkiri hero photo: credit the photographer (ask the user who took it).
 - The MBZ grant news post says the project "is led by Shreejana…", which conflicts with the roles the user gave. Ask before changing.

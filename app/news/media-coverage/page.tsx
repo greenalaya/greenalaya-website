@@ -14,7 +14,7 @@ export const dynamic = "force-static";
 export default function MediaCoveragePage() {
   return (
     <NewsListPage
-      heading="Media Coverage"
+      heading="Media coverage"
       intro="What newspapers and news sites have written about our work."
       emptyMessage="No coverage has been added yet."
       entries={getMediaCoverage().map((item) => ({

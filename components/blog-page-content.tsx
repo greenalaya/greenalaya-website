@@ -5,8 +5,14 @@ import { SearchableListPage } from "@/components/searchable-list-page";
 import { formatLongDate } from "@/lib/format";
 import type { BlogPost } from "@/lib/types/blog";
 
+/** A blog post as its card needs it: no article text. */
+export type BlogCard = Pick<
+  BlogPost,
+  "id" | "slug" | "title" | "excerpt" | "published_at" | "featured_image_url" | "cover_has_text"
+>;
+
 type BlogPageContentProps = {
-  posts: BlogPost[];
+  posts: BlogCard[];
 };
 
 export function BlogPageContent({ posts }: BlogPageContentProps) {

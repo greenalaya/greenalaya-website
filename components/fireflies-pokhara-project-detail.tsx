@@ -226,29 +226,15 @@ export function FirefliesPokharaProjectDetail() {
               className="mt-[clamp(0.625rem,1.8svh,1rem)] grid gap-3 sm:grid-cols-3 sm:gap-4"
             >
               {project.team.map((person) => {
-                const card = (
-                  <>
+                return (
+                  <li
+                    key={person.name}
+                    className="h-full rounded-2xl border border-border bg-secondary px-5 py-[clamp(0.625rem,2svh,1.25rem)] text-center sm:px-6"
+                  >
                     <h3 className="text-lg font-semibold text-foreground sm:text-xl">
                       {person.name}
                     </h3>
                     <p className="mt-0.5 text-muted-foreground">{person.role}</p>
-                  </>
-                );
-                const cardClass =
-                  "block h-full rounded-2xl border border-border bg-secondary px-5 py-[clamp(0.625rem,2svh,1.25rem)] text-center sm:px-6";
-
-                return (
-                  <li key={person.name}>
-                    {"href" in person ? (
-                      <Link
-                        href={person.href}
-                        className={`${cardClass} transition-colors hover:border-primary`}
-                      >
-                        {card}
-                      </Link>
-                    ) : (
-                      <div className={cardClass}>{card}</div>
-                    )}
                   </li>
                 );
               })}

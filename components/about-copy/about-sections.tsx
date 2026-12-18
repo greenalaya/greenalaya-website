@@ -157,7 +157,7 @@ export function AboutAdvisors({
         </ul>
         <div className="mt-10 text-center">
           <Link
-            href="/team"
+            href="/about#team"
             className={cn(
               homeArrowLinkClass,
               "text-black hover:text-home-accent dark:text-white dark:hover:text-home-accent",

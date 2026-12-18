@@ -333,55 +333,6 @@ body {
   --border-light-opacity: 0;
 }
 
-.responsive-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 2rem;
-}
-
-@media (min-width: 640px) {
-  .responsive-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (min-width: 1024px) {
-  .responsive-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-.aurora-bg {
-  position: relative;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.aurora-shape-1,
-.aurora-shape-2 {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(80px);
-  animation: hero-mesh-pulse 10s ease-in-out infinite;
-}
-
-.aurora-shape-1 {
-  top: 10%;
-  left: 15%;
-  width: 55%;
-  height: 45%;
-  background: radial-gradient(ellipse at center, rgba(76, 175, 80, 0.35) 0%, transparent 70%);
-}
-
-.aurora-shape-2 {
-  right: 10%;
-  bottom: 15%;
-  width: 50%;
-  height: 40%;
-  background: radial-gradient(ellipse at center, rgba(46, 125, 50, 0.3) 0%, transparent 70%);
-  animation-delay: 2s;
-}
-
 /*
  * About preview only: a softer forest-tinted ink with a real muted tone (6.4:1 on ivory,
  * 5.4:1 on pale green), and dark-mode surfaces that step lighter instead of sinking.

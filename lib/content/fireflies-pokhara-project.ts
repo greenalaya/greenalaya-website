@@ -33,12 +33,7 @@ export const firefliesPokharaProject = {
     { value: "0", label: "previous firefly studies in Pokhara Valley" },
   ],
   team: [
-    {
-      name: "Shreejana Bajracharya",
-      role: "Researcher",
-      href: "/team/shreejana-bajracharya",
-    },
-    // Founders' names are not linked: their Team pages have nothing more to show.
+    { name: "Shreejana Bajracharya", role: "Researcher" },
     { name: "Binit Timalsina", role: "Researcher" },
     { name: "Siddartha Sapkota", role: "Researcher" },
   ],

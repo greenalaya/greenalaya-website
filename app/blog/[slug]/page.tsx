@@ -117,7 +117,7 @@ function renderInlineMarkdown(text: string, keyPrefix: string) {
         <a
           key={key}
           href={href}
-          className="font-medium text-primary underline underline-offset-4 transition-opacity hover:opacity-80"
+          className="wrap-anywhere font-medium text-primary underline underline-offset-4 transition-opacity hover:opacity-80"
           {...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
         >
           {label.replace(/^\*|\*$/g, "")}
@@ -459,6 +459,12 @@ export default async function BlogDetailPage({ params }: PageProps) {
               </div>
             </div>
           </header>
+
+          {hero && post.cover_caption ? (
+            <p className="mx-auto max-w-6xl px-5 pt-4 text-sm leading-6 text-muted-foreground sm:px-8 lg:px-10">
+              {post.cover_caption}
+            </p>
+          ) : null}
 
           <div className="mx-auto grid max-w-6xl gap-12 px-5 py-14 sm:px-8 md:py-20 lg:grid-cols-[minmax(0,1fr)_15rem] lg:px-10">
             <div className="max-w-3xl min-w-0">

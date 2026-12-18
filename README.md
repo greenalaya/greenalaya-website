@@ -63,7 +63,7 @@ This project uses **Supabase Table Editor** as the CMS — there is no in-app co
 | Table                 | Public page     | Notes                                                          |
 | --------------------- | --------------- | -------------------------------------------------------------- |
 | `research`            | `/publications` | Publications; set `pdf_url` for downloads                      |
-| `team_members`        | `/team`         | `slug` must be URL-safe                                        |
+| `team_members`        | `/about#team`   | `slug` must be URL-safe                                        |
 | `news`                | `/news`         | `published_at` controls sort order                             |
 | `projects`            | `/projects`     | Overrides seed projects by `slug`; new slugs are not published |
 | `contact_submissions` | —               | View in Supabase Table Editor                                  |

@@ -106,6 +106,17 @@ const nextConfig: NextConfig = {
         destination: "/about#partners",
         permanent: false,
       },
+      // The Team page and each member's page were removed; the team is shown on /about.
+      {
+        source: "/team",
+        destination: "/about#team",
+        permanent: true,
+      },
+      {
+        source: "/team/:slug",
+        destination: "/about#team",
+        permanent: true,
+      },
       // The redesigned About page was tested here before it replaced /about.
       {
         source: "/about-preview",

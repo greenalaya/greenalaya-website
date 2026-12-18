@@ -3,7 +3,6 @@ import { getNewsList } from "@/lib/content/news";
 import { getProjectList } from "@/lib/content/projects";
 import { getPublications } from "@/lib/content/resources";
 import { seedBlogPosts } from "@/lib/content/seed";
-import { getTeamMembers } from "@/lib/content/team";
 import { primaryNavItems, siteConfig } from "@/lib/site";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/server";
 
@@ -18,7 +17,6 @@ const staticPaths = [
     "/about",
     "/projects",
     "/publications",
-    "/team",
     "/news",
     "/blog",
     "/membership",
@@ -57,10 +55,9 @@ async function getBlogSlugs(): Promise<{ slug: string; published_at: string | nu
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = siteConfig.url;
 
-  const [projects, publications, { members }, news, blogPosts] = await Promise.all([
+  const [projects, publications, news, blogPosts] = await Promise.all([
     getProjectList(),
     getPublications(),
-    getTeamMembers(),
     getNewsList(),
     getBlogSlugs(),
   ]);
@@ -86,15 +83,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: toDate(publication.publishedDateIso),
       changeFrequency: "monthly",
       priority: 0.7,
-    });
-  }
-
-  // Profiles without a bio are noindexed placeholders (see app/team/[slug]).
-  for (const member of members.filter((member) => member.bio)) {
-    entries.push({
-      url: `${base}/team/${member.slug}`,
-      changeFrequency: "yearly",
-      priority: 0.6,
     });
   }
 

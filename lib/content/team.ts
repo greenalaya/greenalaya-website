@@ -6,7 +6,7 @@ const teamColumns = "id, name, slug, position, bio, photo_url, linkedin_url, web
 
 /**
  * People no longer on the team, left out even if their row is still in Supabase (where
- * database-only members are otherwise added to the list). Their profile pages are gone too.
+ * database-only members are otherwise added to the list).
  */
 const formerMemberSlugs = new Set(["aashish-shrestha"]);
 
@@ -60,30 +60,4 @@ export async function getTeamMembers(): Promise<{
   );
 
   return { members: [...ordered, ...extras], error: null };
-}
-
-export async function getTeamMemberBySlug(slug: string): Promise<TeamMember | null> {
-  if (formerMemberSlugs.has(slug)) return null;
-  const seed = seedTeamMembers.find((member) => member.slug === slug);
-
-  if (!isSupabaseConfigured()) {
-    return seed ?? null;
-  }
-
-  const supabase = await createClient();
-  const { data, error } = await supabase
-    .from("team_members")
-    .select(teamColumns)
-    .eq("slug", slug)
-    .maybeSingle();
-
-  if (error) {
-    console.warn(
-      `Could not load team member "${slug}" from Supabase. Using seed data.`,
-      error.message,
-    );
-    return seed ?? null;
-  }
-
-  return data ? mergeWithSeed(data, seed) : (seed ?? null);
 }

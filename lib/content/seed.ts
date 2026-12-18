@@ -389,6 +389,116 @@ The project builds on more than 120 community perception surveys Greenalaya Nepa
 /** Shown when Supabase has no rows yet. Mirrors supabase/phase10-blog.sql. */
 export const seedBlogPosts: BlogPost[] = [
   {
+    id: "seed-beyond-the-turquoise-lakes",
+    title:
+      "Beyond the turquoise lakes: Drinking water safety for Gokyo’s communities, guides and porters",
+    slug: "beyond-the-turquoise-lakes",
+    excerpt:
+      "The Gokyo Lakes are famous for their colour, but no published study has tested the water that Gokyo’s families, guides and porters drink. What research from the wider Everest region reveals about drinking water safety on the trail, and who carries the risk.",
+    content: `![The Gokyo lake cluster from Gokyo Ri](/images/blog/gokyo-water/gokyo-lakes-from-gokyo-ri.jpg)
+
+Most people know the Gokyo Lakes by their colour. Fewer ask a simpler question: what do the people who live and work on this trail drink, and is it safe?
+
+The trail is busy. The latest published UNESCO visitor table records 49,372 visitors to Sagarmatha National Park in 2024 ([UNESCO World Heritage Centre, 2025](https://whc.unesco.org/en/soc/4713/)). The tourism economy also depends on lodge workers, guides and porters. Every one of them needs safe drinking water.
+
+Answering the question is harder than it sounds because high-altitude research is difficult. Gokyo is remote, weather can disrupt fieldwork, and some specialised analyses have had to be completed outside Nepal ([Ghimire et al., 2026](https://doi.org/10.1080/15230430.2026.2641281); [Han et al., 2024](https://doi.org/10.3390/hydrology11010004); [Timalsina et al., 2026](https://doi.org/10.5141/jee.26.001)). I found no published study that directly tests the water used by Gokyo’s households, lodges, guides and porters. Studies from the wider Everest region, however, offer useful clues. This article brings them together.
+
+## What does “safe” mean?
+
+For microbial safety, the benchmark is clear. The World Health Organization (WHO) says *E. coli* must not be detectable in any 100 mL sample of water intended for drinking ([WHO, 2026](https://www.who.int/publications/i/item/9789240121225)).
+
+Scientists test for *E. coli* because it indicates faecal contamination; when it is present, other disease-causing microbes may also be present ([Health Canada, 2020](https://www.canada.ca/en/health-canada/services/publications/healthy-living/guidelines-canadian-drinking-water-quality-guideline-technical-document-escherichia-coli.html)).
+
+Water can look fine and still fail. In the largest study I found, every sample passed WHO checks for physical measurements such as pH and dissolved solids, yet most still contained faecal bacteria ([Nicholson et al., 2018](https://doi.org/10.1659/MRD-JOURNAL-D-17-00024.1)).
+
+## What the research found along the trail
+
+**Bacteria in drinking water sources**
+
+That study sampled water across Sagarmatha National Park during the 2016 pre-monsoon dry season: 29 community drinking-water sources and five surface-water sources. Only eight of the 34 samples had no detectable faecal bacteria. The other 26 contained between 1 and 100 colony-forming units per 100 mL ([Nicholson et al., 2018](https://doi.org/10.1659/MRD-JOURNAL-D-17-00024.1)). Any detection fails both the WHO guideline and Nepal’s national standard for drinking water ([Nicholson et al., 2018](https://doi.org/10.1659/MRD-JOURNAL-D-17-00024.1); [WHO, 2026](https://www.who.int/publications/i/item/9789240121225)). Counts were higher in warmer, more populated areas below 3,500 m ([Nicholson et al., 2018](https://doi.org/10.1659/MRD-JOURNAL-D-17-00024.1)).
+
+![Figure 1. Faecal bacteria in 34 water sources in Sagarmatha National Park, 2016 pre-monsoon season. Drawn from the results reported by Nicholson et al. (2018).](/images/blog/gokyo-water/sagarmatha-water-sources.png "833x381")
+
+Those 26 contaminated sources are not just a statistic for the porters, guides and lodge families who may rely on them. The next question is who carries the risk—and who is responsible when someone becomes ill.
+
+**Pressure on springs**
+
+Another study followed 27 springs along trekking routes for three years (2008–2010). Nitrate and phosphate rose each year, which the authors interpreted as increasing human influence, although the measured chemical parameters remained within drinking-water standards at the time ([Ghimire & Jha, 2024](https://doi.org/10.3126/on.v22i1.67345)). They also found hotels and tea shops without toilets or septic tanks, and in places a toilet, a garbage pit and a spring only 5 m apart ([Ghimire & Jha, 2024](https://doi.org/10.3126/on.v22i1.67345)). These data are old, so conditions may have changed.
+
+**Plastic, water and health**
+
+Microplastics are plastic particles smaller than 5 mm. They are not a drinking-water standard like *E. coli*, but they link plastic, water and health. Two 2026 studies involving Tribhuvan University researcher Binit Timalsina examined microplastics at Gokyo.
+
+**In the lakes,** sediment from three lakes contained microplastics at every one, averaging 150 particles per kilogram of dry sediment ([Ghimire et al., 2026](https://doi.org/10.1080/15230430.2026.2641281)). The third lake, beside Gokyo village, had the highest average, though the differences between lakes were not statistically significant ([Ghimire et al., 2026](https://doi.org/10.1080/15230430.2026.2641281)). Most particles were fibres, which the authors link to clothing and bedding, and plastic and PET bottles make up more than a fifth of the region’s waste ([Ghimire et al., 2026](https://doi.org/10.1080/15230430.2026.2641281)). **In the wildlife,** six of seven droppings of the *Tibetan Snowcock*, collected between Gokyo Ri and Luza, contained microplastics, mostly fibres ([Timalsina et al., 2026](https://doi.org/10.5141/jee.26.001)). The authors rate the risk as minor, but call both results early warnings ([Ghimire et al., 2026](https://doi.org/10.1080/15230430.2026.2641281); [Timalsina et al., 2026](https://doi.org/10.5141/jee.26.001)).
+
+These studies sampled sediment and bird droppings, not drinking water, and the samples are small. They cannot tell us what is in the water people drink, or what it does to their health ([Ghimire et al., 2026](https://doi.org/10.1080/15230430.2026.2641281); [Timalsina et al., 2026](https://doi.org/10.5141/jee.26.001)).
+
+**From the birds to us?** The obvious question is whether the plastic reaches people too. I found no published study testing Gokyo’s drinking water for microplastics. But a 2022 survey of streams across Sagarmatha National Park (not Gokyo specifically) found microplastics in every water sample, with higher counts near settlements ([Han et al., 2024](https://doi.org/10.3390/hydrology11010004)). On health, the WHO concluded in 2019 that, on limited evidence, microplastics in drinking water do not appear to pose a risk at current levels. It urged more research, and said disease-causing microbes should come first, because treatment that removes faecal contamination also removes microplastics ([WHO, 2019](https://www.who.int/news-room/detail/22-08-2019-who-calls-for-more-research-into-microplastics-and-a-crackdown-on-plastic-pollution)).
+
+*My reading is that* plastic, water and health are one connected story. The litter that breaks into microplastics, poorly managed sanitation that can contaminate springs, and the water people drink are linked. Better waste handling, protected sources and effective treatment can reduce several risks at once.
+
+## Who is exposed? Families, guides and porters
+
+Safe water is not only about what is in the stream. It is also about who can treat it. The authors of the 2018 study note that tourists are more likely to have water-treatment technology, while local residents, guides and porters may drink from sources without treatment ([Nicholson et al., 2018](https://doi.org/10.1659/MRD-JOURNAL-D-17-00024.1)).
+
+![Lodges along the shore of Gokyo Third Lake (Dudh Pokhari), with Mount Cho Oyu in the background. Photo: Binit Timalsina/CDES-CDB, TU](/images/blog/gokyo-water/lodges-at-gokyo-third-lake.jpg "791x527")
+
+**Porters are rarely asked.** A park survey of 901 porters, published in 2013, found that more than 95% regularly drink water from streams or rivers. Water was among their top concerns, at about 15%, alongside trail improvement and equipment; shelter came first at 40% ([Panzeri et al., 2013](https://doi.org/10.1016/j.tourman.2012.11.003)). A medical review adds that porters may keep carrying heavy loads while dehydrated for fear of losing their job, and that most have no medical or evacuation insurance ([Dawadi et al., 2020](https://doi.org/10.1089/ham.2020.0004)).
+
+**When someone falls ill, who is responsible?** For tourists, stomach trouble is common. At a Kathmandu travel clinic, gastrointestinal problems made up 32% of diagnoses among 24,271 ill travellers between 2009 and 2017, although the record does not say that water was the cause ([Pandey et al., 2021](https://doi.org/10.1016/j.tmaid.2021.101999)). A 2025 article drawing on interviews with 24 Everest-route trekkers reported that most described stomach problems and warned that diarrhoea can quickly worsen dehydration at altitude ([Schanzel & Apollo, 2025](https://theconversation.com/thinking-of-trekking-to-everest-base-camp-dont-leave-home-without-this-expert-advice-260497)). I found no source that says who is accountable when a guest or a worker falls ill from water on the trail. A 2026 preprint on bottled water points to a chain of responsibility, calling for safety plans at bottling plants and inspection by local authorities ([Acharya et al., 2026](https://doi.org/10.21203/rs.3.rs-11157757/v1)). *My reading:* until that chain is clear, the cost of a bad glass of water falls on whoever has the least cover.
+
+**Bottled water is not an automatic fix.** That preprint tested 57 bottled water samples sold along the Everest Base Camp route and found *E. coli* in 79% of them ([Acharya et al., 2026](https://doi.org/10.21203/rs.3.rs-11157757/v1)). It is not yet peer reviewed and does not cover Gokyo itself, but it shows why “buy bottled” cannot be assumed to mean safe.
+
+Porters’ and guides’ own accounts of how they obtain and treat drinking water are still missing from the published evidence. I found no such study focused on Gokyo.
+
+## What would help
+
+Test where people actually drink: taps, tanks and spring outlets used by lodges, guides and porters, using a 100 mL test that matches the WHO guideline ([WHO, 2026](https://www.who.int/publications/i/item/9789240121225)).
+
+Test across seasons, not on a single day.
+
+Ask guides and porters, with their consent, how they find and treat water, and give the results back in plain language.
+
+Add microplastics to long-term monitoring of the lakes, as the sediment study recommends ([Ghimire et al., 2026](https://doi.org/10.1080/15230430.2026.2641281)), while keeping bacteria first in drinking-water testing ([WHO, 2019](https://www.who.int/news-room/detail/22-08-2019-who-calls-for-more-research-into-microplastics-and-a-crackdown-on-plastic-pollution)).
+
+## What can we say about Gokyo’s water?
+
+The honest answer is that we do not yet know for Gokyo itself.
+
+Clean-looking water is not necessarily safe. In the largest study, 26 of 34 sources had faecal bacteria even though every sample passed the physical checks ([Nicholson et al., 2018](https://doi.org/10.1659/MRD-JOURNAL-D-17-00024.1)).
+
+The picture is mixed rather than alarming, but there are early warning signs. Nutrients were rising in springs ([Ghimire & Jha, 2024](https://doi.org/10.3126/on.v22i1.67345)), and microplastics are now in Gokyo’s lake sediment and in its birds ([Ghimire et al., 2026](https://doi.org/10.1080/15230430.2026.2641281); [Timalsina et al., 2026](https://doi.org/10.5141/jee.26.001)). The WHO still ranks disease-causing microbes as the more urgent concern ([WHO, 2019](https://www.who.int/news-room/detail/22-08-2019-who-calls-for-more-research-into-microplastics-and-a-crackdown-on-plastic-pollution)).
+
+We cannot yet say whether the water Gokyo’s families, guides and porters actually drink is safe. I found no study that tested the taps, tanks and kitchens of Gokyo itself.
+
+Until that evidence exists, the sensible advice is precautionary: treat drinking water on the trail, and make sure guides and porters can do the same, not only tourists. More research is not a luxury. Tourism at Gokyo depends on healthy visitors, healthy workers and a clean landscape, and regular local testing would show lodge owners and local governments where to invest and give them evidence to ask for support. Only then can tourism and health improve together.
+
+**Join us.** If you hold Gokyo water data, or you are a lodge owner, guide or porter willing to share how you find and treat water, we would like to hear from you.
+
+## References
+
+- Acharya, S., Nicholson, K., Neumann, K., Dowling, C., & Sharma, S. (2026). Microbial contamination and physicochemical quality of bottled drinking water along the Mt. Everest Base Camp trekking corridor, Nepal. Research Square preprint (not peer reviewed). [https://doi.org/10.21203/rs.3.rs-11157757/v1](https://doi.org/10.21203/rs.3.rs-11157757/v1)
+- Dawadi, S., Basnyat, B., & Adhikari, S. (2020). A review of medical problems in Himalayan porters. High Altitude Medicine & Biology, 21(2), 109–113. [https://doi.org/10.1089/ham.2020.0004](https://doi.org/10.1089/ham.2020.0004)
+- Ghimire, N. P., & Jha, P. K. (2024). Assessment of the surface water quality in high-altitude springs in the Sagarmatha (Everest) National Park, Nepal. Our Nature, 22(1), 1–9. [https://doi.org/10.3126/on.v22i1.67345](https://doi.org/10.3126/on.v22i1.67345)
+- Ghimire, N. P., Timalsina, B., & Uprety, Y. (2026). Linking microplastic pollution and nutrient dynamics in the sediments of the Gokyo Lake Cluster, a high-altitude Ramsar site of Nepal. Arctic, Antarctic, and Alpine Research, 58(1), 2641281. [https://doi.org/10.1080/15230430.2026.2641281](https://doi.org/10.1080/15230430.2026.2641281)
+- Han, B., Yacoub, M., Li, A., Nicholson, K., Gruver, J., Neumann, K., & Sharma, S. (2024). Human activities increased microplastics contamination in the Himalaya Mountains. Hydrology, 11(1), 4. [https://doi.org/10.3390/hydrology11010004](https://doi.org/10.3390/hydrology11010004)
+- Health Canada. (2020). Guidelines for Canadian drinking water quality: guideline technical document—*Escherichia coli*. [https://www.canada.ca/en/health-canada/services/publications/healthy-living/guidelines-canadian-drinking-water-quality-guideline-technical-document-escherichia-coli.html](https://www.canada.ca/en/health-canada/services/publications/healthy-living/guidelines-canadian-drinking-water-quality-guideline-technical-document-escherichia-coli.html)
+- Nicholson, K. N., Neumann, K., Dowling, C., Gruver, J., Sherman, H., & Sharma, S. (2018). An assessment of drinking water sources in Sagarmatha National Park (Mt Everest region), Nepal. Mountain Research and Development, 38(4), 353–363. [https://doi.org/10.1659/MRD-JOURNAL-D-17-00024.1](https://doi.org/10.1659/MRD-JOURNAL-D-17-00024.1)
+- Pandey, P., Lee, K., Amatya, B., Angelo, K. M., Shlim, D. R., & Murphy, H. (2021). Health problems in travellers to Nepal visiting CIWEC clinic in Kathmandu: a GeoSentinel analysis. Travel Medicine and Infectious Disease, 40, 101999. [https://doi.org/10.1016/j.tmaid.2021.101999](https://doi.org/10.1016/j.tmaid.2021.101999)
+- Panzeri, D., Caroli, P., & Haack, B. (2013). Sagarmatha Park (Mt Everest) porter survey and analysis. Tourism Management, 36, 26–34. [https://doi.org/10.1016/j.tourman.2012.11.003](https://doi.org/10.1016/j.tourman.2012.11.003)
+- Schanzel, H., & Apollo, M. (2025, 18 July). Thinking of trekking to Everest Base Camp? Don’t leave home without this expert advice. The Conversation. [https://theconversation.com/thinking-of-trekking-to-everest-base-camp-dont-leave-home-without-this-expert-advice-260497](https://theconversation.com/thinking-of-trekking-to-everest-base-camp-dont-leave-home-without-this-expert-advice-260497)
+- Timalsina, B., Ghimire, N. P., & Uprety, Y. (2026). First evidence of microplastic contamination in high-altitude ground dwelling birds: connecting local findings to global biodiversity and sustainability goals. Journal of Ecology and Environment, 50, 14. [https://doi.org/10.5141/jee.26.001](https://doi.org/10.5141/jee.26.001)
+- UNESCO World Heritage Centre. (2025). State of conservation information system: Sagarmatha National Park—visitor statistics through 2024. [https://whc.unesco.org/en/soc/4713/](https://whc.unesco.org/en/soc/4713/)
+- World Health Organization. (2019, 22 August). WHO calls for more research into microplastics and a crackdown on plastic pollution (news release). [https://www.who.int/news-room/detail/22-08-2019-who-calls-for-more-research-into-microplastics-and-a-crackdown-on-plastic-pollution](https://www.who.int/news-room/detail/22-08-2019-who-calls-for-more-research-into-microplastics-and-a-crackdown-on-plastic-pollution)
+- World Health Organization. (2026). Guidelines for drinking-water quality: fourth edition incorporating the first, second and third addenda. Table 7.10. [https://www.who.int/publications/i/item/9789240121225](https://www.who.int/publications/i/item/9789240121225)`,
+    featured_image_url: "/images/blog/gokyo-water/gokyo-lakes-from-gokyo-ri.jpg",
+    cover_caption:
+      "The Gokyo lake cluster viewed from Gokyo Ri (5,357 m), with Gokyo Village at lower left and the Ngozumpa Glacier at upper left. Photo: Binit Timalsina/CDES-CDB, TU",
+    published_at: "2026-12-19T00:00:00.000Z",
+    author: "Nirjal Sapkota",
+    author_role: "Researcher · Greenalaya Nepal",
+  },
+  {
     id: "seed-silent-disappearance-nepal-springs",
     title: "The silent disappearance of Nepal’s springs",
     slug: "silent-disappearance-nepal-springs",
@@ -425,7 +535,6 @@ Looking back at my research experience, I feel that studying natural springs off
     featured_image_url: "/images/blog/springs/spring-spout-village.jpg",
     published_at: "2026-12-16T00:00:00.000Z",
     author: "Sarita Pokhrel",
-    author_url: "/team/sarita-pokhrel",
     author_role: "Researcher · Greenalaya Nepal",
   },
   {
@@ -789,7 +898,6 @@ The question for Nepal is not whether to use AI. It is whose data, whose priorit
     cover_has_text: true,
     published_at: "2026-10-02T00:00:00.000Z",
     author: "Pritam Thapa",
-    author_url: "/team/pritam-thapa",
     author_role: "AI Research Engineer · Greenalaya Nepal",
   },
 ];

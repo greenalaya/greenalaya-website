@@ -245,7 +245,7 @@ export const primaryNavItems: NavItem[] = [
     children: [
       { href: "/about", label: "Organization" },
       { href: "/about#advisors", label: "Advisors" },
-      { href: "/team", label: "Team" },
+      { href: "/about#team", label: "Team" },
       // Research Fellows goes here once its page has names.
       { href: "/about#partners", label: "Our Partners" },
     ],
@@ -284,7 +284,7 @@ export const primaryNavItems: NavItem[] = [
 export const footerAboutLinks = [
   { text: "About Greenalaya Nepal", href: "/about" },
   { text: "Advisors & Partners", href: "/about#advisors" },
-  { text: "Team", href: "/team" },
+  { text: "Team", href: "/about#team" },
 ] as const;
 
 export const footerWorkLinks = [

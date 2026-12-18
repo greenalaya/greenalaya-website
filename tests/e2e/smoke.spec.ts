@@ -5,7 +5,6 @@ const publicRoutes = [
   "/about",
   "/projects",
   "/publications",
-  "/team",
   "/news",
   "/blog",
   "/contact",
@@ -24,12 +23,13 @@ for (const path of publicRoutes) {
   });
 }
 
-test("team page renders modern showcase", async ({ page }) => {
-  await page.goto("/team");
-  await expect(page.getByRole("heading", { level: 1, name: "Our team" })).toBeVisible();
-  await expect(page.getByText("Nabin Sapkota")).toBeVisible();
-  await expect(page.getByText("Siddartha Sapkota")).toBeVisible();
-});
+for (const path of ["/team", "/team/nabin-sapkota"]) {
+  test(`${path} redirects to the team on the About page`, async ({ page }) => {
+    await page.goto(path);
+    await expect(page).toHaveURL(/\/about#team$/);
+    await expect(page.locator("#team").getByText("Nabin Sapkota")).toBeVisible();
+  });
+}
 
 test("about page preserves collaborator order and supporter links", async ({ page }) => {
   await page.goto("/about");
@@ -253,7 +253,7 @@ test("footer links route to dedicated pages", async ({ page }, testInfo) => {
   const footerLinks = [
     { name: "About Greenalaya Nepal", path: "/about" },
     { name: "Advisors & Partners", path: "/about#advisors" },
-    { name: "Team", path: "/team" },
+    { name: "Team", path: "/about#team" },
     { name: "AI Labs", path: "/labs" },
     { name: "Projects", path: "/projects" },
     { name: "Publications", path: "/publications" },
@@ -331,7 +331,7 @@ test("closing band and footer exactly fill the last laptop screen", async ({ pag
 });
 
 test("stay ahead section is not on other pages", async ({ page }) => {
-  await page.goto("/team");
+  await page.goto("/contact");
   await expect(page.getByRole("heading", { name: /Stay ahead with/i })).toHaveCount(0);
 });
 
@@ -477,7 +477,6 @@ test("strategic pillars are keyboard operable", async ({ page }) => {
 for (const path of [
   "/",
   "/about",
-  "/team",
   "/projects/kathmandu-valley-butterfly-documentation",
   "/publications/pollinator-week-2026-event-report",
   "/news/godawari-butterfly-watch",

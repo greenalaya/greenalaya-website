@@ -1,6 +1,16 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef } from "react";
+
+// Loaded only when a phone opens a preview (see usesPageViewer).
+const PdfPageViewer = dynamic(() => import("@/components/pdf-page-viewer"), { ssr: false });
+
+// Phones and tablets cannot show a PDF inside an <iframe>: Android shows a mostly
+// empty grey box and iPhone a blank one. They get the PDF.js page viewer instead.
+function usesPageViewer() {
+  return navigator.pdfViewerEnabled === false || window.matchMedia("(pointer: coarse)").matches;
+}
 
 type PdfPreviewModalProps = {
   title: string;
@@ -75,6 +85,9 @@ export function PdfPreviewModal({
 
   if (!isOpen) return null;
 
+  // The modal only renders once opened, which happens in the browser, never on the server.
+  const pageViewer = usesPageViewer();
+
   return (
     <div
       className="fixed inset-0 z-[2000] flex items-center justify-center bg-black/70 p-5 backdrop-blur-sm"
@@ -85,7 +98,7 @@ export function PdfPreviewModal({
     >
       <div
         ref={panelRef}
-        className="flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl bg-card shadow-2xl"
+        className={`flex w-full max-w-4xl flex-col overflow-hidden rounded-2xl bg-card shadow-2xl ${pageViewer ? "h-[90svh]" : "max-h-[90vh]"}`}
         onClick={(event) => event.stopPropagation()}
       >
         <div className="flex shrink-0 items-center justify-between border-b border-border px-6 py-5">
@@ -102,15 +115,20 @@ export function PdfPreviewModal({
             ×
           </button>
         </div>
-        <div className="min-h-0 flex-1 overflow-y-auto">
-          <iframe
-            src={iframeSrc}
-            title={`${title} PDF preview`}
-            sandbox="allow-same-origin allow-scripts allow-popups"
-            referrerPolicy="no-referrer"
-            className="h-[70vh] min-h-[400px] w-full border-0"
-          />
-        </div>
+        {pageViewer ? (
+          <div className="min-h-0 flex-1">
+            <PdfPageViewer pdfUrl={pdfUrl} title={title} />
+          </div>
+        ) : (
+          <div className="min-h-0 flex-1 overflow-y-auto">
+            <iframe
+              src={iframeSrc}
+              title={`${title} PDF preview`}
+              referrerPolicy="no-referrer"
+              className="h-[70vh] min-h-[400px] w-full border-0"
+            />
+          </div>
+        )}
         <div className="flex shrink-0 flex-col items-center justify-between gap-3 border-t border-border px-6 py-4 sm:flex-row">
           <p className="text-sm text-muted-foreground">
             {pageCount ? `Previewing document (${pageCount} pages)` : "Previewing document"}

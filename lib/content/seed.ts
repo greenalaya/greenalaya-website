@@ -394,14 +394,14 @@ export const seedBlogPosts: BlogPost[] = [
       "Beyond the turquoise lakes: Drinking water safety for Gokyo’s communities, guides and porters",
     slug: "beyond-the-turquoise-lakes",
     excerpt:
-      "The Gokyo Lakes are famous for their colour, but no published study has tested the water that Gokyo’s families, guides and porters drink. What research from the wider Everest region reveals about drinking water safety on the trail, and who carries the risk.",
+      "The Gokyo Lakes are famous for their colour, but no recently published study has tested the water that Gokyo’s families, guides and porters drink. What research from the wider Everest region reveals about drinking water safety on the trail, and who carries the risk.",
     content: `![The Gokyo lake cluster from Gokyo Ri](/images/blog/gokyo-water/gokyo-lakes-from-gokyo-ri.jpg)
 
 Most people know the Gokyo Lakes by their colour. Fewer ask a simpler question: what do the people who live and work on this trail drink, and is it safe?
 
 The trail is busy. The latest published UNESCO visitor table records 49,372 visitors to Sagarmatha National Park in 2024 ([UNESCO World Heritage Centre, 2025](https://whc.unesco.org/en/soc/4713/)). The tourism economy also depends on lodge workers, guides and porters. Every one of them needs safe drinking water.
 
-Answering the question is harder than it sounds because high-altitude research is difficult. Gokyo is remote, weather can disrupt fieldwork, and some specialised analyses have had to be completed outside Nepal ([Ghimire et al., 2026](https://doi.org/10.1080/15230430.2026.2641281); [Han et al., 2024](https://doi.org/10.3390/hydrology11010004); [Timalsina et al., 2026](https://doi.org/10.5141/jee.26.001)). I found no published study that directly tests the water used by Gokyo’s households, lodges, guides and porters. Studies from the wider Everest region, however, offer useful clues. This article brings them together.
+Answering the question is harder than it sounds because high-altitude research is difficult. Gokyo is remote, weather can disrupt fieldwork, and some specialised analyses have had to be completed outside Nepal ([Ghimire et al., 2026](https://doi.org/10.1080/15230430.2026.2641281); [Han et al., 2024](https://doi.org/10.3390/hydrology11010004); [Timalsina et al., 2026](https://doi.org/10.5141/jee.26.001)). I found no recently published study that directly tests the water used by Gokyo’s households, lodges, guides and porters. Studies from the wider Everest region, however, offer useful clues. This article brings them together.
 
 ## What does “safe” mean?
 

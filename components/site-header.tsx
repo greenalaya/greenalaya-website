@@ -32,7 +32,8 @@ const navPillClass = (active: boolean) =>
 
 // Menu links are bold, pure black in light theme and pure white in dark theme. Slightly tighter
 // on narrow laptops, so the row with its drop-down arrows still fits beside the logo.
-const navTextClass = "text-sm font-bold text-black no-underline transition-colors dark:text-white";
+const navTextClass =
+  "text-sm font-bold whitespace-nowrap text-black no-underline transition-colors dark:text-white";
 
 const navLinkClass = (active: boolean) =>
   cn("rounded-full px-3 py-2 xl:px-4", navTextClass, navPillClass(active));
@@ -182,11 +183,11 @@ export function SiteHeader() {
           </span>
         </Link>
 
-        {/* From laptop width: on tablets the full row crowds the "Get Involved" button, so they
-            use the menu button, like phones. */}
+        {/* From 1140px, where the full row fits beside the logo: narrower screens and tablets use
+            the menu button, like phones. */}
         <nav
           ref={desktopNavRef}
-          className="hidden items-center gap-0.5 lg:flex xl:gap-1"
+          className="hidden items-center gap-0.5 min-[1140px]:flex xl:gap-1"
           aria-label="Primary"
         >
           {primaryNavItems.map((item) => {
@@ -298,7 +299,7 @@ export function SiteHeader() {
             ref={menuButtonRef}
             type="button"
             className={cn(
-              "inline-flex size-11 items-center justify-center rounded-full transition lg:hidden",
+              "inline-flex size-11 items-center justify-center rounded-full transition min-[1140px]:hidden",
               iconButtonClass,
             )}
             aria-expanded={menuOpen}
@@ -317,7 +318,7 @@ export function SiteHeader() {
       </header>
 
       {menuOpen ? (
-        <div className="fixed inset-0 z-[110] lg:hidden" role="presentation">
+        <div className="fixed inset-0 z-[110] min-[1140px]:hidden" role="presentation">
           <button
             type="button"
             className="absolute inset-0 bg-black/60 backdrop-blur-sm"

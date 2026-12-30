@@ -351,6 +351,7 @@ test("header includes primary navigation links on desktop", async ({ page }, tes
   await expect(nav.getByRole("link", { name: "Home" })).toBeVisible();
   await expect(nav.getByRole("link", { name: "About" })).toBeVisible();
   await expect(nav.getByRole("link", { name: "Projects" })).toBeVisible();
+  await expect(nav.getByRole("link", { name: "AI Labs" })).toHaveAttribute("href", "/labs");
   await expect(nav.getByRole("link", { name: "Publications" })).toBeVisible();
   await expect(nav.getByRole("link", { name: "News" })).toBeVisible();
   await expect(nav.getByRole("link", { name: "Blogs" })).toBeVisible();
@@ -372,6 +373,7 @@ test("mobile menu exposes primary navigation links", async ({ page }, testInfo) 
   // About, Projects, Publications and News are groups of their pages.
   await expect(mobileNav.getByRole("link", { name: "Organization" })).toBeVisible();
   await expect(mobileNav.getByRole("link", { name: "All Projects" })).toBeVisible();
+  await expect(mobileNav.getByRole("link", { name: "AI Labs" })).toBeVisible();
   await expect(mobileNav.getByRole("link", { name: "All Publications" })).toBeVisible();
   await expect(mobileNav.getByRole("link", { name: "News & Updates" })).toBeVisible();
   await expect(mobileNav.getByRole("link", { name: "Blogs" })).toBeVisible();
@@ -614,6 +616,7 @@ test("media coverage page opens each article in a new tab", async ({ page }) => 
 
 test("labs page explains the approach, Chinari and the research pillars", async ({ page }) => {
   await page.goto("/labs");
+  await expect(page).toHaveTitle("Environmental AI Labs │ Greenalaya Nepal");
   // Open to search engines (approved by the team, 2026-12-30).
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "index, follow");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(

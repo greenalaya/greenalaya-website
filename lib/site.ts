@@ -258,6 +258,7 @@ export const primaryNavItems: NavItem[] = [
       { href: "/projects/completed", label: "Completed" },
     ],
   },
+  { href: "/labs", label: "AI Labs" },
   {
     href: "/publications",
     label: "Publications",

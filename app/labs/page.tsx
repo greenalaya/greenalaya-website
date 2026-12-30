@@ -7,10 +7,9 @@ import { labsPath } from "@/lib/site";
 /**
  * Greenalaya Nepal Labs: the research, data and AI side of the organisation. Why local data
  * comes first, Chinari and the research pillars (Junkiri, GLOF, pollution), then the closing band.
- * Linked from the footer, not the top menu.
  */
 export const metadata = pageMetadata({
-  title: "Labs",
+  title: "Environmental AI Labs",
   description: labsContent.hero.description,
   path: labsPath,
 });

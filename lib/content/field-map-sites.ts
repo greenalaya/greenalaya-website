@@ -1,12 +1,14 @@
 /**
  * The points on the homepage's "Where We Work" map (components/home/home-work-map.tsx): the
  * field events in lib/content/field-event-sites.ts, placed by their site in
- * lib/content/work-sites.ts, and the office.
+ * lib/content/work-sites.ts, the September 2026 butterfly count's sites
+ * (lib/content/butterfly-count-sites.ts), and the office.
  *
  * To add a point, add the event to field-event-sites.ts (and its place to work-sites.ts).
  *
  * Locations are approximate, plotted for orientation rather than survey-grade precision.
  */
+import { butterflyCountEvent, butterflyCountSites } from "@/lib/content/butterfly-count-sites";
 import { fieldEventSites } from "@/lib/content/field-event-sites";
 import { workSites } from "@/lib/content/work-sites";
 
@@ -49,6 +51,17 @@ const events: FieldMapSite[] = fieldEventSites.flatMap((event): FieldMapSite[] =
   ];
 });
 
+/** The 25 sites of the national butterfly count. */
+const countSites: FieldMapSite[] = butterflyCountSites.map((site) => ({
+  id: site.id,
+  name: butterflyCountEvent.name,
+  tag: site.place,
+  category: "butterflies",
+  coords: site.coords,
+  body: `${butterflyCountEvent.dateLabel} · ${site.species} species recorded`,
+  href: butterflyCountEvent.href,
+}));
+
 /** Greenalaya Nepal's address: Hemja, Pokhara (the homepage map's house). */
 const office: FieldMapSite = {
   id: "office",
@@ -60,4 +73,4 @@ const office: FieldMapSite = {
   href: "/contact",
 };
 
-export const fieldMapSites: FieldMapSite[] = [...events, office];
+export const fieldMapSites: FieldMapSite[] = [...events, ...countSites, office];

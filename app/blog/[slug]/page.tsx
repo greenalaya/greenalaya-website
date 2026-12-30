@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/json-ld";
+import { ShareLinks } from "@/components/share-links";
 import { getSeedBlogPost, seedBlogPosts } from "@/lib/content/seed";
 import { formatLongDate } from "@/lib/format";
 import { articleJsonLd } from "@/lib/json-ld";
@@ -59,7 +60,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   if (!post) {
     return pageMetadata({
-      title: "Blog",
+      title: "Blogs",
       description: "Blog post from Greenalaya Nepal",
       path: `/blog/${slug}`,
     });
@@ -386,7 +387,6 @@ export default async function BlogDetailPage({ params }: PageProps) {
 
   const { hero, body } = splitHeroImage(post);
   const articleUrl = `${siteConfig.url}/blog/${post.slug}`;
-  const shareText = encodeURIComponent(post.title);
   const publishedOn = formatLongDate(post.published_at);
 
   return (
@@ -425,11 +425,13 @@ export default async function BlogDetailPage({ params }: PageProps) {
                 href="/blog"
                 className="inline-flex min-h-11 items-center gap-2 self-start rounded-full border border-white/20 bg-black/20 px-4 py-2 text-sm font-medium text-white backdrop-blur-md transition hover:bg-white/10"
               >
-                <ArrowLeft className="size-4" aria-hidden /> All blog posts
+                <ArrowLeft className="size-4" aria-hidden /> All blogs
               </Link>
 
               <div className="max-w-4xl pb-5">
-                <p className="text-xs font-bold uppercase tracking-[0.28em] text-[#8bd88f]">Blog</p>
+                <p className="text-xs font-bold uppercase tracking-[0.28em] text-[#8bd88f]">
+                  Blogs
+                </p>
                 <h1 className={`${pageTitleClass} mt-5 text-white`}>{post.title}</h1>
                 {post.excerpt ? (
                   <p className="mt-7 max-w-2xl text-lg leading-8 text-white/78 sm:text-xl">
@@ -522,33 +524,7 @@ export default async function BlogDetailPage({ params }: PageProps) {
                   post.author || post.source_url ? "mt-7 border-t border-border pt-6" : undefined
                 }
               >
-                <p className="text-[0.7rem] font-bold uppercase leading-5 tracking-[0.18em] text-muted-foreground">
-                  Share this story
-                </p>
-                <div className="mt-4 grid gap-2 text-sm font-semibold text-primary">
-                  <a
-                    href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(articleUrl)}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="rounded-lg bg-secondary px-3 py-2.5 transition hover:bg-accent"
-                  >
-                    Facebook
-                  </a>
-                  <a
-                    href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(articleUrl)}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="rounded-lg bg-secondary px-3 py-2.5 transition hover:bg-accent"
-                  >
-                    LinkedIn
-                  </a>
-                  <a
-                    href={`mailto:?subject=${shareText}&body=${encodeURIComponent(articleUrl)}`}
-                    className="rounded-lg bg-secondary px-3 py-2.5 transition hover:bg-accent"
-                  >
-                    Email
-                  </a>
-                </div>
+                <ShareLinks label="Share this story" title={post.title} url={articleUrl} />
               </div>
             </aside>
           </div>

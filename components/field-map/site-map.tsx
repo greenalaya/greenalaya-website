@@ -1,9 +1,8 @@
 "use client";
 
 import "leaflet/dist/leaflet.css";
-import "leaflet.markercluster/dist/MarkerCluster.css";
 import { useTheme } from "@teispace/next-themes";
-import type { Layer, Map as LeafletMap, TileLayer } from "leaflet";
+import type { Map as LeafletMap, TileLayer } from "leaflet";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
@@ -67,8 +66,8 @@ function popupHtml(site: SiteMapSite) {
 /**
  * An interactive street map of Nepal with a marker for each site, used by the homepage's
  * "Where We Work" section (components/home/home-work-map.tsx), in the site's light or dark
- * theme, with Nepal's official 2020 boundary drawn over it. Nearby markers gather into a
- * numbered cluster that opens as you zoom in; a marker's popup says what was done there;
+ * theme, with Nepal's official 2020 boundary drawn over it. Every site has its own dot, small
+ * on the whole country and larger zoomed in; a marker's popup says what was done there;
  * `colours` gives each category's marker colour. The wheel only zooms the map after it has
  * been clicked, so scrolling the page past it never gets stuck.
  */
@@ -135,9 +134,6 @@ export function SiteMap({
     (async () => {
       // Leaflet needs the browser's window, so it is loaded here rather than at the top.
       const L = (await import("leaflet")).default;
-      // The plugin adds markerClusterGroup to the Leaflet object it finds on window.
-      (window as unknown as { L: typeof L }).L = L;
-      await import("leaflet.markercluster");
       if (cancelled || !container.current) return;
 
       map = L.map(container.current, {
@@ -154,6 +150,12 @@ export function SiteMap({
         [30.5, 88.3],
       ];
       map.fitBounds(nepal, { padding: [10, 10] });
+
+      // Dots are small until the map is zoomed in, so close neighbours stay apart (globals.css).
+      const sizeDots = () =>
+        container.current?.classList.toggle("fm-near", (map?.getZoom() ?? 0) >= 10);
+      map.on("zoomend", sizeDots);
+      sizeDots();
 
       // "Fit to Nepal": under the + and − buttons, in the same style.
       const FitControl = L.Control.extend({
@@ -202,7 +204,7 @@ export function SiteMap({
           "Boundaries: official map of Nepal (2020), HDX COD-AB (CC BY 4.0)",
         );
         // Province names sit under the markers (Leaflet puts labels above them by default), so
-        // a name never hides a marker or a cluster's count.
+        // a name never hides a marker.
         map.createPane("fm-labels").style.zIndex = "450";
         const ofKind = (kind: "districts" | "province" | "country") => ({
           ...nepalGeo,
@@ -243,19 +245,6 @@ export function SiteMap({
         // Without the boundary file the map still works, on the street map alone.
       }
 
-      const group = L.markerClusterGroup({
-        showCoverageOnHover: false,
-        maxClusterRadius: 38,
-        spiderfyOnMaxZoom: true,
-        iconCreateFunction: (cluster) =>
-          L.divIcon({
-            html: `<div class="fm-cluster"><span>${cluster.getChildCount()}</span></div>`,
-            className: "",
-            iconSize: [40, 40],
-          }),
-      });
-      group.addTo(map);
-
       for (const site of sites) {
         const colour = colours[site.category] ?? "#183d32";
         const office = site.category === "office";
@@ -272,7 +261,7 @@ export function SiteMap({
           }),
         });
         marker.bindPopup(popupHtml(site), { maxWidth: 300 });
-        group.addLayer(marker as unknown as Layer);
+        marker.addTo(map);
       }
     })();
 

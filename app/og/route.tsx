@@ -18,15 +18,30 @@ function safeImagePath(value: string | null) {
   return /\.(png|jpe?g)$/i.test(value) ? value : defaultImage;
 }
 
-export function GET(request: Request) {
+/**
+ * The picture as a data URL. The renderer refuses to fetch from local addresses, so the site's
+ * own files are loaded here and handed over. Null if the file can't be loaded.
+ */
+async function loadImage(path: string, origin: string) {
+  const response = await fetch(new URL(path, origin)).catch(() => null);
+  if (!response?.ok) return null;
+  const file = Buffer.from(await response.arrayBuffer());
+  // Read from the file itself: some of the site's JPEGs are named .png. PNGs start with 0x89.
+  const type = file[0] === 0x89 ? "image/png" : "image/jpeg";
+  return `data:${type};base64,${file.toString("base64")}`;
+}
+
+export async function GET(request: Request) {
   const { searchParams, origin } = new URL(request.url);
   const rawTitle = searchParams.get("title")?.trim() || siteConfig.name;
   const title =
     rawTitle.length > maxTitleLength ? `${rawTitle.slice(0, maxTitleLength - 1)}…` : rawTitle;
-  const image = new URL(safeImagePath(searchParams.get("image")), origin).toString();
   const contain = searchParams.get("fit") === "contain";
-  const logo = new URL("/logo.png", origin).toString();
-  const domain = new URL(siteConfig.url).host;
+  const [image, logo] = await Promise.all([
+    loadImage(safeImagePath(searchParams.get("image")), origin),
+    loadImage("/logo.png", origin),
+  ]);
+  const domain = new URL(siteConfig.url).host.replace(/^www\./, "");
   const titleSize = title.length > 70 ? 54 : title.length > 40 ? 64 : 76;
 
   return new ImageResponse(
@@ -53,14 +68,16 @@ export function GET(request: Request) {
             backgroundColor: contain ? "#eef6ef" : "#07150b",
           }}
         >
-          {/* eslint-disable-next-line @next/next/no-img-element -- rendered to PNG, not HTML */}
-          <img
-            src={image}
-            alt=""
-            width={contain ? 400 : 620}
-            height={contain ? 480 : 630}
-            style={{ objectFit: contain ? "contain" : "cover" }}
-          />
+          {image ? (
+            // eslint-disable-next-line @next/next/no-img-element -- rendered to PNG, not HTML
+            <img
+              src={image}
+              alt=""
+              width={contain ? 400 : 620}
+              height={contain ? 480 : 630}
+              style={{ objectFit: contain ? "contain" : "cover" }}
+            />
+          ) : null}
         </div>
         <div
           style={{
@@ -99,8 +116,10 @@ export function GET(request: Request) {
                 backgroundColor: "#ffffff",
               }}
             >
-              {/* eslint-disable-next-line @next/next/no-img-element -- rendered to PNG, not HTML */}
-              <img src={logo} alt="" width={60} height={60} />
+              {logo ? (
+                // eslint-disable-next-line @next/next/no-img-element -- rendered to PNG, not HTML
+                <img src={logo} alt="" width={60} height={60} />
+              ) : null}
             </div>
             <div style={{ fontSize: 34, fontWeight: 700, color: "#ffffff" }}>{siteConfig.name}</div>
           </div>

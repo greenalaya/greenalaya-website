@@ -19,9 +19,9 @@ export function BlogPageContent({ posts }: BlogPageContentProps) {
   return (
     <SearchableListPage
       items={posts}
-      heading="Blog"
-      searchLabel="blog"
-      emptyMessage="No blog posts are available yet."
+      heading="Blogs"
+      searchLabel="blogs"
+      emptyMessage="No blogs are available yet."
       noMatchMessage="No posts match your search."
       getKey={(post) => post.id}
       matchesQuery={(post, q) =>

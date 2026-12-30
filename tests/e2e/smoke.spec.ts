@@ -197,7 +197,7 @@ test("chinari project page renders the condensed summary", async ({ page }) => {
 
 test("blog page lists posts and navigates to detail", async ({ page }) => {
   await page.goto("/blog");
-  await expect(page.getByRole("heading", { level: 1, name: "Blog" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Blogs" })).toBeVisible();
   const postLink = page.getByRole("link", { name: /From Glaciers to Algorithms/i }).first();
   await expect(postLink).toBeVisible();
   await postLink.click();
@@ -257,7 +257,7 @@ test("footer links route to dedicated pages", async ({ page }, testInfo) => {
     { name: "AI Labs", path: "/labs" },
     { name: "Projects", path: "/projects" },
     { name: "Publications", path: "/publications" },
-    { name: "Blog", path: "/blog" },
+    { name: "Blogs", path: "/blog" },
     { name: "News & Updates", path: "/news" },
     { name: "Media Coverage", path: "/news/media-coverage" },
   ] as const;
@@ -353,7 +353,7 @@ test("header includes primary navigation links on desktop", async ({ page }, tes
   await expect(nav.getByRole("link", { name: "Projects" })).toBeVisible();
   await expect(nav.getByRole("link", { name: "Publications" })).toBeVisible();
   await expect(nav.getByRole("link", { name: "News" })).toBeVisible();
-  await expect(nav.getByRole("link", { name: "Blog" })).toBeVisible();
+  await expect(nav.getByRole("link", { name: "Blogs" })).toBeVisible();
   await expect(nav.getByRole("link", { name: "Research" })).toHaveCount(0);
   await expect(page.getByRole("banner").getByRole("link", { name: "Get Involved" })).toBeVisible();
 });
@@ -374,7 +374,7 @@ test("mobile menu exposes primary navigation links", async ({ page }, testInfo) 
   await expect(mobileNav.getByRole("link", { name: "All Projects" })).toBeVisible();
   await expect(mobileNav.getByRole("link", { name: "All Publications" })).toBeVisible();
   await expect(mobileNav.getByRole("link", { name: "News & Updates" })).toBeVisible();
-  await expect(mobileNav.getByRole("link", { name: "Blog" })).toBeVisible();
+  await expect(mobileNav.getByRole("link", { name: "Blogs" })).toBeVisible();
   await expect(mobileNav.getByRole("link", { name: "Research" })).toHaveCount(0);
   await expect(page.getByRole("dialog").getByRole("link", { name: "Get Involved" })).toBeVisible();
 
@@ -428,6 +428,23 @@ test("footer accordion exposes links on mobile", async ({ page }, testInfo) => {
   await expect(footer.getByRole("link", { name: "Projects" })).toHaveAttribute("href", "/projects");
 });
 
+test("share cards render as images", async ({ request }) => {
+  // A card whose photo is missing is far smaller than one that shows it.
+  for (const [query, minBytes] of [
+    ["title=About", 300_000],
+    [
+      "title=Report&image=/images/global-big-butterfly-count-nepal-2026-report-cover.jpg&fit=contain",
+      100_000,
+    ],
+    ["title=Missing&image=/images/does-not-exist.png", 10_000],
+  ] as const) {
+    const response = await request.get(`/og?${query}`);
+    expect(response.status()).toBe(200);
+    expect(response.headers()["content-type"]).toBe("image/png");
+    expect((await response.body()).length).toBeGreaterThan(minBytes);
+  }
+});
+
 test("sitemap lists published pages only", async ({ request }) => {
   const response = await request.get("/sitemap.xml");
   expect(response.ok()).toBe(true);
@@ -436,6 +453,7 @@ test("sitemap lists published pages only", async ({ request }) => {
   for (const path of [
     "/projects/chinari-ai-wildlife-classification",
     "/projects/moths-of-bagmati-province",
+    "/publications/global-big-butterfly-count-nepal-2026-report",
     "/publications/pollinator-week-2026-event-report",
     "/news/big-butterfly-count-2026-godawari-walk",
     "/membership",
@@ -478,6 +496,7 @@ for (const path of [
   "/",
   "/about",
   "/projects/kathmandu-valley-butterfly-documentation",
+  "/publications/global-big-butterfly-count-nepal-2026-report",
   "/publications/pollinator-week-2026-event-report",
   "/news/godawari-butterfly-watch",
   "/blog/ai-environment-nepal",
@@ -840,6 +859,30 @@ test("publications carry a kind tag; each kind's page lists only its own", async
   await expect(page.getByRole("main").getByText("Report", { exact: true })).toBeVisible();
 });
 
+test("pages, sitemap and robots.txt all name the www address", async ({ page, request }) => {
+  const main = "https://www.greenalayanepal.org.np";
+  for (const path of ["/about", "/blog/fireflies-look-closer"]) {
+    await page.goto(path);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `${main}${path}`);
+    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute(
+      "content",
+      `${main}${path}`,
+    );
+  }
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+  const addresses = [...sitemap.matchAll(/<loc>([^<]+)/g)].map((match) => match[1]);
+  expect(addresses.length).toBeGreaterThan(0);
+  expect(addresses.filter((address) => !address.startsWith(main))).toEqual([]);
+  expect(await (await request.get("/robots.txt")).text()).toContain(`${main}/sitemap.xml`);
+});
+
+test("cut-off blog links open the full post", async ({ page }) => {
+  await page.goto("/blog/beyond-the");
+  await expect(page).toHaveURL(/\/blog\/beyond-the-turquoise-lakes$/);
+  await page.goto("/blog/fireflies-");
+  await expect(page).toHaveURL(/\/blog\/fireflies-look-closer$/);
+});
+
 test("/about-preview redirects to /about", async ({ page }) => {
   await page.goto("/about-preview");
   await expect(page).toHaveURL(/\/about$/);
@@ -855,27 +898,28 @@ test("where we work map opens a popup for each place", async ({ page }) => {
     "official map of Nepal (2020)",
   );
 
-  // Nearby markers share a numbered cluster (on a phone, all four do at first); opening a
-  // cluster zooms in until the marker stands alone.
-  const marker = async (title: string) => {
-    const found = map.locator(`[title^="${title}"]`);
-    for (let tries = 0; tries < 4 && (await found.count()) === 0; tries++) {
-      await map.locator(".fm-cluster").first().click();
-      await page.waitForTimeout(800);
-    }
-    return found;
-  };
+  // Every place has its own dot from the start: 3 events, 25 butterfly count sites, the office.
+  await expect(map.locator(".fm-marker")).toHaveCount(29);
+  const marker = (title: string) => map.locator(`[title^="${title}"]`);
+  // Dots in the Kathmandu Valley can overlap on the whole country, so press the dot itself.
+  const open = (title: string) => marker(title).press("Enter");
 
   const popup = map.locator(".leaflet-popup");
   await expect(popup).toHaveCount(0);
-  await (await marker("Greenalaya Nepal: Hemja, Pokhara")).click({ force: true });
+  await open("Greenalaya Nepal: Hemja, Pokhara");
   await expect(popup).toContainText("Gandaki Province");
   await map.locator(".leaflet-popup-close-button").click();
   await expect(popup).toHaveCount(0);
 
-  await (await marker("Pollinator Week 2026: Forestry Complex, Hetauda")).click({ force: true });
+  await open("Pollinator Week 2026: Forestry Complex, Hetauda");
   await expect(popup).toContainText("18+ Participants");
   await expect(popup).toContainText("10+ Pollinators found");
+
+  // Close the last popup first: it fades out, so for a moment there would be two.
+  await map.locator(".leaflet-popup-close-button").click();
+  await expect(popup).toHaveCount(0);
+  await open("Global Big Butterfly Count Nepal 2026: Ichangu, Kathmandu");
+  await expect(popup).toContainText("82 species recorded");
 
   // "Fit to Nepal" goes back to the whole country.
   await map.getByRole("button", { name: "Fit to Nepal" }).click();

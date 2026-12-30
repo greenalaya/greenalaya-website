@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/seo";
 import type { BlogPost } from "@/lib/types/blog";
 
 export const metadata = pageMetadata({
-  title: "Blog",
+  title: "Blogs",
   description:
     "Stories, insights, and reflections from Greenalaya Nepal's conservation and research work.",
   path: "/blog",

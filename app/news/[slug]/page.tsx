@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/json-ld";
 import { PageShell } from "@/components/page-shell";
+import { ShareLinks } from "@/components/share-links";
 import { getNewsList, getNewsPostBySlug } from "@/lib/content/news";
 import { formatLongDate } from "@/lib/format";
 import { articleJsonLd } from "@/lib/json-ld";
@@ -189,7 +190,6 @@ export default async function NewsDetailPage({ params }: PageProps) {
 
   if (post.slug === bigCountStorySlug) {
     const articleUrl = `${siteConfig.url}/news/${post.slug}`;
-    const shareText = encodeURIComponent(post.title);
 
     return (
       <>
@@ -364,33 +364,7 @@ export default async function NewsDetailPage({ params }: PageProps) {
                   </ul>
                 </div>
                 <div className="mt-7 border-t border-border pt-6">
-                  <p className="text-[0.7rem] font-bold uppercase leading-5 tracking-[0.18em] text-muted-foreground">
-                    Share this story
-                  </p>
-                  <div className="mt-4 grid gap-2 text-sm font-semibold text-primary">
-                    <a
-                      href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(articleUrl)}`}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="rounded-lg bg-secondary px-3 py-2.5 transition hover:bg-accent"
-                    >
-                      Facebook
-                    </a>
-                    <a
-                      href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(articleUrl)}`}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="rounded-lg bg-secondary px-3 py-2.5 transition hover:bg-accent"
-                    >
-                      LinkedIn
-                    </a>
-                    <a
-                      href={`mailto:?subject=${shareText}&body=${encodeURIComponent(articleUrl)}`}
-                      className="rounded-lg bg-secondary px-3 py-2.5 transition hover:bg-accent"
-                    >
-                      Email
-                    </a>
-                  </div>
+                  <ShareLinks label="Share this story" title={post.title} url={articleUrl} />
                 </div>
               </aside>
             </div>
@@ -441,7 +415,6 @@ export default async function NewsDetailPage({ params }: PageProps) {
 
   if (post.slug === butterflyStorySlug) {
     const articleUrl = `${siteConfig.url}/news/${post.slug}`;
-    const shareText = encodeURIComponent(post.title);
 
     return (
       <>
@@ -660,33 +633,7 @@ export default async function NewsDetailPage({ params }: PageProps) {
                   </ul>
                 </div>
                 <div className="mt-7 border-t border-border pt-6">
-                  <p className="text-[0.7rem] font-bold uppercase leading-5 tracking-[0.18em] text-muted-foreground">
-                    Share this story
-                  </p>
-                  <div className="mt-4 grid gap-2 text-sm font-semibold text-primary">
-                    <a
-                      href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(articleUrl)}`}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="rounded-lg bg-secondary px-3 py-2.5 transition hover:bg-accent"
-                    >
-                      Facebook
-                    </a>
-                    <a
-                      href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(articleUrl)}`}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="rounded-lg bg-secondary px-3 py-2.5 transition hover:bg-accent"
-                    >
-                      LinkedIn
-                    </a>
-                    <a
-                      href={`mailto:?subject=${shareText}&body=${encodeURIComponent(articleUrl)}`}
-                      className="rounded-lg bg-secondary px-3 py-2.5 transition hover:bg-accent"
-                    >
-                      Email
-                    </a>
-                  </div>
+                  <ShareLinks label="Share this story" title={post.title} url={articleUrl} />
                 </div>
               </aside>
             </div>
@@ -738,7 +685,6 @@ export default async function NewsDetailPage({ params }: PageProps) {
   const announcement = projectAnnouncements[post.slug];
   if (announcement) {
     const articleUrl = `${siteConfig.url}/news/${post.slug}`;
-    const shareText = encodeURIComponent(post.title);
     const paragraphs = post.content ? post.content.split("\n\n") : [];
 
     return (
@@ -829,33 +775,7 @@ export default async function NewsDetailPage({ params }: PageProps) {
                 aria-label="Article details"
               >
                 <div>
-                  <p className="text-[0.7rem] font-bold uppercase leading-5 tracking-[0.18em] text-muted-foreground">
-                    Share this story
-                  </p>
-                  <div className="mt-4 grid gap-2 text-sm font-semibold text-primary">
-                    <a
-                      href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(articleUrl)}`}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="rounded-lg bg-secondary px-3 py-2.5 transition hover:bg-accent"
-                    >
-                      Facebook
-                    </a>
-                    <a
-                      href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(articleUrl)}`}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="rounded-lg bg-secondary px-3 py-2.5 transition hover:bg-accent"
-                    >
-                      LinkedIn
-                    </a>
-                    <a
-                      href={`mailto:?subject=${shareText}&body=${encodeURIComponent(articleUrl)}`}
-                      className="rounded-lg bg-secondary px-3 py-2.5 transition hover:bg-accent"
-                    >
-                      Email
-                    </a>
-                  </div>
+                  <ShareLinks label="Share this story" title={post.title} url={articleUrl} />
                 </div>
               </aside>
             </div>

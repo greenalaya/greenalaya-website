@@ -392,6 +392,14 @@ body {
   box-shadow: 0 2px 7px rgb(0 0 0 / 0.4);
   transition: transform 0.15s;
 }
+/* The whole country on screen: small dots, so neighbours can be told apart. */
+.field-map:not(.fm-near) .fm-marker:not(.fm-marker-office) {
+  width: 11px;
+  height: 11px;
+  margin: 3.5px;
+  border-width: 1.5px;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.45);
+}
 .field-map .fm-marker-office {
   width: 24px;
   height: 24px;
@@ -401,25 +409,6 @@ body {
 }
 .field-map .leaflet-marker-icon:hover .fm-marker {
   transform: scale(1.25);
-}
-.field-map .fm-cluster {
-  display: flex;
-  width: 40px;
-  height: 40px;
-  align-items: center;
-  justify-content: center;
-  border: 2px solid #fff;
-  border-radius: 50%;
-  background: #183d32;
-  color: #fff;
-  font:
-    600 13px ui-monospace,
-    SFMono-Regular,
-    Menlo,
-    monospace;
-  box-shadow:
-    0 0 0 6px rgb(79 122 58 / 0.3),
-    0 4px 12px rgb(0 0 0 / 0.3);
 }
 .field-map .leaflet-popup-content-wrapper {
   border-radius: 14px;
@@ -521,7 +510,7 @@ body {
   stroke-opacity: 1;
 }
 
-/* Field map, dark theme: the province names, popups, clusters and controls. */
+/* Field map, dark theme: the province names, popups and controls. */
 .dark .field-map .leaflet-tooltip.fm-province {
   color: #e9ede6;
   text-shadow:
@@ -549,15 +538,7 @@ body {
 .dark .field-map .fm-pop-body {
   color: #a7b2a9;
 }
-.dark .field-map .fm-cluster {
-  border-color: #000;
-  background: #8bd88f;
-  color: #000;
-  box-shadow:
-    0 0 0 6px rgb(139 216 143 / 0.3),
-    0 4px 12px rgb(0 0 0 / 0.5);
-}
-.dark .field-map .fm-marker {
+.dark .dark .field-map .fm-marker {
   border-color: #000;
   box-shadow:
     0 0 0 1.5px rgb(255 255 255 / 0.6),

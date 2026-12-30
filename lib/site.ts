@@ -22,7 +22,8 @@ export const siteIcons: NonNullable<Metadata["icons"]> = {
 
 export const siteConfig = {
   name: "Greenalaya Nepal",
-  url: "https://greenalayanepal.org.np",
+  // With "www": the address without it redirects here, and Google needs one main address.
+  url: "https://www.greenalayanepal.org.np",
   tagline: "Technology & Research for Nature",
   description:
     "Technology and research for nature conservation in Nepal - data-driven tools and evidence-based solutions for resilient ecosystems.",
@@ -32,7 +33,6 @@ export const siteConfig = {
     linkedin: "https://www.linkedin.com/company/greenalaya-nepal/",
   },
   images: {
-    aboutBackground: "/images/about-rings.png",
     communityHero: "/images/community-group.png",
     foundationBackground: "/images/foundation-background.png",
     thematicAreasBackground: "/images/thematic-areas-background.png",
@@ -55,8 +55,6 @@ export const siteLogo = {
 
 export const aboutPageContent = {
   title: "About Greenalaya Nepal",
-  heroDescription:
-    "Greenalaya Nepal builds the technology and conducts the research nature conservation needs - biodiversity databases of images, videos, and audio recordings, early-warning systems for environmental disasters and pollution, and climate-tech innovation to cut pollution and rising temperatures.",
   leadMission:
     "To build the technology and conduct the research nature conservation needs - from biodiversity databases of images, videos, and audio recordings, to early-warning systems for environmental disasters and pollution, to climate-tech innovation that reduces pollution and rising temperatures, advancing resilient ecosystems and sustainable development across Nepal.",
   intro: [
@@ -227,6 +225,7 @@ export type PublicationCategory = (typeof publicationCategories)[number]["id"];
  * "All Publications". A kind joins the Publications menu once a publication is listed under it.
  */
 export const publicationCategoryBySlug: Record<string, PublicationCategory> = {
+  "global-big-butterfly-count-nepal-2026-report": "reports",
   "pollinator-week-2026-event-report": "reports",
   "butterfly-images-kathmandu-valley": "books",
 };
@@ -278,7 +277,7 @@ export const primaryNavItems: NavItem[] = [
       ...(getNotices().length > 0 ? [{ href: "/news/notices", label: "Notices" }] : []),
     ],
   },
-  { href: "/blog", label: "Blog" },
+  { href: "/blog", label: "Blogs" },
 ];
 
 export const footerAboutLinks = [
@@ -294,7 +293,7 @@ export const footerWorkLinks = [
 ] as const;
 
 export const footerMediaLinks = [
-  { text: "Blog", href: "/blog" },
+  { text: "Blogs", href: "/blog" },
   { text: "Media Coverage", href: "/news/media-coverage" },
   { text: "News & Updates", href: "/news" },
 ] as const;
@@ -370,6 +369,16 @@ export const pollinatorWeekReport = {
   pageCount: 30,
 } as const;
 
+export const butterflyCountReport = {
+  title: "Global Big Butterfly Count Nepal 2026",
+  slug: "global-big-butterfly-count-nepal-2026-report",
+  pdfUrl: "/publications/global_big_butterfly_count_nepal_2026_report.pdf",
+  abstract:
+    "The report of the Global Big Butterfly Count Nepal 2026, a month-long citizen-science count held in September 2026. Coordinated by Greenalaya Nepal with partner organizations and local team leaders, the count brought together 149 participants who recorded 176 butterfly species at 25 sites in 15 districts across six provinces. The records include the CITES-listed Golden Birdwing and Common Birdwing, the rarely seen Tamur Labyrinth, and Krishna Peacock, proposed as Nepal’s national butterfly. The report includes a species checklist for every site.",
+  coverImage: "/images/global-big-butterfly-count-nepal-2026-report-cover.jpg",
+  pageCount: 31,
+} as const;
+
 export type PublicationMetadata = {
   language?: string;
   published?: string;
@@ -384,6 +393,11 @@ const publicationMetadata: Record<string, PublicationMetadata> = {
     published: "2026",
     publishers: "Greenalaya Nepal and TinyLife Finders",
     isbn: "9789905-0-0219-7",
+  },
+  [butterflyCountReport.slug]: {
+    language: "English",
+    published: "2026",
+    publishers: "Greenalaya Nepal",
   },
   [pollinatorWeekReport.slug]: {
     language: "English",
@@ -407,12 +421,14 @@ export function getPublicationMetadata(slug: string, year: string): PublicationM
 /** Cover art per publication slug. */
 export const publicationCovers: Record<string, string> = {
   [butterflyPublication.slug]: butterflyPublication.coverImage,
+  [butterflyCountReport.slug]: butterflyCountReport.coverImage,
   [pollinatorWeekReport.slug]: pollinatorWeekReport.coverImage,
 };
 
 /** Page counts for the PDF preview, per publication slug. */
 export const publicationPageCounts: Record<string, number> = {
   [butterflyPublication.slug]: butterflyPublication.pageCount,
+  [butterflyCountReport.slug]: butterflyCountReport.pageCount,
   [pollinatorWeekReport.slug]: pollinatorWeekReport.pageCount,
 };
 

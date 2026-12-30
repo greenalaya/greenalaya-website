@@ -75,6 +75,17 @@ const nextConfig: NextConfig = {
         destination: "/about",
         permanent: true,
       },
+      // Links to these posts were cut short somewhere and Google found them that way.
+      {
+        source: "/blog/beyond-the",
+        destination: "/blog/beyond-the-turquoise-lakes",
+        permanent: true,
+      },
+      {
+        source: "/blog/fireflies-",
+        destination: "/blog/fireflies-look-closer",
+        permanent: true,
+      },
       {
         source: "/resources",
         destination: "/publications",

@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 /**
  * "Where We Work": an OpenStreetMap street map of Nepal (Esri's dark street map in the dark
  * theme) with Nepal's official 2020 boundary, a marker for each field event and our office in
- * Hemja. Nearby markers gather into a cluster that opens as you zoom in, and a marker's popup
+ * Hemja. Every place has its own dot, which grows as you zoom in, and a marker's popup
  * gives the event, the place, the people and what was found, with a link to its story. The
  * map itself is components/field-map/site-map.tsx; its points come from
  * lib/content/field-map-sites.ts.

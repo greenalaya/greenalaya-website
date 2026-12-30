@@ -8,7 +8,7 @@ import { pageTitleClass } from "@/lib/typography";
 type SearchableListPageProps<T> = {
   items: T[];
   heading: string;
-  /** Lowercase noun used in the search button, placeholder, and input id (e.g. "news", "blog", "projects"). */
+  /** Lowercase noun used in the search button, placeholder, and input id (e.g. "news", "blogs", "projects"). */
   searchLabel: string;
   emptyMessage: string;
   noMatchMessage: string;

@@ -6,7 +6,7 @@ The public website of Greenalaya Nepal, a Nepal conservation NGO (research, tech
 
 The user runs Greenalaya Nepal and is not a developer. Talk in plain language, give short updates, and use clickable file links.
 
-This file applies to every session opened in `C:\Users\Acer\Desktop\Greenalaya Nepal\9. Website` or any folder inside it.
+This file applies to every session opened in `C:\Users\Acer\Desktop\Greenalaya Nepal\8. Website` or any folder inside it.
 
 ## Do this first on every task
 
@@ -18,7 +18,7 @@ This file applies to every session opened in `C:\Users\Acer\Desktop\Greenalaya N
 
 ## Machine (pinned)
 
-Windows 11 Home · 8 GB RAM · PowerShell (primary) and Git Bash · Node v25.9.0 · npm 11.12.1 · Python 3.14 as `python` (`python3` opens the Microsoft Store).
+Windows 11 Home · 8 GB RAM · PowerShell (primary) and Git Bash · Node v26.12.1 · npm 11.20.0 · Python 3.14 as `python` (`python3` opens the Microsoft Store).
 
 - Dev server: `npm run dev` → http://localhost:3000 (Turbopack). Run it in the background.
 - When stopping the dev server, also check port 3000: a leftover `node … next\dist\server\lib\start-server.js` can keep running. Check with `netstat -ano | grep :3000`, confirm the command line, then stop that process.
@@ -26,7 +26,7 @@ Windows 11 Home · 8 GB RAM · PowerShell (primary) and Git Bash · Node v25.9.0
 
 ## Stack
 
-Next.js 16.2.7 (App Router, Turbopack) · React 19.2 · TypeScript · Tailwind CSS v4 · Supabase (Postgres + Storage) · next-themes (light/dark) · lucide-react icons · framer-motion · Leaflet maps · PDF.js (phone PDF previews) · Resend email (contact and membership forms) · Playwright (end-to-end tests and screenshots) · Prettier + ESLint.
+Next.js 16.4.6 (App Router, Turbopack) · React 19.2 · TypeScript · Tailwind CSS v4 · Supabase (Postgres + Storage) · next-themes (light/dark) · lucide-react icons · framer-motion · Leaflet maps · PDF.js (phone PDF previews) · Resend email (contact and membership forms) · Playwright (end-to-end tests and screenshots) · Prettier + ESLint.
 
 Hosting: Vercel (project `greenalaya`). Code: GitHub `greenalaya/greenalaya-website`, branch `master`. Pushing publishes work, so push only when the user asks.
 
@@ -58,6 +58,17 @@ Hosting: Vercel (project `greenalaya`). Code: GitHub `greenalaya/greenalaya-webs
 **News post:** add to `seedNewsPosts` in `lib/content/seed.ts`. `content` is plain text, with paragraphs split by a blank line; write it as a template literal (backticks). A post announcing a project gets the shared photo-header layout by adding its slug to `projectAnnouncements` in `app/news/[slug]/page.tsx`. Other posts use their own layouts or the plain fallback.
 
 **Blog post:** add to `seedBlogPosts` in `lib/content/seed.ts` (Markdown, inline source links, images in `public/images/blog/<post>/`).
+
+**Publication (report or book, as Pollinator Week):**
+
+1. PDF in `public/publications/`; cover in `public/images/` (about 1383×1108: the photo collage from the report's front page, not the whole page).
+2. `lib/site.ts`: an export like `butterflyCountReport`, plus its line in `publicationCategoryBySlug`, `publicationMetadata`, `publicationCovers` and `publicationPageCounts`.
+3. `seedResearch` in `lib/content/seed.ts`; `published_date` sets the order. Add its address to the sitemap and page checks in `tests/e2e/smoke.spec.ts`.
+4. Before publishing, open every link inside the PDF as a visitor would (signed out).
+
+**Place on the homepage map:** a butterfly count site goes in `lib/content/butterfly-count-sites.ts`; any other field event in `lib/content/field-event-sites.ts`, with its place in `lib/content/work-sites.ts`. Then update the number of dots in the "where we work map" test. Every place shows as its own small dot, never as a numbered cluster.
+
+**Share buttons:** use `components/share-links.tsx`; do not write them out in a page.
 
 **Hero that fills the screen:** `min-h-svh` with `pt-18` (the fixed header is 4.5rem). Content screens below it use `min-h-[calc(100svh-4.5rem)]`.
 
@@ -127,7 +138,12 @@ Pick from these. If none fits, say so and ask; do not install new skills or pack
 
 - **2026-12-24:** Gokyo blog post now says "no recently published study" (summary and text). Publication PDF preview fixed: Chrome showed "This page has been blocked by Chrome" because the preview `<iframe>` had a `sandbox` attribute (Chrome won't run its PDF viewer in a sandboxed frame); removed. Phones can't show a PDF in an `<iframe>` at all, so on phones and tablets the preview now draws pages with PDF.js (`pdfjs-dist`, legacy build, loaded only when a phone opens a preview): `components/pdf-page-viewer.tsx`. Computers keep the browser's own viewer. Type check, lint, formatting, build and 128 end-to-end tests pass. Committed and pushed.
 
+- **2026-12-30:** Publication `/publications/global-big-butterfly-count-nepal-2026-report` added the same way as the Pollinator Week report (entry in `lib/site.ts` and `seedResearch`, cover made from the report's front-page collage). PDF is the 30 Dec 2026 version, report no. GN-BU-026-02; the 21 Dec copy (026-05) is an older draft. Whole-site check: Next.js 16.2.7 → 16.4.6 and sharp 0.34 → 0.35 (fixes critical published security holes; `npm audit` now reports 0). The new Next.js blocks the share-card renderer (`/og`) from fetching local addresses, so `app/og/route.tsx` now loads the pictures itself; a test covers it. Share buttons on publications, news and blog posts now come from one component, `components/share-links.tsx`: on phones each is as wide as its name, side by side; on laptops they are three centred rows in the side card, which publications now have too, like news and blog (asked for by the user). Homepage map: numbered clusters removed (the user wants every place shown as its own small dot; `leaflet.markercluster` uninstalled), and the 25 sites of the September 2026 count added from `lib/content/butterfly-count-sites.ts`, placed by the iNaturalist project's records and OpenStreetMap. Their popups link to the report, so publish the map and the report together. Unused leftovers removed: `about-rings.png`, two unread settings in `lib/site.ts`, and button styles nothing used. `npm run dev` works again under Node v26. The blog list page, menus, footer, search box and the label and back link on each post now say "Blogs" (user's choice); the address stays `/blog`. Google: Search Console is set up (Domain property, two verified owners); on 2026-12-30 the sitemap was submitted and indexing requested for `/blog` and the four posts Google did not know. The site's address in `lib/site.ts` is now `https://www.greenalayanepal.org.np`, because the address without "www" redirects there and Google was being told the opposite. Cut-off links `/blog/beyond-the` and `/blog/fireflies-` now open the full posts. Type check, lint, formatting, build and 136 end-to-end tests pass. Committed and pushed, report and map included (user's decision).
+
 ## Open items
+
+- Google: after the www change is published, check Search Console → Pages (indexed count was 14 on 2026-12-25) and that the "Google-selected" and "User-declared" addresses agree. `/labs` is hidden from Google (`noindex`, not in the sitemap); ask the user whether that is still wanted.
+- Butterfly count report: the "interactive map" link (PDF page 10) opens a Microsoft sign-in page for the public. When the user sends a corrected PDF, replace `public/publications/global_big_butterfly_count_nepal_2026_report.pdf`. The PDF's Figure 1 also puts Pushpalal Park and Bhattedanda in the wrong place, compared with the iNaturalist records. Also ask about consent for the Kanchanpur school students' photo (page 16).
 
 - Springs blog post: ask who made the cover image, to credit it if it isn't Greenalaya's own. (Sarita Pokhrel's role is "Researcher", as the user gave on 2026-12-16.)
 
@@ -135,5 +151,6 @@ Pick from these. If none fits, say so and ask; do not install new skills or pack
 - The MBZ grant news post says the project "is led by Shreejana…", which conflicts with the roles the user gave. Ask before changing.
 - Butterfly and moth tourism blog post (`/blog/butterfly-moth-tourism-nepal`, added 2026-12-12): ask who took Figures 2–5 (credit them), whether the six people in Figure 4 agreed to appear, and whether the publish date (12 Dec 2026) is right.
 - The news post date (4 Dec 2026) is a placeholder; confirm the real announcement date.
-- Supabase is missing the `team_members.website_url` column. `supabase/phase12-content-schema.sql` fixes the team and blog schema warnings, but it is not yet listed in the README order and has to be run by the user in the SQL Editor.
+- Supabase is missing the `team_members.website_url` column. `supabase/phase12-content-schema.sql` fixes the team and blog schema warnings; it is listed in the README order and has to be run by the user in the SQL Editor.
+- **On hold (user, 2026-12-30): Neha Joshi's FrogLog article.** "The frog we see, and the frog we miss: reflections from Nepal", FrogLog 129 (December 2026, vol. 32 no. 2), printed pages 47–49 (PDF pages 48–50): https://www.iucn-amphibians.org/wp-content/uploads/sites/4/2026/12/FrogLog-129-December-2026.pdf. Suggested plan, not yet agreed: a blog post with a short summary, one or two brief quotes and a "Read in FrogLog" button (the `source_url` button now always says "Read on Medium"), author "Neha Joshi", role "Member" as the user described. The issue states no reuse licence, so the full text needs the editors' permission; leave out the author's personal email. Still to ask: Neha's agreement, the role to show, and a cover photo with its credit. Start only when the user says so.
 - Homepage "From the Blog" section is planned once there are more posts: its own screen after Publications, before News.

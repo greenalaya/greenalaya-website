@@ -18,7 +18,7 @@ export const labsContent = {
     eyebrow: "Greenalaya's Environmental AI Labs",
     title: "Building Nepal's foundational data and AI for climate and biodiversity",
     description:
-      "We are not a commercial testing lab. We are an applied research and data initiative, turning local environmental observations into trusted data and AI models for Nepal.",
+      "We are an applied research and data initiative, turning local environmental observations into trusted data and AI models for Nepal.",
     primary: { href: contactHref("partner"), label: "Partner with us" },
     secondary: { href: "/projects/chinari-ai-wildlife-classification", label: "About Chinari" },
     image: {

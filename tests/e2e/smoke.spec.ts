@@ -627,7 +627,7 @@ test("labs page explains the approach, Chinari and the research pillars", async 
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
     "Building Nepal's foundational data and AI for climate and biodiversity",
   );
-  await expect(page.getByText(/not a commercial testing lab/)).toBeVisible();
+  await expect(page.getByText(/^We are an applied research and data initiative/)).toBeVisible();
   // The first screen links to partnering and to Chinari's own page.
   await expect(page.getByRole("link", { name: "About Chinari" })).toHaveAttribute(
     "href",

@@ -287,9 +287,9 @@ export const footerAboutLinks = [
 ] as const;
 
 export const footerWorkLinks = [
-  { text: "Environmental AI Labs", href: "/labs" },
   { text: "Projects", href: "/projects" },
   { text: "Publications", href: "/publications" },
+  { text: "Environmental AI Labs", href: "/labs" },
 ] as const;
 
 export const footerMediaLinks = [

@@ -149,7 +149,7 @@ Pick from these. If none fits, say so and ask; do not install new skills or pack
   4. Monthly: Performance (125 clicks, 718 impressions for 29 Sep to 28 Dec 2026), Manual actions, Security issues.
   5. Find where the cut-off links `/blog/beyond-the` and `/blog/fireflies-` were shared; they now redirect.
   6. Keep both verification records and both owners. "Page with redirect" and icon files under "not indexed" are normal.
-  7. `/labs` was opened to Google on 2026-12-30, titled "Environmental AI Labs", with "AI Labs" in the top menu (user's decision; now in the sitemap, which has 31 pages). Once that is live, resubmit the sitemap and request indexing for it.
+  7. `/labs` was opened to Google on 2026-12-30, titled "Environmental AI Labs" (user's decision; linked only from the footer, as "Environmental AI Labs"; "AI Labs" was tried in the top menu and removed at the user's request; now in the sitemap, which has 31 pages). Once that is live, resubmit the sitemap and request indexing for it.
 - Butterfly count report: the "interactive map" link (PDF page 10) opens a Microsoft sign-in page for the public. When the user sends a corrected PDF, replace `public/publications/global_big_butterfly_count_nepal_2026_report.pdf`. The PDF's Figure 1 also puts Pushpalal Park and Bhattedanda in the wrong place, compared with the iNaturalist records. Consent for the Kanchanpur school students' photo (page 16) was given (confirmed by the user, 2026-12-30).
 
 - Springs blog post: ask who made the cover image, to credit it if it isn't Greenalaya's own. (Sarita Pokhrel's role is "Researcher", as the user gave on 2026-12-16.)

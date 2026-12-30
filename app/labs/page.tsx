@@ -1,6 +1,5 @@
 import { FooterStayAhead } from "@/components/footer-stay-ahead";
 import { LabsApproach, LabsChinari, LabsHero, LabsPillars } from "@/components/labs/labs-sections";
-import { labsContent } from "@/lib/content/labs";
 import { pageMetadata } from "@/lib/seo";
 import { labsPath } from "@/lib/site";
 
@@ -10,7 +9,9 @@ import { labsPath } from "@/lib/site";
  */
 export const metadata = pageMetadata({
   title: "Environmental AI Labs",
-  description: labsContent.hero.description,
+  // For Google and share cards; the page itself opens with labsContent.hero.description.
+  description:
+    "Greenalaya Nepal's Environmental AI Labs builds local data and AI for Nepal's climate and biodiversity, from wildlife identification to firefly research.",
   path: labsPath,
 });
 

@@ -258,7 +258,6 @@ export const primaryNavItems: NavItem[] = [
       { href: "/projects/completed", label: "Completed" },
     ],
   },
-  { href: "/labs", label: "AI Labs" },
   {
     href: "/publications",
     label: "Publications",
@@ -288,7 +287,7 @@ export const footerAboutLinks = [
 ] as const;
 
 export const footerWorkLinks = [
-  { text: "AI Labs", href: "/labs" },
+  { text: "Environmental AI Labs", href: "/labs" },
   { text: "Projects", href: "/projects" },
   { text: "Publications", href: "/publications" },
 ] as const;

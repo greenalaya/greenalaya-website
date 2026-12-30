@@ -142,7 +142,14 @@ Pick from these. If none fits, say so and ask; do not install new skills or pack
 
 ## Open items
 
-- Google: after the www change is published, check Search Console → Pages (indexed count was 14 on 2026-12-25) and that the "Google-selected" and "User-declared" addresses agree. `/labs` is hidden from Google (`noindex`, not in the sitemap); ask the user whether that is still wanted.
+- **Google Search Console to-do** (www change pushed 2026-12-30 as `74cbd7f`; the team works in Search Console, code changes happen here):
+  1. Once the new version is live: resubmit `https://www.greenalayanepal.org.np/sitemap.xml` (31 pages with `/labs`, was 29) and request indexing for `/publications/global-big-butterfly-count-nepal-2026-report`. Do not request the pages already asked for on 2026-12-30 again (`/blog` and the springs, butterfly-moth tourism, data-before-algorithms and ai-environment posts).
+  2. About 2027-01-06: check Pages (14 indexed on 2026-12-25) and whether those five pages and the report are on Google.
+  3. After Google visits again: "User-declared" and "Google-selected" addresses should both be www (URL Inspection on the homepage).
+  4. Monthly: Performance (125 clicks, 718 impressions for 29 Sep to 28 Dec 2026), Manual actions, Security issues.
+  5. Find where the cut-off links `/blog/beyond-the` and `/blog/fireflies-` were shared; they now redirect.
+  6. Keep both verification records and both owners. "Page with redirect" and icon files under "not indexed" are normal.
+  7. `/labs` was opened to Google on 2026-12-30 (user's decision; now in the sitemap, which has 31 pages). Once that is live, resubmit the sitemap and request indexing for it.
 - Butterfly count report: the "interactive map" link (PDF page 10) opens a Microsoft sign-in page for the public. When the user sends a corrected PDF, replace `public/publications/global_big_butterfly_count_nepal_2026_report.pdf`. The PDF's Figure 1 also puts Pushpalal Park and Bhattedanda in the wrong place, compared with the iNaturalist records. Also ask about consent for the Kanchanpur school students' photo (page 16).
 
 - Springs blog post: ask who made the cover image, to credit it if it isn't Greenalaya's own. (Sarita Pokhrel's role is "Researcher", as the user gave on 2026-12-16.)

@@ -456,6 +456,7 @@ test("sitemap lists published pages only", async ({ request }) => {
     "/publications/global-big-butterfly-count-nepal-2026-report",
     "/publications/pollinator-week-2026-event-report",
     "/news/big-butterfly-count-2026-godawari-walk",
+    "/labs",
     "/membership",
   ]) {
     expect(xml).toContain(path);
@@ -613,8 +614,8 @@ test("media coverage page opens each article in a new tab", async ({ page }) => 
 
 test("labs page explains the approach, Chinari and the research pillars", async ({ page }) => {
   await page.goto("/labs");
-  // Hidden from search engines until the team approves it.
-  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+  // Open to search engines (approved by the team, 2026-12-30).
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "index, follow");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
     "Building Nepal's foundational data and AI for climate and biodiversity",
   );

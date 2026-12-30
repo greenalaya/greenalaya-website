@@ -19,6 +19,7 @@ const staticPaths = [
     "/publications",
     "/news",
     "/blog",
+    "/labs",
     "/membership",
     "/contact",
     ...primaryNavItems.flatMap((item) =>

@@ -44,8 +44,14 @@ Run SQL files in order in **Supabase → SQL Editor**:
 9. [`supabase/phase10-blog.sql`](supabase/phase10-blog.sql) — `blog_posts` table
 10. [`supabase/phase11-hardening.sql`](supabase/phase11-hardening.sql) — missing columns, removes legacy project rows, fixes the contact rate limit (run last; re-run after phase2-migrate)
 11. [`supabase/phase12-content-schema.sql`](supabase/phase12-content-schema.sql) — adds the `team_members.website_url` column and `blog_posts` table if they are missing (safe to re-run)
+12. [`supabase/phase13-dashboard.sql`](supabase/phase13-dashboard.sql) — team dashboard (`/dashboard`): team list, access requests, project access, tasks, updates and their access rules. Fill in the first admin's name and email in the SQL Editor only, never in this public repository (safe to re-run)
 
-There is no staff/admin login — all content is edited directly in Supabase Table Editor (see below). If you previously applied an older version of phase3/phase7 that added staff RLS policies and an `is_staff()` function, run [`supabase/phase8-remove-staff-access.sql`](supabase/phase8-remove-staff-access.sql) once to drop them.
+**Team dashboard sign-in:** people sign in with email and password. New people press “Request access”; an admin approves them on the dashboard's Team page; only then does the site email them a link to choose a password. Settings in Supabase → Authentication:
+
+- **URL Configuration → Redirect URLs:** add `https://www.greenalayanepal.org.np/dashboard` and, for local testing, `http://localhost:3000/dashboard`.
+- **Email → SMTP Settings:** Supabase's own sender only reaches members of the Supabase organization, about 2 emails an hour. To reach the whole team, verify the domain in Resend, then enter host `smtp.resend.com`, port `465`, username `resend`, and a Resend API key as the password.
+
+The dashboard is only for project tasks and updates. There is no staff/admin login for the website's content — it is edited directly in Supabase Table Editor (see below). If you previously applied an older version of phase3/phase7 that added staff RLS policies and an `is_staff()` function, run [`supabase/phase8-remove-staff-access.sql`](supabase/phase8-remove-staff-access.sql) once to drop them.
 
 One-off: [`supabase/phase3-butterfly-url.sql`](supabase/phase3-butterfly-url.sql) (or `node scripts/update-butterfly-db-url.mjs`) points the butterfly publication's `pdf_url` at the deployed asset — run after uploading the PDF.
 
